@@ -11,7 +11,7 @@ const A3 = { style: { typography: { fontSize: '1.35rem' } } };
 const m = (f) => M[f];
 const photo = (f, alt, ratio = '4/3') => img(m(f).id, m(f).large, alt, ratio);
 const video = (f, poster, width = '560px') => B('core/group', { layout: { type: 'constrained', contentSize: width } }, [B('core/video', { id: m(f).id, src: m(f).url, poster: m(poster).url, controls: true, preload: 'none', playsInline: true })]);
-const strip = (f, alt) => img(m(f).id, m(f).large, alt);
+const strip = (f, alt) => B('core/image', { id: m(f).id, url: m(f).large, alt, sizeSlug: 'large', linkDestination: 'none', align: 'center', style: { border: { radius: '12px' } } });
 const price = (title, amount, items, note) => card([
 	h(3, title, { textAlign: 'center' }),
 	p(amount, { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '1rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px' } } }),
