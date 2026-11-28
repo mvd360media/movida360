@@ -42,12 +42,12 @@ const marketing = {
 	blocks: [
 		hero({
 			imgId: 1529, imgUrl: U + 'tirando-foto.webp',
-			eyebrowText: 'Agencia de marketing digital · Torrent, Valencia',
+			eyebrowText: 'Agencia de marketing digital · Valencia y toda España',
 			h1: 'Marketing digital en Valencia que convierte visitas en clientes',
 			intro: 'SEO local, diseño web, redes sociales y captación de leads para negocios que quieren aparecer primero en Google y llenar su agenda, no solo sumar likes.',
 			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
 		}),
-		stats([['Local', 'Equipo en Torrent, Valencia'], ['360°', 'Estrategia, contenido y medición'], ['Google', 'Maps, Business Profile y Street View'], ['A medida', 'Planes según tu negocio']]),
+		stats([['Local', 'Equipo en Valencia'], ['360°', 'Estrategia, contenido y medición'], ['Google', 'Maps, Business Profile y Street View'], ['A medida', 'Planes según tu negocio']]),
 		section(C.dark2, [
 			...sectionHead('Servicios', 'Servicios de marketing digital para negocios locales', 'Todo lo que necesitas para que te encuentren, confíen en ti y te contacten. Puedes contratar un servicio suelto o un plan integral.'),
 			...grid([
@@ -134,7 +134,7 @@ const tours = {
 					L.eyebrow('Certificados por Google', 'left'),
 					h(2, 'Fotógrafos Google Street View Trusted'),
 					muted('Desde 2020 formamos parte del programa de fotógrafos de confianza de Google Street View: cumplimos sus estándares de calidad para capturar y publicar imágenes 360° directamente en tu ficha de Google Maps.'),
-					muted('Empezamos en Ecuador, donde la revista Asínomás contó nuestro proyecto para actualizar Street View en Guaranda, y hoy ayudamos a los negocios de Valencia a destacar en Google Maps.'),
+					muted('Empezamos en Ecuador, donde la revista Asínomás contó nuestro proyecto para actualizar Street View en Guaranda, y expandimos nuestra presencia en todo el país. Luego ampliamos nuestro recorrido y hoy tenemos presencia en Argentina, Costa Rica, México y España. Nuestro objetivo es claro: ayudar a los negocios locales a destacar en Google Maps.'),
 					muted('Tu negocio destaca en las búsquedas locales y tus clientes pueden recorrerlo desde el móvil antes de visitarte.'),
 					link('Ver tour virtual para Google Street View', SUB.streetview),
 				],
@@ -180,7 +180,7 @@ const tours = {
 					['+5,9 %', 'llamadas desde Google'],
 				], 'https://maps.app.goo.gl/SFFKDf8VRDmU4T639'),
 			], '24px'),
-			p('Trabajamos en toda España: también confían en nosotros alojamientos como Villa The Rock, gimnasios, restaurantes y comercios de todo tipo.', { align: 'center' }),
+			p('Trabajamos en toda España: también confían en nosotros alojamientos, gimnasios, restaurantes y comercios de todo tipo. Pregúntanos y te mostramos resultados según tu nicho de negocio.', { align: 'center' }),
 			p('Fuente: Perfil de Empresa de Google de cada cliente.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } }),
 		], { anchor: 'casos' }),
 		section(C.dark, [
@@ -204,8 +204,8 @@ const tours = {
 				['¿Tengo que pagar por adelantado?', 'No. El pago es único, sin cuotas mensuales, y se realiza cuando el tour ya está creado y publicado en tu perfil de Google.'],
 				['¿Cuánto cuesta un tour virtual?', 'Depende del tamaño del espacio y de lo que incluya el servicio. Tras la visita te enviamos una propuesta cerrada, sin sorpresas.'],
 				['¿Tengo que cerrar el negocio durante la sesión?', 'Recomendamos hacerla con el espacio despejado para que luzca impecable. La programamos en el momento que menos afecte a tu actividad.'],
-				['¿Trabajáis fuera de Valencia?', 'Sí. Estamos en Torrent (Valencia), pero realizamos tours virtuales 360° en toda España.'],
-				['Tengo fichas duplicadas en Google Maps, ¿podéis ayudarme?', 'Sí. Las fichas duplicadas o falsas dividen tus búsquedas y reseñas. Gestionamos su eliminación y te damos soporte para evitar que vuelvan a aparecer.'],
+				['¿Trabajáis fuera de Valencia?', 'Sí. Estamos en Valencia, pero realizamos tours virtuales 360° en toda España.'],
+				['Tengo fichas duplicadas en Google Maps o problemas con el PIN de ubicación, ¿podéis ayudarme?', 'Sí. Las fichas duplicadas o falsas dividen tus búsquedas y reseñas. Gestionamos su eliminación y te damos soporte para evitar que vuelvan a aparecer, así como los movimientos necesarios del PIN o la corrección de indicaciones para que las personas lleguen a tu negocio sin perderse.'],
 			]),
 		]),
 		ctaBand('Haz que tus clientes entren en tu negocio desde Google', 'Pide tu presupuesto de tour virtual 360° sin compromiso.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),

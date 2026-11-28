@@ -22,9 +22,12 @@ const crossEventos = (exclude) => section(C.dark, [
 	columns([
 		['Videomatón 360°', 'Vídeos 360° en cámara lenta listos para compartir.', '/eventos/videomaton-360-valencia/'],
 		['Espejo mágico', 'Fotos impresas al momento con un acabado elegante.', '/eventos/espejo-magico-valencia/'],
-		['Fotomatón', 'Fotos ilimitadas, atrezo y tiras personalizadas.', '/eventos/fotomatones-valencia/'],
+		['Fotomatón Ibiza', 'Fotos ilimitadas, atrezo y tiras personalizadas.', '/eventos/fotomaton-ibiza-valencia/'],
+		['Fotomatón low cost', 'La opción más sencilla, con fotos impresas sin límite.', '/eventos/fotomaton-low-cost-valencia/'],
+		['Pack espejo mágico + videomatón', 'Las dos experiencias más pedidas, juntas.', '/eventos/pack-espejo-magico-videomaton-360/'],
 		['Fotomosaico', 'Las fotos de tus invitados forman una gran imagen.', '/eventos/fotomosaico-valencia/'],
-	].filter(([, , u]) => u !== exclude).map(([t, d, u]) => card([h(3, t, A3), muted(d), link('Ver ' + t.toLowerCase(), u)]))),
+	].filter(([, , u]) => u !== exclude).slice(0, 3).map(([t, d, u]) => card([h(3, t, A3), muted(d), link('Ver ' + t.toLowerCase(), u)]))),
+	p('<a href="/eventos/fotomatones-valencia/"><strong>Ver todos nuestros fotomatones en Valencia →</strong></a>', { align: 'center' }),
 ]);
 const PRICE_NOTE = p('Cada evento es distinto: pídenos presupuesto y te lo preparamos a medida. Transporte gratuito a menos de 20 km de Torrent.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } });
 
@@ -36,7 +39,7 @@ const home = {
 	blocks: [
 		hero({
 			imgId: 1558, imgUrl: U + 'R0010300_20241101204923-scaled.jpg',
-			eyebrowText: 'Torrent, Valencia · Trabajamos en toda España',
+			eyebrowText: 'Valencia · Trabajamos en toda España',
 			h1: 'Marketing digital, tours virtuales 360° y eventos que dejan huella',
 			intro: 'En Movida 360 ayudamos a que te encuentren en Google, a que te elijan antes de entrar y a que tus eventos se recuerden. Tres servicios, un mismo equipo.',
 			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
@@ -46,7 +49,7 @@ const home = {
 			columns([
 				card([img(1529, U + 'tirando-foto-1024x683.webp', 'Fotografía de producto para redes sociales', '16/10'), h(3, 'Marketing digital', { style: { typography: { fontSize: '1.6rem' } } }), muted('SEO local, diseño web, redes sociales y captación de clientes para negocios que quieren crecer.'), link('Ver marketing digital', '/marketing-digital/')]),
 				card([img(1561, U + 'R0010314_20241115122220-1024x512.jpg', 'Tour virtual 360 de un restaurante en Google Maps', '16/10'), h(3, 'Tours virtuales 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Fotógrafos Google Street View Trusted: tu negocio en Google Maps, ficha optimizada y pago al publicar.'), link('Ver tours virtuales', '/tours-virtuales/')]),
-				card([photo('videomaton-360-valencia-boda-poster.webp', 'Videomatón 360 en una boda en Valencia', '16/10'), h(3, 'Eventos y experiencias 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Videomatón 360°, espejo mágico, fotomatón y fotomosaico para bodas y eventos de empresa.'), link('Ver experiencias para eventos', '/eventos/')]),
+				card([photo('videomaton-360-valencia-slow-motion-poster.webp', 'Videomatón 360 en una boda en Valencia', '16/10'), h(3, 'Eventos y experiencias 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Videomatón 360°, espejo mágico, fotomatón y fotomosaico para bodas y eventos de empresa.'), link('Ver experiencias para eventos', '/eventos/')]),
 			], '24px'),
 		]),
 		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['+7 años', 'Animando bodas y eventos'], ['+10', 'Máquinas para eventos'], ['Toda España', 'Y también Andorra']]),
@@ -77,7 +80,7 @@ const home = {
 				[
 					L.eyebrow('Quiénes somos', 'left'),
 					h(2, 'Un equipo, tres especialidades'),
-					muted('Empezamos en 2020 publicando tours virtuales para Google en Ecuador y hoy trabajamos desde Torrent (Valencia) para negocios y eventos de toda España.'),
+					muted('Empezamos en 2020 publicando tours virtuales para Google en Ecuador. Hoy tenemos presencia en Argentina, Costa Rica, México y España, y trabajamos desde Valencia para negocios y eventos de todo el país.'),
 					muted('Unimos lo que sabemos de Google, del contenido visual y de los eventos para que tu marca se vea, se elija y se recuerde.'),
 					p(`<a href="${GMAPS}" target="_blank" rel="noreferrer noopener"><strong>Ver nuestras reseñas en Google →</strong></a>`),
 				],
@@ -100,10 +103,10 @@ const home = {
 const videomaton = {
 	slug: 'videomaton-360-valencia', title: 'Videomatón 360 en Valencia', parent: 1594,
 	seo: { title: 'Alquiler de Videomatón 360 en Valencia | Movida 360', desc: 'Alquiler de videomatón 360° en Valencia para bodas, comuniones y eventos de empresa: vídeos en cámara lenta, música y diseño personalizado. Pide presupuesto.', kw: 'videomatón 360 Valencia' },
-	featured: m('videomaton-360-valencia-boda-poster.webp').id,
+	featured: m('videomaton-360-valencia-slow-motion-poster.webp').id,
 	blocks: [
 		hero({
-			imgId: m('videomaton-360-valencia-boda-poster.webp').id, imgUrl: m('videomaton-360-valencia-boda-poster.webp').url,
+			imgId: m('videomaton-360-valencia-slow-motion-poster.webp').id, imgUrl: m('videomaton-360-valencia-slow-motion-poster.webp').url,
 			eyebrowText: 'Eventos · Videomatón 360°',
 			h1: 'Alquiler de videomatón 360° en Valencia',
 			intro: 'La plataforma giratoria que convierte a tus invitados en protagonistas: vídeos 360° en cámara lenta, con música y tu diseño, listos para compartir en redes en segundos.',
@@ -111,12 +114,12 @@ const videomaton = {
 		}),
 		section(C.dark2, [
 			columns([
-				[video('videomaton-360-valencia-boda.mp4', 'videomaton-360-valencia-boda-poster.webp')],
+				[video('videomaton-360-valencia-slow-motion.mp4', 'videomaton-360-valencia-slow-motion-poster.webp')],
 				[
 					L.eyebrow('Cómo funciona', 'left'),
 					h(2, 'Sube, gira y comparte'),
 					muted('Tus invitados se suben a la plataforma, la cámara gira a su alrededor y en segundos tienen su vídeo con efectos, música y la plantilla de tu evento.'),
-					B('core/list', {}, ['Cámara lenta, cámara rápida y boomerang', 'La música que tú elijas', 'Superposiciones con vuestros nombres, fecha o logo', 'Envío inmediato al móvil para compartir en redes', 'Montaje, recogida y asistente durante todo el evento'].map((t) => B('core/list-item', { content: t }))),
+					B('core/list', {}, ['Cámara lenta, cámara rápida y boomerang', 'La música que tú elijas', 'Superposiciones con vuestros nombres, fecha o logo', 'Escanean el QR y descargan su vídeo al momento para compartirlo en redes', 'Montaje, recogida y asistente durante todo el evento'].map((t) => B('core/list-item', { content: t }))),
 				],
 			], '40px'),
 		]),
@@ -159,7 +162,7 @@ const espejo = {
 	featured: m('espejo-magico-valencia-photocall-poster.webp').id,
 	blocks: [
 		hero({
-			imgId: m('espejo-magico-valencia-photocall-poster.webp').id, imgUrl: m('espejo-magico-valencia-photocall-poster.webp').url,
+			imgId: m('espejo-magico-evento-ciudad-artes-valencia.webp').id, imgUrl: m('espejo-magico-evento-ciudad-artes-valencia.webp').url,
 			eyebrowText: 'Eventos · Espejo mágico',
 			h1: 'Alquiler de espejo mágico para bodas y eventos en Valencia',
 			intro: 'Un espejo interactivo de cuerpo entero que anima a tus invitados a posar y les entrega sus fotos impresas al instante. Elegancia y diversión en el mismo rincón.',
@@ -178,6 +181,14 @@ const espejo = {
 			], '40px'),
 		]),
 		section(C.dark, [
+			...sectionHead('Galería', 'Nuestro espejo mágico en eventos reales'),
+			columns([
+				[photo('espejo-magico-evento-ciudad-artes-valencia.webp', 'Espejo mágico con marco dorado, alfombra roja y postes en un evento en Valencia', '3/4')],
+				[photo('espejo-magico-marco-dorado-alfombra-roja.webp', 'Espejo mágico de marco dorado preparado con alfombra roja', '3/4')],
+				[photo('tira-fotos-fotomaton-boda-personalizada.webp', 'Tira de fotos personalizada para una boda', '3/4')],
+			]),
+		]),
+		section(C.dark2, [
 			...sectionHead('Opciones', 'Packs de espejo mágico'),
 			columns([
 				price('Pack Pro', 'Hasta 2 horas', ['2 horas de servicio', 'Fotos impresas al momento y sin límite', 'Atrezo: gorros, gafas y disfraces', 'Dos asistentes en el evento', 'Alfombra roja y postes VIP', 'Enlace de descarga de las fotos', 'Álbum de fotos', 'Transporte gratis a menos de 20 km de Torrent'], null),
@@ -185,7 +196,7 @@ const espejo = {
 			]),
 			PRICE_NOTE,
 		]),
-		section(C.dark2, [
+		section(C.dark, [
 			...sectionHead('Preguntas frecuentes', 'Dudas sobre el espejo mágico'),
 			...faq([
 				['¿Las fotos tienen límite?', 'No: en todos los packs las impresiones son ilimitadas durante el servicio.'],
@@ -228,6 +239,12 @@ const fotomosaico = {
 				card([photo('fotomosaico-evento-empresa-transglory-invitados.webp', 'Invitados colocando sus fotos en el fotomosaico de un evento de empresa', '4/5'), h(3, 'Evento de empresa · TransGlory', A3), muted('Los asistentes completan el logo de la empresa durante la celebración.')]),
 				card([photo('fotomosaico-gigante-ayuntamiento-mislata.webp', 'Fotomosaico gigante para un evento del Ayuntamiento de Mislata', '4/5'), h(3, 'Ayuntamiento de Mislata', A3), muted('Panel gigante para una jornada municipal al aire libre.')]),
 			], 3),
+			B('core/spacer', { height: '24px' }),
+			columns([
+				[photo('fotomosaico-evento-empresa-noche.webp', 'Fotomosaico de un evento de empresa por la noche', '3/4')],
+				[photo('fotomosaico-invitados-colocando-fotos.webp', 'Invitados colocando sus fotos en el fotomosaico', '3/4')],
+				[photo('fotomosaico-evento-empresa-transglory-montaje.webp', 'Panel de fotomosaico preparado para un evento de empresa', '3/4')],
+			]),
 		]),
 		section(C.dark2, [
 			...sectionHead('Ideal para', '¿Por qué un fotomosaico?'),
@@ -250,6 +267,157 @@ const fotomosaico = {
 	],
 };
 
-const pages = [home, videomaton, espejo, fotomosaico].map((pg) => ({ ...pg, content: render(pg.blocks), blocks: undefined }));
+
+/* ------------------------------------------------------------ FOTOMATÓN IBIZA */
+const strips = () => columns([
+	[photo('tira-fotos-fotomaton-evento-empresa.webp', 'Tira de fotos de fotomatón con el logo de una empresa', '1/3')],
+	[photo('tira-fotos-fotomaton-boda.webp', 'Tira de fotos de fotomatón con diseño de boda', '1/3')],
+	[photo('tira-fotos-fotomaton-boda-personalizada.webp', 'Tira de fotos de fotomatón personalizada para una boda', '1/3')],
+]);
+const ibiza = {
+	slug: 'fotomaton-ibiza-valencia', title: 'Fotomatón Ibiza en Valencia', parent: 1594,
+	seo: { title: 'Fotomatón Ibiza para Bodas y Eventos en Valencia | Movida 360', desc: 'Alquiler de fotomatón Ibiza con marco LED en Valencia: fotos impresas al momento y sin límite, atrezo, alfombra roja, asistente y diseño personalizado.', kw: 'fotomatón Ibiza Valencia' },
+	featured: m('fotomaton-ibiza-boda-valencia.webp').id,
+	blocks: [
+		hero({
+			imgId: m('fotomaton-ibiza-evento-noche.webp').id, imgUrl: m('fotomaton-ibiza-evento-noche.webp').url,
+			eyebrowText: 'Eventos · Fotomatón Ibiza',
+			h1: 'Fotomatón Ibiza para bodas y eventos en Valencia',
+			intro: 'Nuestro fotomatón de columna con marco LED: pantalla táctil, fotos impresas al momento y sin límite, y un diseño a juego con tu evento o tu marca.',
+			ctas: [['Consultar disponibilidad', CONTACT], ['Llamar: 603 603 668', TEL, true]],
+		}),
+		section(C.dark2, [
+			columns([
+				[video('fotomaton-valencia-tiras-fotos.mp4', 'fotomaton-valencia-tiras-fotos-poster.webp')],
+				[
+					L.eyebrow('La experiencia', 'left'),
+					h(2, 'Fotos impresas al momento, sin límite'),
+					muted('Tus invitados eligen formato, posan con el atrezo y se llevan su foto impresa en segundos.'),
+					muted('Plantillas desde 10×15 para fotos más formales hasta tiras de 15×5 con 3 poses diferentes, que además generan un GIF animado que te enviamos después del evento.'),
+					muted('Si no tienes logo, te diseñamos la plantilla gratis con los nombres de los novios o del homenajeado.'),
+				],
+			], '40px'),
+		]),
+		section(C.dark, [
+			...sectionHead('Galería', 'El fotomatón Ibiza en eventos reales'),
+			...grid([
+				photo('fotomaton-ibiza-boda-valencia.webp', 'Invitados usando el fotomatón Ibiza en una boda', '3/4'),
+				photo('fotomaton-ibiza-personalizado-mahou.webp', 'Fotomatón Ibiza personalizado para un evento de Mahou', '3/4'),
+				photo('fotomaton-ibiza-montaje-atrezo-alfombra.webp', 'Montaje del fotomatón Ibiza con atrezo y alfombra iluminada', '3/4'),
+			], 3),
+			B('core/spacer', { height: '24px' }),
+			muted('También lo personalizamos para marcas: vinilo de la columna, pantallas de bienvenida y plantillas con tu logo.', { align: 'center' }),
+		]),
+		section(C.dark2, [
+			...sectionHead('Qué incluye', 'Todo listo para que solo disfrutes'),
+			columns([
+				price('Fotomatón Ibiza', 'Hasta 3 horas', ['Fotos impresas al momento y sin límite', 'Atrezo: gorros, gafas y disfraces', 'Alfombra roja y postes VIP', 'Asistente durante todo el evento', 'Enlace de descarga de las fotos', 'Álbum de fotos gestionado por los invitados', 'Transporte gratis a menos de 20 km de Torrent'], null),
+			]),
+			PRICE_NOTE,
+		]),
+		section(C.dark, [
+			...sectionHead('Recuerdos', 'Tiras de fotos personalizadas'),
+			strips(),
+		]),
+		section(C.dark2, [
+			...sectionHead('Preguntas frecuentes', 'Dudas sobre el fotomatón Ibiza'),
+			...faq([
+				['¿Las fotos tienen límite?', 'No: las impresiones son ilimitadas durante todo el servicio.'],
+				['¿Hay alguien de vuestro equipo durante el evento?', 'Sí, siempre va un asistente para operar la máquina y ayudar a los invitados.'],
+				['¿Se puede personalizar para una empresa?', 'Sí: plantillas, pantallas y la propia columna con la imagen de tu marca.'],
+			]),
+		]),
+		crossEventos('/eventos/fotomaton-ibiza-valencia/'),
+		ctaBand('Reserva tu fotomatón Ibiza', 'Consulta disponibilidad para tu fecha sin compromiso.', [['Consultar disponibilidad', CONTACT], ['603 603 668', TEL]]),
+	],
+};
+
+/* ------------------------------------------------------------ FOTOMATÓN LOW COST */
+const lowcost = {
+	slug: 'fotomaton-low-cost-valencia', title: 'Fotomatón Low Cost en Valencia', parent: 1594,
+	seo: { title: 'Fotomatón Low Cost en Valencia | Movida 360', desc: 'Fotomatón low cost para cumpleaños, comuniones y fiestas en Valencia: fotos impresas sin límite, fotos digitales al instante, vídeos entrevista 4K y asistente.', kw: 'fotomatón low cost Valencia' },
+	featured: m('tira-fotos-fotomaton-boda.webp').id,
+	blocks: [
+		hero({
+			imgId: m('fotomaton-valencia-tiras-fotos-poster.webp').id, imgUrl: m('fotomaton-valencia-tiras-fotos-poster.webp').url,
+			eyebrowText: 'Eventos · Fotomatón low cost',
+			h1: 'Fotomatón low cost en Valencia',
+			intro: 'La forma más sencilla de tener fotomatón en tu fiesta: compacto, fácil de usar y con fotos impresas sin límite. Perfecto para cumpleaños, comuniones y celebraciones.',
+			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
+		}),
+		section(C.dark2, [
+			...sectionHead('Qué incluye', 'Sencillo, pero completo'),
+			columns([
+				price('Fotomatón low cost', 'Hasta 3 horas', ['Fotos impresas al momento y sin límite', 'Envío de fotos digitales al instante', 'Vídeos entrevista en 4K', 'Atrezo: gorros y gafas', 'Asistente durante todo el evento', 'Enlace de descarga de las fotos', 'Álbum de fotos gestionado por los invitados', 'Transporte gratis a menos de 20 km de Torrent'], null),
+			]),
+			PRICE_NOTE,
+		]),
+		section(C.dark, [
+			...sectionHead('Recuerdos', 'Tiras de fotos con tu diseño'),
+			strips(),
+		]),
+		section(C.dark2, [
+			...sectionHead('Ideal para', '¿Cuándo elegir el fotomatón low cost?'),
+			...grid([
+				card([h(3, 'Cumpleaños', A3), muted('Diversión para todas las edades sin complicaciones.')]),
+				card([h(3, 'Comuniones y bautizos', A3), muted('Un recuerdo impreso para cada familia invitada.')]),
+				card([h(3, 'Fiestas y celebraciones', A3), muted('Cuando quieres fotomatón con un formato más compacto.')]),
+			], 3),
+		]),
+		section(C.dark, [
+			...sectionHead('Preguntas frecuentes', 'Dudas sobre el fotomatón low cost'),
+			...faq([
+				['¿Qué diferencia hay con el fotomatón Ibiza?', 'El low cost es más compacto y sencillo; el Ibiza tiene marco LED, columna personalizable e incluye alfombra roja y postes VIP.'],
+				['¿Los invitados reciben las fotos en el móvil?', 'Sí, además de impresas, las fotos digitales se envían al instante.'],
+				['¿Va alguien a operar la máquina?', 'Sí, siempre va un asistente de nuestro equipo.'],
+			]),
+		]),
+		crossEventos('/eventos/fotomaton-low-cost-valencia/'),
+		ctaBand('¿Quieres un fotomatón en tu fiesta?', 'Pídenos presupuesto sin compromiso.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),
+	],
+};
+
+/* ------------------------------------------------------------ PACK DÚPLEX */
+const duplex = {
+	slug: 'pack-espejo-magico-videomaton-360', title: 'Pack Espejo Mágico + Videomatón 360', parent: 1594,
+	seo: { title: 'Pack Espejo Mágico + Videomatón 360 en Valencia | Movida 360', desc: 'Pack Dúplex para bodas y eventos en Valencia: espejo mágico con fotos impresas y videomatón 360° en cámara lenta, con asistentes para las dos máquinas.', kw: 'espejo mágico y videomatón 360' },
+	featured: m('videomaton-360-valencia-slow-motion-poster.webp').id,
+	blocks: [
+		hero({
+			imgId: m('espejo-magico-evento-ciudad-artes-valencia.webp').id, imgUrl: m('espejo-magico-evento-ciudad-artes-valencia.webp').url,
+			eyebrowText: 'Eventos · Pack Dúplex',
+			h1: 'Pack espejo mágico + videomatón 360° en Valencia',
+			intro: 'Las dos experiencias más pedidas en el mismo evento: fotos impresas al instante en el espejo mágico y vídeos 360° en cámara lenta para compartir en redes.',
+			ctas: [['Consultar disponibilidad', CONTACT], ['Llamar: 603 603 668', TEL, true]],
+		}),
+		section(C.dark2, [
+			columns([
+				card([video('espejo-magico-valencia-photocall.mp4', 'espejo-magico-valencia-photocall-poster.webp'), h(3, 'Espejo mágico', A3), muted('Fotos impresas al momento y sin límite, con atrezo, alfombra roja y tu diseño.'), link('Ver espejo mágico', '/eventos/espejo-magico-valencia/')]),
+				card([video('videomaton-360-valencia-slow-motion.mp4', 'videomaton-360-valencia-slow-motion-poster.webp'), h(3, 'Videomatón 360°', A3), muted('Vídeos en cámara lenta con música y plantilla, descargables al momento con un QR.'), link('Ver videomatón 360°', '/eventos/videomaton-360-valencia/')]),
+			], '28px'),
+		]),
+		section(C.dark, [
+			...sectionHead('Por qué el pack', 'El doble de diversión, una sola reserva'),
+			...grid([
+				card([h(3, 'Recuerdo impreso y vídeo viral', A3), muted('Tus invitados se llevan la foto en papel y el vídeo en el móvil.')]),
+				card([h(3, 'Sin colas', A3), muted('Dos experiencias repartidas en el espacio: más invitados disfrutando a la vez.')]),
+				card([h(3, 'Asistentes para las dos máquinas', A3), muted('Nuestro equipo opera cada experiencia durante todo el evento.')]),
+			], 3),
+			PRICE_NOTE,
+		]),
+		section(C.dark2, [
+			...sectionHead('Preguntas frecuentes', 'Dudas sobre el Pack Dúplex'),
+			...faq([
+				['¿Para qué eventos lo recomendáis?', 'Para bodas y eventos con muchos invitados, donde una sola experiencia generaría colas.'],
+				['¿Se personalizan las dos experiencias?', 'Sí, con el mismo diseño: nombres, fecha o logo de tu empresa.'],
+				['¿Cuántas personas de vuestro equipo van?', 'Van asistentes para operar las dos máquinas durante todo el servicio.'],
+			]),
+		]),
+		crossEventos('/eventos/pack-espejo-magico-videomaton-360/'),
+		ctaBand('Reserva el Pack Dúplex', 'Consulta disponibilidad para tu fecha sin compromiso.', [['Consultar disponibilidad', CONTACT], ['603 603 668', TEL]]),
+	],
+};
+
+const pages = [home, videomaton, espejo, fotomosaico, ibiza, lowcost, duplex].map((pg) => ({ ...pg, content: render(pg.blocks), blocks: undefined }));
 require('fs').writeFileSync(__dirname + '/subpages.json', JSON.stringify(pages, null, 1));
 pages.forEach((pg) => console.log(pg.slug, pg.content.length));
