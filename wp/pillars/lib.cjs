@@ -91,21 +91,22 @@ const link = (text, url) => p(`<a href="${url}"><strong>${text} →</strong></a>
 const hero = ({ imgId, imgUrl, eyebrowText, h1, intro, ctas }) =>
 	B('core/cover', {
 		url: imgUrl, id: imgId, alt: '', dimRatio: 80, customOverlayColor: '#18202c', isDark: true,
-		minHeight: 620, minHeightUnit: 'px', align: 'full', contentPosition: 'center left',
+		minHeight: 620, minHeightUnit: 'px', align: 'full',
 		style: { spacing: { padding: { top: '170px', bottom: '100px', left: '20px', right: '20px' } } },
-		layout: { type: 'constrained', contentSize: W },
 	}, [
-		eyebrow(eyebrowText, 'left'),
-		h(1, h1, { style: { typography: { fontSize: 'clamp(2.1rem, 4.5vw, 3.4rem)', lineHeight: '1.15' } } }),
-		p(intro, { style: { typography: { fontSize: '1.2rem' }, color: { text: '#e6ebf2' } } }),
-		buttons(ctas),
+		B('core/group', { layout: { type: 'constrained', contentSize: W, justifyContent: 'left' }, style: { dimensions: { minHeight: '0' } } }, [
+			eyebrow(eyebrowText, 'left'),
+			h(1, h1, { style: { typography: { fontSize: 'clamp(2.1rem, 4.5vw, 3.4rem)', lineHeight: '1.15' } } }),
+			p(intro, { style: { typography: { fontSize: '1.2rem' }, color: { text: '#e6ebf2' } } }),
+			buttons(ctas),
+		]),
 	]);
 
 const stats = (items) =>
 	section(C.magenta, [
 		columns(items.map(([n, l]) => [
-			p(n, { align: 'center', textColor: C.white, style: { typography: { fontSize: '2.2rem', fontWeight: '800', lineHeight: '1.1' } } }),
-			p(l, { align: 'center', textColor: C.white, style: { typography: { fontSize: '15px' } } }),
+			p(n, { align: 'center', textColor: C.white, style: { typography: { fontSize: '2.2rem', fontWeight: '800', lineHeight: '1.1' }, spacing: { margin: { bottom: '4px' } } } }),
+			p(l, { align: 'center', textColor: C.white, style: { typography: { fontSize: '15px' }, spacing: { margin: { top: '0' } } } }),
 		]), '16px'),
 	], { pad: '40px' });
 

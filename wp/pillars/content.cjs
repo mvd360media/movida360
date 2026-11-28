@@ -110,7 +110,7 @@ const tours = {
 	blocks: [
 		hero({
 			imgId: 1558, imgUrl: U + 'R0010300_20241101204923-scaled.jpg',
-			eyebrowText: 'Google Street View Trusted · Valencia',
+			eyebrowText: 'Google Street View Trusted · Valencia y toda España',
 			h1: 'Tours virtuales 360° en Valencia para que te elijan antes de entrar',
 			intro: 'Tour 360°, actualización de Street View y optimización de tu ficha de Google en un solo servicio. Pago único, sin cuotas, y no pagas nada hasta que tu tour está publicado.',
 			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
@@ -172,7 +172,7 @@ const tours = {
 					['+40,4 %', 'interacciones con el perfil en agosto 2026 frente a agosto 2025'],
 					['+40,5 %', 'solicitudes de cómo llegar (104 en el mes)'],
 					['+20 %', 'llamadas desde Google'],
-					['1 ficha duplicada', 'detectada y eliminada para concentrar todas las búsquedas en su perfil oficial'],
+					['1 ficha duplicada', 'eliminada: su perfil oficial pasó a concentrar todas las búsquedas'],
 				], 'https://maps.app.goo.gl/aRqEYm5vLaAqp3wHA'),
 				caseCard('Clinic Sur', 'Clínica dental · Murcia', [
 					['+46 %', 'interacciones con el perfil en junio 2026 frente a junio 2025'],
@@ -180,6 +180,7 @@ const tours = {
 					['+5,9 %', 'llamadas desde Google'],
 				], 'https://maps.app.goo.gl/SFFKDf8VRDmU4T639'),
 			], '24px'),
+			p('Trabajamos en toda España: también confían en nosotros alojamientos como Villa The Rock, gimnasios, restaurantes y comercios de todo tipo.', { align: 'center' }),
 			p('Fuente: Perfil de Empresa de Google de cada cliente.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } }),
 		]),
 		section(C.dark, [
@@ -203,6 +204,7 @@ const tours = {
 				['¿Tengo que pagar por adelantado?', 'No. El pago es único, sin cuotas mensuales, y se realiza cuando el tour ya está creado y publicado en tu perfil de Google.'],
 				['¿Cuánto cuesta un tour virtual?', 'Depende del tamaño del espacio y de lo que incluya el servicio. Tras la visita te enviamos una propuesta cerrada, sin sorpresas.'],
 				['¿Tengo que cerrar el negocio durante la sesión?', 'Recomendamos hacerla con el espacio despejado para que luzca impecable. La programamos en el momento que menos afecte a tu actividad.'],
+				['¿Trabajáis fuera de Valencia?', 'Sí. Estamos en Torrent (Valencia), pero realizamos tours virtuales 360° en toda España.'],
 				['Tengo fichas duplicadas en Google Maps, ¿podéis ayudarme?', 'Sí. Las fichas duplicadas o falsas dividen tus búsquedas y reseñas. Gestionamos su eliminación y te damos soporte para evitar que vuelvan a aparecer.'],
 			]),
 		]),
@@ -273,6 +275,11 @@ const eventos = {
 	],
 };
 
-const pages = [marketing, tours, eventos].map((pg) => ({ ...pg, content: render(pg.blocks), blocks: undefined }));
+// El serializador deja vacíos los bloques core/html en Node: se rellenan aquí en orden
+const fillHtml = (html) => { let i = 0; return html.replace(/<!-- wp:html \/-->/g, () => {
+	const src = EMBEDS[i]; i++;
+	return `<!-- wp:html -->\n<iframe src="${src}" title="Ejemplo de tour virtual 360 en Google Maps ${i}" style="border:0;width:100%;aspect-ratio:4/3;border-radius:12px" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>\n<!-- /wp:html -->`;
+}); };
+const pages = [marketing, tours, eventos].map((pg) => ({ ...pg, content: fillHtml(render(pg.blocks)), blocks: undefined }));
 require('fs').writeFileSync(__dirname + '/pillars.json', JSON.stringify(pages, null, 1));
 pages.forEach((pg) => console.log(pg.slug, pg.content.length, 'bytes'));
