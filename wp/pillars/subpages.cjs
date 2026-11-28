@@ -136,7 +136,7 @@ const home = {
 			columns([
 				card([img(mm('id1133').id, mm('id1133').large, 'Collage de fotografía gastronómica para redes sociales', '16/10'), h(3, 'Marketing digital', { style: { typography: { fontSize: '1.6rem' } } }), muted('SEO local, diseño web, gestión de redes sociales, fotografía de producto y campañas de captación de clientes.'), link('Ver marketing digital', '/marketing-digital/')]),
 				card([img(mm('id1134').id, mm('id1134').large, 'Tour virtual 360 interactivo con flechas de navegación de Google Street View', '16/10'), h(3, 'Tours virtuales 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Fotógrafos Google Street View Trusted: recorridos interactivos en Google Maps, ficha optimizada y pago al publicar.'), link('Ver tours virtuales', '/tours-virtuales/')]),
-				card([photo('eventos-360-valencia-videomaton-espejo-magico-fotomosaico.webp', 'Collage de experiencias para eventos: videomatón 360, espejo mágico, fotomosaico y fotomatón', '16/10'), h(3, 'Eventos y experiencias 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Videomatón 360°, espejo mágico, fotomatones y fotomosaico para bodas, festivales y eventos de empresa.'), link('Ver experiencias para eventos', '/eventos/')]),
+				card([photo('eventos-360-valencia-collage.webp', 'Collage de experiencias para eventos: videomatón 360, espejo mágico, fotomosaico y fotomatón', '16/10'), h(3, 'Eventos y experiencias 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Videomatón 360°, espejo mágico, fotomatones y fotomosaico para bodas, festivales y eventos de empresa.'), link('Ver experiencias para eventos', '/eventos/')]),
 			], '24px'),
 		]),
 		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['+7 años', 'Animando bodas y eventos'], ['+10', 'Máquinas para eventos'], ['4 países', 'España, México, Argentina y Costa Rica']]),
@@ -154,9 +154,9 @@ const home = {
 		]),
 		section(C.dark2, [
 			...sectionHead('Clientes', 'Marcas y negocios que confían en nosotros', 'Hemos trabajado con restaurantes, clínicas, alojamientos, empresas, festivales e instituciones.'),
-			...[[['id1189', 'Logo de Nou Dent Clínicas Dentales'], ['id1195', 'Logo de Vitestetic'], ['id1206', 'Logo de La Torreta']],
+			B('core/group', { layout: { type: 'constrained', contentSize: '620px' } }, [[['id1189', 'Logo de Nou Dent Clínicas Dentales'], ['id1195', 'Logo de Vitestetic'], ['id1206', 'Logo de La Torreta']],
 				[['id1190', 'Logo de Napule Pizzeria Trattoria'], ['id1188', 'Logo de Sabbia'], ['id1197', 'Logo de El Tarantín Chiflado']]].map((row) =>
-				B('core/columns', { isStackedOnMobile: false, style: { spacing: { blockGap: { top: '16px', left: '16px' } } } }, row.map(([k, alt]) => B('core/column', {}, [logo(k, alt)])))),
+				B('core/columns', { isStackedOnMobile: false, style: { spacing: { blockGap: { top: '16px', left: '16px' } } } }, row.map(([k, alt]) => B('core/column', {}, [logo(k, alt)]))))),
 			B('core/spacer', { height: '20px' }),
 			muted('También: TransGlory, Mahou, Shop in Andorra Festival, Ayuntamiento de Mislata, MediterranIA, WAVEPOL, Cafetería Sa Calma, Clinic Sur, Villa The Rock, Delorean Lounge, Vandal Lounge y Duboh Lashes & Beauty.', { align: 'center' }),
 		]),

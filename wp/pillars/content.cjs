@@ -234,11 +234,14 @@ const eventos = {
 		section(C.dark2, [
 			...sectionHead('Nuestras experiencias', 'Elige la experiencia para tu evento', 'Todas se personalizan con el diseño de tu boda, tu evento o el logo de tu empresa.'),
 			...grid([
-				card([h(3, 'Videomatón 360°', ATTRS_HERO), muted('Plataforma giratoria que graba vídeos en cámara lenta 360° listos para compartir en redes al momento. La sensación de cualquier fiesta.'), link('Ver detalles', SUB.fotomatones)]),
-				card([h(3, 'Espejo mágico', ATTRS_HERO), muted('Fotomatón con forma de espejo interactivo: animaciones en pantalla, diseño personalizado e impresión instantánea con un acabado elegante.'), link('Ver detalles', SUB.fotomatones)]),
-				card([h(3, 'Fotomatón', ATTRS_HERO), muted('Fotos ilimitadas en formato 10×15 o tira 15×5, con atrezo y álbum de recuerdo incluido.'), link('Ver detalles', SUB.fotomatones)]),
-				card([h(3, 'Fotomosaico', ATTRS_HERO), muted('Las fotos de tus invitados forman, pieza a pieza, una gran imagen final que os lleváis de recuerdo.'), link('Ver detalles', SUB.fotomatones)]),
-			], 2),
+				card([h(3, 'Videomatón 360°', ATTRS_HERO), muted('Plataforma giratoria que graba vídeos en cámara lenta 360° listos para compartir en redes al momento con un QR. La sensación de cualquier fiesta.'), link('Ver videomatón 360°', '/eventos/videomaton-360-valencia/')]),
+				card([h(3, 'Espejo mágico', ATTRS_HERO), muted('Espejo de cuerpo entero con marco dorado: animaciones en pantalla, diseño personalizado e impresión instantánea con un acabado elegante.'), link('Ver espejo mágico', '/eventos/espejo-magico-valencia/')]),
+				card([h(3, 'Fotomatón Ibiza', ATTRS_HERO), muted('Columna con pantalla grande y marco LED: fotos ilimitadas en 10×15 o tira 15×5, con atrezo y alfombra roja.'), link('Ver fotomatón Ibiza', '/eventos/fotomaton-ibiza-valencia/')]),
+				card([h(3, 'Fotomatón low cost', ATTRS_HERO), muted('Nuestro fotomatón más compacto: fotos impresas sin límite, fotos digitales al instante y vídeos entrevista 4K.'), link('Ver fotomatón low cost', '/eventos/fotomaton-low-cost-valencia/')]),
+				card([h(3, 'Pack espejo mágico + videomatón', ATTRS_HERO), muted('Las dos experiencias más pedidas en el mismo evento, con asistentes para las dos máquinas.'), link('Ver el pack', '/eventos/pack-espejo-magico-videomaton-360/')]),
+				card([h(3, 'Fotomosaico', ATTRS_HERO), muted('Las fotos de tus invitados forman, pieza a pieza, una gran imagen final que os lleváis de recuerdo.'), link('Ver fotomosaico', '/eventos/fotomosaico-valencia/')]),
+			], 3),
+			p('<a href="/eventos/fotomatones-valencia/"><strong>Ver todos nuestros fotomatones en Valencia →</strong></a>', { align: 'center' }),
 		]),
 		section(C.dark, [
 			...sectionHead('Tipos de evento', 'Para cualquier celebración'),
