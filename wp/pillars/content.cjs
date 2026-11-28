@@ -161,7 +161,7 @@ const tours = {
 			]),
 		]),
 		section(C.dark2, [
-			...sectionHead('Casos reales', 'Resultados medidos en Google', 'Datos de los Perfiles de Empresa de nuestros clientes, publicados con su permiso. Los comparamos con el mismo mes del año anterior para descontar la temporada.'),
+			...sectionHead('Casos reales', 'Resultados medidos en Google', 'Un tour 360° y una ficha bien configurada siguen trabajando para el negocio mes tras mes. Estos son datos reales de los Perfiles de Empresa de nuestros clientes, comparados con el mismo mes del año anterior.'),
 			columns([
 				caseCard('WAVEPOL', 'Alquiler de barcos · Marina de Valencia', [
 					['+30,6 %', 'llamadas desde Google en julio 2026 frente a julio 2025 (en junio: +2 %)'],
@@ -172,8 +172,14 @@ const tours = {
 					['+40,4 %', 'interacciones con el perfil en agosto 2026 frente a agosto 2025'],
 					['+40,5 %', 'solicitudes de cómo llegar (104 en el mes)'],
 					['+20 %', 'llamadas desde Google'],
+					['1 ficha duplicada', 'detectada y eliminada para concentrar todas las búsquedas en su perfil oficial'],
 				], 'https://maps.app.goo.gl/aRqEYm5vLaAqp3wHA'),
-			], '28px'),
+				caseCard('Clinic Sur', 'Clínica dental · Murcia', [
+					['+46 %', 'interacciones con el perfil en junio 2026 frente a junio 2025'],
+					['+41,3 %', 'solicitudes de cómo llegar (65 en el mes)'],
+					['+5,9 %', 'llamadas desde Google'],
+				], 'https://maps.app.goo.gl/SFFKDf8VRDmU4T639'),
+			], '24px'),
 			p('Fuente: Perfil de Empresa de Google de cada cliente.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } }),
 		]),
 		section(C.dark, [
