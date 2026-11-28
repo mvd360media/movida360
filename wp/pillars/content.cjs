@@ -16,6 +16,17 @@ const crossSell = (title, items, bg = C.dark) => section(bg, [
 	columns(items.map(([t, d, u, cta]) => card([h(3, t, { style: { typography: { fontSize: '1.4rem' } } }), muted(d), link(cta, u)]))),
 ]);
 
+
+const caseCard = (name, sector, rows, mapsUrl) => card([
+	h(3, name, { style: { typography: { fontSize: '1.6rem' } } }),
+	p(sector, { textColor: C.magenta, style: { typography: { fontSize: '14px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px' } } }),
+	...rows.flatMap(([n, l]) => [
+		p(n, { style: { typography: { fontSize: '2rem', fontWeight: '800', lineHeight: '1.1' }, spacing: { margin: { top: '14px' } } } }),
+		muted(l),
+	]),
+	p(`<a href="${mapsUrl}" target="_blank" rel="noreferrer noopener"><strong>Ver su perfil en Google Maps →</strong></a>`),
+]);
+
 const ATTRS_HERO = { style: { typography: { fontSize: '1.4rem' } } };
 
 /* ---------------------------------------------------------------- MARKETING */
@@ -118,11 +129,12 @@ const tours = {
 		]),
 		section(C.dark, [
 			columns([
-				[img(1559, T('R0010309_20241115121402'), 'Fachada de un negocio local fotografiada en 360 para Google Street View', '2/1')],
+				[B('core/image', { id: 1613, url: U26 + 'revista-asinomas-movida-360-street-view-trusted-880x1024.webp', alt: 'Equipo de Movida 360 con chaquetas de Google Street View Trusted en la revista Asínomás (Guaranda, Ecuador)', caption: 'Nuestro equipo en la revista Asínomás (Guaranda, Ecuador).', sizeSlug: 'large', linkDestination: 'none', style: { border: { radius: '12px' } } })],
 				[
 					L.eyebrow('Certificados por Google', 'left'),
 					h(2, 'Fotógrafos Google Street View Trusted'),
 					muted('Desde 2020 formamos parte del programa de fotógrafos de confianza de Google Street View: cumplimos sus estándares de calidad para capturar y publicar imágenes 360° directamente en tu ficha de Google Maps.'),
+					muted('Empezamos en Ecuador, donde la revista Asínomás contó nuestro proyecto para actualizar Street View en Guaranda, y hoy ayudamos a los negocios de Valencia a destacar en Google Maps.'),
 					muted('Tu negocio destaca en las búsquedas locales y tus clientes pueden recorrerlo desde el móvil antes de visitarte.'),
 					link('Ver tour virtual para Google Street View', SUB.streetview),
 				],
@@ -149,14 +161,20 @@ const tours = {
 			]),
 		]),
 		section(C.dark2, [
-			...sectionHead('Caso real', 'WAVEPOL: más llamadas desde Google en 30 días', 'Empresa de alquiler de barcos en la Marina de Valencia. Publicamos su tour 360° y optimizamos su ficha de Google. Estos son los datos de su Perfil de Empresa antes y 30 días después.'),
+			...sectionHead('Casos reales', 'Resultados medidos en Google', 'Datos de los Perfiles de Empresa de nuestros clientes, publicados con su permiso. Los comparamos con el mismo mes del año anterior para descontar la temporada.'),
 			columns([
-				card([p('51 → 94', { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '2.4rem', fontWeight: '800', lineHeight: '1.1' } } }), h(3, 'Llamadas desde Google', { textAlign: 'center' }), muted('Junio 2026 frente a julio 2026. En julio, +30,6 % respecto a julio del año anterior (en junio: +2 %).', { align: 'center' })]),
-				card([p('−17 % → +17 %', { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '2.4rem', fontWeight: '800', lineHeight: '1.1' } } }), h(3, 'Interacciones con el perfil', { textAlign: 'center' }), muted('Comparadas con el mismo mes del año anterior: de 1.218 en junio a 1.753 en julio.', { align: 'center' })]),
-				card([p('20.418', { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '2.4rem', fontWeight: '800', lineHeight: '1.1' } } }), h(3, 'Personas vieron su perfil', { textAlign: 'center' }), muted('En julio 2026: +32,9 % respecto a julio 2025, con 9.132 búsquedas que lo mostraron (+37,6 %).', { align: 'center' })]),
-			]),
-			p('Fuente: Perfil de Empresa de Google de WAVEPOL (publicado con su permiso). Comparar con el mismo mes del año anterior descuenta el efecto de la temporada de verano.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } }),
-			p('<a href="https://maps.app.goo.gl/LAebg7ym5Z5F6tFM7" target="_blank" rel="noreferrer noopener"><strong>Ver el perfil de WAVEPOL en Google Maps →</strong></a>', { align: 'center' }),
+				caseCard('WAVEPOL', 'Alquiler de barcos · Marina de Valencia', [
+					['+30,6 %', 'llamadas desde Google en julio 2026 frente a julio 2025 (en junio: +2 %)'],
+					['−17 % → +17 %', 'interacciones con el perfil frente al año anterior, de junio a julio'],
+					['20.418', 'personas vieron su perfil en julio (+32,9 %)'],
+				], 'https://maps.app.goo.gl/LAebg7ym5Z5F6tFM7'),
+				caseCard('Cafetería Sa Calma', 'Cafetería · Valencia', [
+					['+40,4 %', 'interacciones con el perfil en agosto 2026 frente a agosto 2025'],
+					['+40,5 %', 'solicitudes de cómo llegar (104 en el mes)'],
+					['+20 %', 'llamadas desde Google'],
+				], 'https://maps.app.goo.gl/aRqEYm5vLaAqp3wHA'),
+			], '28px'),
+			p('Fuente: Perfil de Empresa de Google de cada cliente.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } }),
 		]),
 		section(C.dark, [
 			...sectionHead('Proceso', 'Así es el proceso'),
