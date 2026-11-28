@@ -269,6 +269,11 @@ const fotomosaico = {
 
 
 /* ------------------------------------------------------------ FOTOMATÓN IBIZA */
+const strips2 = () => columns([
+	[photo('tira-fotos-fotomaton-boda-navidad.webp', 'Tira de fotos de fotomatón en una boda navideña', '1/3')],
+	[photo('tira-fotos-fotomaton-evento-corporativo-fondo-valencia.webp', 'Tira de fotos de un evento corporativo con fondo personalizado de Valencia', '1/3')],
+	[photo('tira-fotos-fotomaton-boda-invitadas.webp', 'Tira de fotos de fotomatón con invitadas de una boda', '1/3')],
+]);
 const strips = () => columns([
 	[photo('tira-fotos-fotomaton-evento-empresa.webp', 'Tira de fotos de fotomatón con el logo de una empresa', '1/3')],
 	[photo('tira-fotos-fotomaton-boda.webp', 'Tira de fotos de fotomatón con diseño de boda', '1/3')],
@@ -336,10 +341,10 @@ const ibiza = {
 const lowcost = {
 	slug: 'fotomaton-low-cost-valencia', title: 'Fotomatón Low Cost en Valencia', parent: 1594,
 	seo: { title: 'Fotomatón Low Cost en Valencia | Movida 360', desc: 'Fotomatón low cost para cumpleaños, comuniones y fiestas en Valencia: fotos impresas sin límite, fotos digitales al instante, vídeos entrevista 4K y asistente.', kw: 'fotomatón low cost Valencia' },
-	featured: m('tira-fotos-fotomaton-boda.webp').id,
+	featured: m('fotomaton-low-cost-valencia-evento.webp').id,
 	blocks: [
 		hero({
-			imgId: m('fotomaton-valencia-tiras-fotos-poster.webp').id, imgUrl: m('fotomaton-valencia-tiras-fotos-poster.webp').url,
+			imgId: m('fotomaton-low-cost-valencia-evento.webp').id, imgUrl: m('fotomaton-low-cost-valencia-evento.webp').url,
 			eyebrowText: 'Eventos · Fotomatón low cost',
 			h1: 'Fotomatón low cost en Valencia',
 			intro: 'La forma más sencilla de tener fotomatón en tu fiesta: compacto, fácil de usar y con fotos impresas sin límite. Perfecto para cumpleaños, comuniones y celebraciones.',
@@ -353,10 +358,17 @@ const lowcost = {
 			PRICE_NOTE,
 		]),
 		section(C.dark, [
-			...sectionHead('Recuerdos', 'Tiras de fotos con tu diseño'),
-			strips(),
+			...sectionHead('En acción', 'Nuestro fotomatón low cost en una fiesta real'),
+			columns([
+				[photo('fotomaton-low-cost-valencia-evento.webp', 'Fotomatón low cost con alfombra roja y postes en un cumpleaños en Valencia', '3/4')],
+				[photo('fotomaton-low-cost-cumpleanos-valencia.webp', 'Nuevo fotomatón low cost montado en una fiesta de 18 cumpleaños', '3/4')],
+			], '24px'),
 		]),
 		section(C.dark2, [
+			...sectionHead('Recuerdos', 'Tiras de fotos con tu diseño'),
+			strips2(),
+		]),
+		section(C.dark, [
 			...sectionHead('Ideal para', '¿Cuándo elegir el fotomatón low cost?'),
 			...grid([
 				card([h(3, 'Cumpleaños', A3), muted('Diversión para todas las edades sin complicaciones.')]),
@@ -364,10 +376,10 @@ const lowcost = {
 				card([h(3, 'Fiestas y celebraciones', A3), muted('Cuando quieres fotomatón con un formato más compacto.')]),
 			], 3),
 		]),
-		section(C.dark, [
+		section(C.dark2, [
 			...sectionHead('Preguntas frecuentes', 'Dudas sobre el fotomatón low cost'),
 			...faq([
-				['¿Qué diferencia hay con el fotomatón Ibiza?', 'El low cost es más compacto y sencillo; el Ibiza tiene marco LED, columna personalizable e incluye alfombra roja y postes VIP.'],
+				['¿Qué diferencia hay con el fotomatón Ibiza?', 'El low cost es más compacto y sencillo; el Ibiza tiene pantalla grande con marco LED y una columna que podemos personalizar con tu marca.'],
 				['¿Los invitados reciben las fotos en el móvil?', 'Sí, además de impresas, las fotos digitales se envían al instante.'],
 				['¿Va alguien a operar la máquina?', 'Sí, siempre va un asistente de nuestro equipo.'],
 			]),
