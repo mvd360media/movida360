@@ -182,7 +182,7 @@ const tours = {
 			], '24px'),
 			p('Trabajamos en toda España: también confían en nosotros alojamientos como Villa The Rock, gimnasios, restaurantes y comercios de todo tipo.', { align: 'center' }),
 			p('Fuente: Perfil de Empresa de Google de cada cliente.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } }),
-		]),
+		], { anchor: 'casos' }),
 		section(C.dark, [
 			...sectionHead('Proceso', 'Así es el proceso'),
 			...steps([
