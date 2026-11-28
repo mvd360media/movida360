@@ -11,7 +11,7 @@ const SUB = {
 	fotomatones: '/eventos/fotomatones-valencia/',
 };
 
-const crossSell = (title, items) => section(C.dark, [
+const crossSell = (title, items, bg = C.dark) => section(bg, [
 	...sectionHead('Movida 360', title, 'Tres líneas de negocio, un mismo objetivo: que más clientes te encuentren, te elijan y te recuerden.'),
 	columns(items.map(([t, d, u, cta]) => card([h(3, t, { style: { typography: { fontSize: '1.4rem' } } }), muted(d), link(cta, u)]))),
 ]);
@@ -149,6 +149,16 @@ const tours = {
 			]),
 		]),
 		section(C.dark2, [
+			...sectionHead('Caso real', 'WAVEPOL: más llamadas desde Google en 30 días', 'Empresa de alquiler de barcos en la Marina de Valencia. Publicamos su tour 360° y optimizamos su ficha de Google. Estos son los datos de su Perfil de Empresa antes y 30 días después.'),
+			columns([
+				card([p('51 → 94', { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '2.4rem', fontWeight: '800', lineHeight: '1.1' } } }), h(3, 'Llamadas desde Google', { textAlign: 'center' }), muted('Junio 2026 frente a julio 2026. En julio, +30,6 % respecto a julio del año anterior (en junio: +2 %).', { align: 'center' })]),
+				card([p('−17 % → +17 %', { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '2.4rem', fontWeight: '800', lineHeight: '1.1' } } }), h(3, 'Interacciones con el perfil', { textAlign: 'center' }), muted('Comparadas con el mismo mes del año anterior: de 1.218 en junio a 1.753 en julio.', { align: 'center' })]),
+				card([p('20.418', { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '2.4rem', fontWeight: '800', lineHeight: '1.1' } } }), h(3, 'Personas vieron su perfil', { textAlign: 'center' }), muted('En julio 2026: +32,9 % respecto a julio 2025, con 9.132 búsquedas que lo mostraron (+37,6 %).', { align: 'center' })]),
+			]),
+			p('Fuente: Perfil de Empresa de Google de WAVEPOL (publicado con su permiso). Comparar con el mismo mes del año anterior descuenta el efecto de la temporada de verano.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } }),
+			p('<a href="https://maps.app.goo.gl/LAebg7ym5Z5F6tFM7" target="_blank" rel="noreferrer noopener"><strong>Ver el perfil de WAVEPOL en Google Maps →</strong></a>', { align: 'center' }),
+		]),
+		section(C.dark, [
 			...sectionHead('Proceso', 'Así es el proceso'),
 			...steps([
 				['Visita y propuesta', 'Conocemos tu negocio, revisamos tu ficha de Google y te enviamos una propuesta cerrada.'],
@@ -160,8 +170,8 @@ const tours = {
 		crossSell('Completa tu presencia online', [
 			['Marketing digital', 'SEO local, diseño web y redes sociales para convertir esas visitas de Google en clientes.', '/marketing-digital/', 'Ver marketing digital'],
 			['Eventos y experiencias 360°', 'Videomatón 360°, espejo mágico y fotomatón para bodas y eventos de empresa.', '/eventos/', 'Ver experiencias para eventos'],
-		]),
-		section(C.dark2, [
+		], C.dark2),
+		section(C.dark, [
 			...sectionHead('Preguntas frecuentes', 'Dudas sobre los tours virtuales 360°'),
 			...faq([
 				['¿Qué es Google Street View Trusted?', 'Es el programa de Google que reconoce a los fotógrafos que cumplen sus estándares de calidad para publicar imágenes 360° en Google Maps.'],
