@@ -92,7 +92,7 @@ const tours = {
 	title: 'Tours Virtuales 360° en Valencia',
 	seo: {
 		title: 'Tours Virtuales 360° en Valencia | Google Street View',
-		desc: 'Fotógrafos Google Street View Trusted en Valencia. Tours virtuales 360° para restaurantes, hoteles, gimnasios, inmobiliarias y comercios.',
+		desc: 'Fotógrafos Google Street View Trusted en Valencia. Tour 360°, ficha de Google optimizada y revisión a 30 días. Pago único al publicar.',
 		kw: 'tour virtual 360 Valencia',
 	},
 	featured: 1558,
@@ -101,10 +101,10 @@ const tours = {
 			imgId: 1558, imgUrl: U + 'R0010300_20241101204923-scaled.jpg',
 			eyebrowText: 'Google Street View Trusted · Valencia',
 			h1: 'Tours virtuales 360° en Valencia para que te elijan antes de entrar',
-			intro: 'Mostramos tu negocio en Google Maps, en tu web y en redes con recorridos 360° de calidad profesional. Más confianza, más visitas y más clientes desde Google.',
+			intro: 'Tour 360°, actualización de Street View y optimización de tu ficha de Google en un solo servicio. Pago único, sin cuotas, y no pagas nada hasta que tu tour está publicado.',
 			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
 		}),
-		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['360°', 'Interiores y exteriores'], ['Maps', 'Publicación en tu ficha de Google'], ['Web', 'Integrable en tu web y redes']]),
+		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['0 €', 'Por adelantado: pagas al publicar'], ['Pago único', 'Sin cuotas mensuales'], ['30 días', 'Revisión de resultados incluida']]),
 		section(C.dark2, [
 			...sectionHead('Sectores', 'Un tour virtual para cada tipo de negocio', 'Cada espacio se fotografía de forma distinta. Adaptamos el recorrido a lo que tu cliente quiere ver antes de decidirse.'),
 			...grid([
@@ -133,20 +133,28 @@ const tours = {
 			columns(EMBEDS.map((src, i) => [embed(src, `Ejemplo de tour virtual 360 en Google Maps ${i + 1}`)])),
 		]),
 		section(C.dark, [
-			...sectionHead('Beneficios', '¿Qué gana tu negocio con un tour virtual 360°?'),
+			...sectionHead('Qué incluye', 'Mucho más que fotos 360°: un servicio completo para Google', 'Cada proyecto se adapta a tu negocio, pero estas son las piezas con las que trabajamos.'),
 			...grid([
-				card([h(3, 'Más visibilidad en Google', ATTRS_HERO), muted('Una ficha con contenido 360° es más completa y atractiva en Google Maps y en la búsqueda local.')]),
-				card([h(3, 'Más confianza', ATTRS_HERO), muted('El cliente ve exactamente lo que va a encontrar. Menos incertidumbre, más decisiones a tu favor.')]),
-				card([h(3, 'Diferenciación', ATTRS_HERO), muted('Destaca frente a la competencia de tu zona que solo muestra un par de fotos.')]),
+				card([h(3, 'Tour 360° y actualización de Street View', ATTRS_HERO), muted('Sesión fotográfica profesional bajo los estándares de Google Street View Trusted, con el espacio despejado para que luzca impecable.')]),
+				card([h(3, 'Ficha de Google optimizada', ATTRS_HERO), muted('Configuramos a fondo tu perfil de empresa en Google y trabajamos el SEO local para que aparezcas más y conviertas visitas en clientes.')]),
+				card([h(3, 'Código para tu web', ATTRS_HERO), muted('Te entregamos el código HTML del recorrido publicado para insertarlo en tu web, o que lo haga tu agencia en minutos.')]),
+				card([h(3, 'Fichas duplicadas o falsas', ATTRS_HERO), muted('Si detectamos perfiles duplicados que dividen tus búsquedas, gestionamos su eliminación para que toda la fuerza vaya a tu ficha oficial.')]),
+				card([h(3, 'Fotos para redes, web y OTAs', ATTRS_HERO), muted('Material fotográfico en alta calidad listo para tus redes sociales, promociones y plataformas de reservas.')]),
+				card([h(3, 'Kit de reseñas NFC', ATTRS_HERO), muted('Tarjeta NFC para que tus clientes te dejen una reseña en Google acercando el móvil, sin buscar ni escribir enlaces.')]),
 			], 3),
+			B('core/spacer', { height: '20px' }),
+			card([
+				h(3, 'Garantía y revisión a los 30 días', { textAlign: 'center' }),
+				muted('Antes de empezar guardamos una captura de tu perfil de Google. Entre 20 y 30 días después de publicar, revisamos juntos las estadísticas, medimos el impacto real y hacemos los ajustes necesarios.', { align: 'center' }),
+			]),
 		]),
 		section(C.dark2, [
 			...sectionHead('Proceso', 'Así es el proceso'),
 			...steps([
-				['Consulta', 'Nos cuentas tu negocio y preparamos un presupuesto a medida.'],
-				['Sesión 360°', 'Fotografiamos tu espacio en el horario que menos afecte a tu actividad.'],
-				['Edición', 'Procesamos las imágenes y montamos el recorrido virtual.'],
-				['Publicación', 'Lo publicamos en Google Maps y te damos el enlace para tu web y redes.'],
+				['Visita y propuesta', 'Conocemos tu negocio, revisamos tu ficha de Google y te enviamos una propuesta cerrada.'],
+				['Sesión 360°', 'Fotografiamos con el espacio despejado, en el día y la hora que mejor te vengan.'],
+				['Publicación', 'Publicamos el tour en Google Maps, optimizamos tu ficha y te damos el código para tu web. Solo entonces pagas.'],
+				['Revisión a 30 días', 'Comparamos las estadísticas con el punto de partida y ajustamos lo necesario.'],
 			]),
 		]),
 		crossSell('Completa tu presencia online', [
@@ -158,8 +166,10 @@ const tours = {
 			...faq([
 				['¿Qué es Google Street View Trusted?', 'Es el programa de Google que reconoce a los fotógrafos que cumplen sus estándares de calidad para publicar imágenes 360° en Google Maps.'],
 				['¿El tour se puede insertar en mi web?', 'Sí. Además de publicarlo en Google Maps, te facilitamos el enlace o el código para integrarlo en tu web y compartirlo en redes sociales.'],
-				['¿Tengo que cerrar el negocio durante la sesión?', 'No necesariamente. Acordamos contigo el momento que menos afecte a tu actividad para que el espacio luzca bien.'],
-				['¿Cuánto cuesta un tour virtual?', 'Depende del tamaño del espacio y del número de puntos de vista. Pídenos presupuesto sin compromiso.'],
+				['¿Tengo que pagar por adelantado?', 'No. El pago es único, sin cuotas mensuales, y se realiza cuando el tour ya está creado y publicado en tu perfil de Google.'],
+				['¿Cuánto cuesta un tour virtual?', 'Depende del tamaño del espacio y de lo que incluya el servicio. Tras la visita te enviamos una propuesta cerrada, sin sorpresas.'],
+				['¿Tengo que cerrar el negocio durante la sesión?', 'Recomendamos hacerla con el espacio despejado para que luzca impecable. La programamos en el momento que menos afecte a tu actividad.'],
+				['Tengo fichas duplicadas en Google Maps, ¿podéis ayudarme?', 'Sí. Las fichas duplicadas o falsas dividen tus búsquedas y reseñas. Gestionamos su eliminación y te damos soporte para evitar que vuelvan a aparecer.'],
 			]),
 		]),
 		ctaBand('Haz que tus clientes entren en tu negocio desde Google', 'Pide tu presupuesto de tour virtual 360° sin compromiso.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),
