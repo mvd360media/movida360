@@ -1,0 +1,225 @@
+// Contenido de las 3 páginas pilar de movida360.eu
+const L = require('./lib.cjs');
+const { B, C, p, muted, h, section, sectionHead, card, img, columns, grid, link, hero, stats, steps, faq, ctaBand, render } = L;
+
+const U = 'https://movida360.eu/wp-content/uploads/2024/11/';
+const TEL = 'tel:+34603603668';
+const CONTACT = '/contacto/';
+const SUB = {
+	redes: '/marketing-digital/redes-sociales-valencia/',
+	streetview: '/tours-virtuales/google-street-view/',
+	fotomatones: '/eventos/fotomatones-valencia/',
+};
+
+const crossSell = (title, items) => section(C.dark, [
+	...sectionHead('Movida 360', title, 'Tres líneas de negocio, un mismo objetivo: que más clientes te encuentren, te elijan y te recuerden.'),
+	columns(items.map(([t, d, u, cta]) => card([h(3, t, { style: { typography: { fontSize: '1.4rem' } } }), muted(d), link(cta, u)]))),
+]);
+
+const ATTRS_HERO = { style: { typography: { fontSize: '1.4rem' } } };
+
+/* ---------------------------------------------------------------- MARKETING */
+const marketing = {
+	slug: 'marketing-digital',
+	title: 'Marketing Digital en Valencia',
+	seo: {
+		title: 'Marketing Digital en Valencia | SEO Local, Webs y Redes | Movida 360',
+		desc: 'Agencia de marketing digital en Torrent (Valencia): SEO local, diseño web, gestión de redes sociales y captación de clientes. Pide tu presupuesto sin compromiso.',
+		kw: 'marketing digital Valencia',
+	},
+	featured: 1529,
+	blocks: [
+		hero({
+			imgId: 1529, imgUrl: U + 'tirando-foto.webp',
+			eyebrowText: 'Agencia de marketing digital · Torrent, Valencia',
+			h1: 'Marketing digital en Valencia que convierte visitas en clientes',
+			intro: 'SEO local, diseño web, redes sociales y captación de leads para negocios que quieren aparecer primero en Google y llenar su agenda, no solo sumar likes.',
+			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
+		}),
+		stats([['Local', 'Equipo en Torrent, Valencia'], ['360°', 'Estrategia, contenido y medición'], ['Google', 'Maps, Business Profile y Street View'], ['A medida', 'Planes según tu negocio']]),
+		section(C.dark2, [
+			...sectionHead('Servicios', 'Servicios de marketing digital para negocios locales', 'Todo lo que necesitas para que te encuentren, confíen en ti y te contacten. Puedes contratar un servicio suelto o un plan integral.'),
+			...grid([
+				card([h(3, 'SEO local y Google Business Profile', ATTRS_HERO), muted('Optimizamos tu ficha de Google, tu web y tus reseñas para que aparezcas en el mapa cuando alguien busca lo que vendes en tu zona.')]),
+				card([h(3, 'Diseño web WordPress', ATTRS_HERO), muted('Webs rápidas, adaptadas a móvil y pensadas para convertir: estructura SEO, formularios y llamadas a la acción desde el primer día.')]),
+				card([h(3, 'Gestión de redes sociales', ATTRS_HERO), muted('Community manager en Valencia: calendario editorial, contenido propio, gestión de la comunidad e informes de resultados.'), link('Ver gestión de redes sociales', SUB.redes)]),
+				card([h(3, 'Captación de leads', ATTRS_HERO), muted('Landing pages, formularios y campañas orientadas a conseguir contactos reales y medibles, no solo tráfico.')]),
+				card([h(3, 'Fotografía y contenido de marca', ATTRS_HERO), muted('Fotografía profesional de producto, gastronomía, espacios y equipo para tu web, tu ficha de Google y tus redes.')]),
+				card([h(3, 'Tour virtual 360° en Google', ATTRS_HERO), muted('El complemento perfecto para tu SEO local: deja que tus clientes entren en tu negocio desde Google Maps.'), link('Ver tours virtuales', '/tours-virtuales/')]),
+			], 3),
+		]),
+		section(C.dark, [
+			...sectionHead('Por qué Movida 360', 'Marketing con los pies en tu barrio'),
+			columns([
+				[h(3, 'Conocemos el mercado local', ATTRS_HERO), muted('Trabajamos desde Torrent para negocios de Valencia y su área metropolitana. Sabemos cómo busca tu cliente y qué competencia tienes cerca.')],
+				[h(3, 'Todo bajo un mismo equipo', ATTRS_HERO), muted('Web, Google, redes, fotografía y tours 360°: sin coordinar a cinco proveedores distintos ni perder el hilo de la estrategia.')],
+				[h(3, 'Resultados que se miden', ATTRS_HERO), muted('Definimos objetivos claros —llamadas, formularios, reservas— y te enseñamos cada mes qué está funcionando y qué ajustamos.')],
+			]),
+		]),
+		section(C.dark2, [
+			...sectionHead('Método', 'Cómo trabajamos'),
+			...steps([
+				['Auditoría', 'Analizamos tu web, tu ficha de Google, tus redes y a tu competencia local.'],
+				['Estrategia', 'Priorizamos las acciones con más impacto para tu negocio y tu presupuesto.'],
+				['Ejecución', 'Ponemos en marcha la web, el SEO, el contenido y las campañas.'],
+				['Medición', 'Informes claros y mejora continua según los datos.'],
+			]),
+		]),
+		crossSell('¿Buscas algo más que marketing?', [
+			['Tours virtuales 360°', 'Fotógrafos certificados Google Street View Trusted. Muestra tu local en Google Maps y genera confianza antes de la visita.', '/tours-virtuales/', 'Ver tours virtuales'],
+			['Eventos y experiencias 360°', 'Videomatón 360°, espejo mágico, fotomatón y fotomosaico para bodas y eventos de empresa en Valencia.', '/eventos/', 'Ver experiencias para eventos'],
+		]),
+		section(C.dark2, [
+			...sectionHead('Preguntas frecuentes', 'Dudas habituales sobre marketing digital'),
+			...faq([
+				['¿Cuánto tarda en notarse el SEO local?', 'Las mejoras en la ficha de Google suelen notarse en pocas semanas; el posicionamiento orgánico de la web es un trabajo de meses. Te mostramos la evolución desde el primer informe.'],
+				['¿Trabajáis solo con negocios de Valencia?', 'Nuestra especialidad es el negocio local de Valencia y alrededores (Torrent, Paterna, Aldaia, Picassent…), pero también trabajamos en remoto con empresas de toda España.'],
+				['¿Puedo contratar solo la gestión de redes o solo la web?', 'Sí. Puedes empezar por un servicio concreto y ampliarlo cuando lo necesites.'],
+				['¿Hay permanencia?', 'Te lo explicamos con detalle en el presupuesto, adaptado a los servicios que elijas. Pregúntanos sin compromiso.'],
+			]),
+		]),
+		ctaBand('¿Hablamos de tu proyecto?', 'Cuéntanos qué necesitas y te preparamos una propuesta sin compromiso.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),
+	],
+};
+
+/* ---------------------------------------------------------------- TOURS */
+const T = (n) => U + n + '-1024x512.jpg';
+const tours = {
+	slug: 'tours-virtuales',
+	title: 'Tours Virtuales 360° en Valencia',
+	seo: {
+		title: 'Tours Virtuales 360° en Valencia | Google Street View | Movida 360',
+		desc: 'Fotógrafos certificados Google Street View Trusted en Valencia. Tours virtuales 360° para restaurantes, hoteles, inmobiliarias y negocios locales. Pide presupuesto.',
+		kw: 'tour virtual 360 Valencia',
+	},
+	featured: 1558,
+	blocks: [
+		hero({
+			imgId: 1558, imgUrl: U + 'R0010300_20241101204923-scaled.jpg',
+			eyebrowText: 'Google Street View Trusted · Valencia',
+			h1: 'Tours virtuales 360° en Valencia para que te elijan antes de entrar',
+			intro: 'Mostramos tu negocio en Google Maps, en tu web y en redes con recorridos 360° de calidad profesional. Más confianza, más visitas y más clientes desde Google.',
+			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
+		}),
+		stats([['Google', 'Fotógrafos Street View Trusted'], ['360°', 'Interiores y exteriores'], ['Maps', 'Publicación en tu ficha de Google'], ['Web', 'Integrable en tu web y redes']]),
+		section(C.dark2, [
+			...sectionHead('Sectores', 'Un tour virtual para cada tipo de negocio', 'Cada espacio se fotografía de forma distinta. Adaptamos el recorrido a lo que tu cliente quiere ver antes de decidirse.'),
+			...grid([
+				card([img(1552, T('R0010152_20240929110116'), 'Tour virtual 360 de la terraza de un restaurante en Valencia', '2/1'), h(3, 'Restaurantes y bares', ATTRS_HERO), muted('Que tus comensales vean el ambiente, las mesas y la terraza antes de reservar.')]),
+				card([img(1564, T('R0011942_20240215075035'), 'Tour virtual 360 de una habitación de hotel', '2/1'), h(3, 'Hoteles y alojamientos', ATTRS_HERO), muted('Habitaciones, zonas comunes e instalaciones: menos dudas y más reservas directas.')]),
+				card([img(1563, T('R0011917_20240213175421'), 'Recorrido virtual 360 de una vivienda para inmobiliaria', '2/1'), h(3, 'Inmobiliarias', ATTRS_HERO), muted('Visitas virtuales que filtran curiosos y traen compradores e inquilinos realmente interesados.')]),
+				card([img(1565, T('R0011955_20240215094036'), 'Tour virtual 360 de un centro de estética', '2/1'), h(3, 'Clínicas, tiendas y comercios', ATTRS_HERO), muted('Transmite profesionalidad y confianza enseñando tus instalaciones tal y como son.')]),
+			], 2),
+		]),
+		section(C.dark, [
+			columns([
+				[img(1559, T('R0010309_20241115121402'), 'Fachada de un negocio local fotografiada en 360 para Google Street View', '2/1')],
+				[
+					L.eyebrow('Certificados por Google', 'left'),
+					h(2, 'Fotógrafos Google Street View Trusted'),
+					muted('Formamos parte del programa de fotógrafos de confianza de Google: cumplimos sus estándares de calidad para capturar y publicar imágenes 360° directamente en tu ficha de Google Maps.'),
+					muted('Tu negocio destaca en las búsquedas locales y tus clientes pueden recorrerlo desde el móvil antes de visitarte.'),
+					link('Ver tour virtual para Google Street View', SUB.streetview),
+				],
+			], '40px'),
+		]),
+		section(C.dark2, [
+			...sectionHead('Beneficios', '¿Qué gana tu negocio con un tour virtual 360°?'),
+			...grid([
+				card([h(3, 'Más visibilidad en Google', ATTRS_HERO), muted('Una ficha con contenido 360° es más completa y atractiva en Google Maps y en la búsqueda local.')]),
+				card([h(3, 'Más confianza', ATTRS_HERO), muted('El cliente ve exactamente lo que va a encontrar. Menos incertidumbre, más decisiones a tu favor.')]),
+				card([h(3, 'Diferenciación', ATTRS_HERO), muted('Destaca frente a la competencia de tu zona que solo muestra un par de fotos.')]),
+			], 3),
+		]),
+		section(C.dark, [
+			...sectionHead('Proceso', 'Así es el proceso'),
+			...steps([
+				['Consulta', 'Nos cuentas tu negocio y preparamos un presupuesto a medida.'],
+				['Sesión 360°', 'Fotografiamos tu espacio en el horario que menos afecte a tu actividad.'],
+				['Edición', 'Procesamos las imágenes y montamos el recorrido virtual.'],
+				['Publicación', 'Lo publicamos en Google Maps y te damos el enlace para tu web y redes.'],
+			]),
+		]),
+		crossSell('Completa tu presencia online', [
+			['Marketing digital', 'SEO local, diseño web y redes sociales para convertir esas visitas de Google en clientes.', '/marketing-digital/', 'Ver marketing digital'],
+			['Eventos y experiencias 360°', 'Videomatón 360°, espejo mágico y fotomatón para bodas y eventos de empresa.', '/eventos/', 'Ver experiencias para eventos'],
+		]),
+		section(C.dark2, [
+			...sectionHead('Preguntas frecuentes', 'Dudas sobre los tours virtuales 360°'),
+			...faq([
+				['¿Qué es Google Street View Trusted?', 'Es el programa de Google que reconoce a los fotógrafos que cumplen sus estándares de calidad para publicar imágenes 360° en Google Maps.'],
+				['¿El tour se puede insertar en mi web?', 'Sí. Además de publicarlo en Google Maps, te facilitamos el enlace o el código para integrarlo en tu web y compartirlo en redes sociales.'],
+				['¿Tengo que cerrar el negocio durante la sesión?', 'No necesariamente. Acordamos contigo el momento que menos afecte a tu actividad para que el espacio luzca bien.'],
+				['¿Cuánto cuesta un tour virtual?', 'Depende del tamaño del espacio y del número de puntos de vista. Pídenos presupuesto sin compromiso.'],
+			]),
+		]),
+		ctaBand('Haz que tus clientes entren en tu negocio desde Google', 'Pide tu presupuesto de tour virtual 360° sin compromiso.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),
+	],
+};
+
+/* ---------------------------------------------------------------- EVENTOS */
+const eventos = {
+	slug: 'eventos',
+	title: 'Experiencias 360° para Bodas y Eventos en Valencia',
+	seo: {
+		title: 'Videomatón 360, Espejo Mágico y Fotomatón para Eventos en Valencia',
+		desc: 'Alquiler de videomatón 360°, espejo mágico, fotomatón y fotomosaico para bodas, comuniones y eventos de empresa en Valencia. Más de 7 años de experiencia.',
+		kw: 'videomatón 360 Valencia',
+	},
+	featured: 1531,
+	blocks: [
+		hero({
+			imgId: 1531, imgUrl: U + 'Events.jpg.webp',
+			eyebrowText: 'Bodas · Comuniones · Eventos de empresa',
+			h1: 'Experiencias 360° para bodas y eventos en Valencia',
+			intro: 'Videomatón 360°, espejo mágico, fotomatón y fotomosaico personalizados con tu estilo o tu marca. Diversión garantizada para tus invitados y recuerdos que se llevan a casa.',
+			ctas: [['Consultar disponibilidad', CONTACT], ['Llamar: 603 603 668', TEL, true]],
+		}),
+		stats([['+10', 'Máquinas disponibles'], ['+7 años', 'De experiencia en eventos'], ['Ilimitadas', 'Fotos durante el servicio'], ['100%', 'Personalizable con tu marca']]),
+		section(C.dark2, [
+			...sectionHead('Nuestras experiencias', 'Elige la experiencia para tu evento', 'Todas se personalizan con el diseño de tu boda, tu evento o el logo de tu empresa.'),
+			...grid([
+				card([h(3, 'Videomatón 360°', ATTRS_HERO), muted('Plataforma giratoria que graba vídeos en cámara lenta 360° listos para compartir en redes al momento. La sensación de cualquier fiesta.'), link('Ver detalles', SUB.fotomatones)]),
+				card([h(3, 'Espejo mágico', ATTRS_HERO), muted('Fotomatón con forma de espejo interactivo: animaciones, firmas sobre la foto e impresión instantánea con un acabado elegante.'), link('Ver detalles', SUB.fotomatones)]),
+				card([h(3, 'Fotomatón', ATTRS_HERO), muted('Fotos ilimitadas en formato 10×15 o tira 15×5, con atrezo y álbum de recuerdo incluido.'), link('Ver detalles', SUB.fotomatones)]),
+				card([h(3, 'Fotomosaico', ATTRS_HERO), muted('Las fotos de tus invitados forman, pieza a pieza, una gran imagen final que os lleváis de recuerdo.'), link('Ver detalles', SUB.fotomatones)]),
+			], 2),
+		]),
+		section(C.dark, [
+			...sectionHead('Tipos de evento', 'Para cualquier celebración'),
+			...grid([
+				card([h(3, 'Bodas', ATTRS_HERO), muted('El rincón favorito de los invitados y un recuerdo único para los novios.')]),
+				card([h(3, 'Comuniones y cumpleaños', ATTRS_HERO), muted('Diversión para pequeños y mayores, con diseños a juego con la fiesta.')]),
+				card([h(3, 'Eventos de empresa', ATTRS_HERO), muted('Lanzamientos, ferias y cenas corporativas con tu marca en cada foto y vídeo.')]),
+				card([h(3, 'Fallas y fiestas', ATTRS_HERO), muted('Anima casales, fiestas patronales y eventos populares de Valencia.')]),
+			], 4),
+		]),
+		section(C.dark2, [
+			...sectionHead('Cómo funciona', 'Reservar es muy sencillo'),
+			...steps([
+				['Consulta', 'Dinos la fecha, el lugar y el tipo de evento.'],
+				['Personalización', 'Diseñamos plantillas y marcos a tu medida.'],
+				['Montaje', 'Llevamos e instalamos el equipo en tu evento.'],
+				['Recuerdos', 'Tus invitados se llevan sus fotos y vídeos al momento.'],
+			]),
+		]),
+		crossSell('Además de eventos', [
+			['Tours virtuales 360°', 'Muestra tu salón de celebraciones, restaurante u hotel en Google Maps con un recorrido 360°.', '/tours-virtuales/', 'Ver tours virtuales'],
+			['Marketing digital', 'SEO local, web y redes sociales para que más clientes encuentren tu negocio.', '/marketing-digital/', 'Ver marketing digital'],
+		]),
+		section(C.dark, [
+			...sectionHead('Preguntas frecuentes', 'Dudas sobre nuestras experiencias para eventos'),
+			...faq([
+				['¿Con cuánta antelación debo reservar?', 'Cuanto antes mejor, sobre todo para bodas en temporada alta. Consulta disponibilidad para tu fecha sin compromiso.'],
+				['¿Dónde dais servicio?', 'En Valencia capital y toda la provincia, y también en otros puntos de España bajo consulta.'],
+				['¿Se puede personalizar con nuestro diseño o logo?', 'Sí. Personalizamos plantillas, marcos y pantallas con los colores, nombres o el logo de tu evento.'],
+				['¿Qué necesitáis en el lugar del evento?', 'Un espacio para la instalación y una toma de corriente. Te indicamos las medidas exactas según la experiencia que elijas.'],
+			]),
+		]),
+		ctaBand('¿Tienes fecha? Consulta disponibilidad', 'Cuéntanos tu evento y te enviamos presupuesto sin compromiso.', [['Consultar disponibilidad', CONTACT], ['603 603 668', TEL]]),
+	],
+};
+
+const pages = [marketing, tours, eventos].map((pg) => ({ ...pg, content: render(pg.blocks), blocks: undefined }));
+require('fs').writeFileSync(__dirname + '/pillars.json', JSON.stringify(pages, null, 1));
+pages.forEach((pg) => console.log(pg.slug, pg.content.length, 'bytes'));
