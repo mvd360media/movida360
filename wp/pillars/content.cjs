@@ -23,8 +23,8 @@ const marketing = {
 	slug: 'marketing-digital',
 	title: 'Marketing Digital en Valencia',
 	seo: {
-		title: 'Marketing Digital en Valencia | SEO Local, Webs y Redes | Movida 360',
-		desc: 'Agencia de marketing digital en Torrent (Valencia): SEO local, diseño web, gestión de redes sociales y captación de clientes. Pide tu presupuesto sin compromiso.',
+		title: 'Marketing Digital en Valencia | SEO Local, Web y Redes',
+		desc: 'Agencia de marketing digital en Torrent (Valencia): SEO local, diseño web, redes sociales y captación de clientes. Pide presupuesto sin compromiso.',
 		kw: 'marketing digital Valencia',
 	},
 	featured: 1529,
@@ -84,12 +84,15 @@ const marketing = {
 
 /* ---------------------------------------------------------------- TOURS */
 const T = (n) => U + n + '-1024x512.jpg';
+const U26 = 'https://movida360.eu/wp-content/uploads/2026/11/';
+const EMBEDS = require('./streetview_embeds.json');
+const embed = (src, title) => B('core/html', { content: `<iframe src="${src}" title="${title}" style="border:0;width:100%;aspect-ratio:4/3;border-radius:12px" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>` });
 const tours = {
 	slug: 'tours-virtuales',
 	title: 'Tours Virtuales 360° en Valencia',
 	seo: {
-		title: 'Tours Virtuales 360° en Valencia | Google Street View | Movida 360',
-		desc: 'Fotógrafos certificados Google Street View Trusted en Valencia. Tours virtuales 360° para restaurantes, hoteles, inmobiliarias y negocios locales. Pide presupuesto.',
+		title: 'Tours Virtuales 360° en Valencia | Google Street View',
+		desc: 'Fotógrafos Google Street View Trusted en Valencia. Tours virtuales 360° para restaurantes, hoteles, gimnasios, inmobiliarias y comercios.',
 		kw: 'tour virtual 360 Valencia',
 	},
 	featured: 1558,
@@ -101,7 +104,7 @@ const tours = {
 			intro: 'Mostramos tu negocio en Google Maps, en tu web y en redes con recorridos 360° de calidad profesional. Más confianza, más visitas y más clientes desde Google.',
 			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
 		}),
-		stats([['Google', 'Fotógrafos Street View Trusted'], ['360°', 'Interiores y exteriores'], ['Maps', 'Publicación en tu ficha de Google'], ['Web', 'Integrable en tu web y redes']]),
+		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['360°', 'Interiores y exteriores'], ['Maps', 'Publicación en tu ficha de Google'], ['Web', 'Integrable en tu web y redes']]),
 		section(C.dark2, [
 			...sectionHead('Sectores', 'Un tour virtual para cada tipo de negocio', 'Cada espacio se fotografía de forma distinta. Adaptamos el recorrido a lo que tu cliente quiere ver antes de decidirse.'),
 			...grid([
@@ -109,7 +112,9 @@ const tours = {
 				card([img(1564, T('R0011942_20240215075035'), 'Tour virtual 360 de una habitación de hotel', '2/1'), h(3, 'Hoteles y alojamientos', ATTRS_HERO), muted('Habitaciones, zonas comunes e instalaciones: menos dudas y más reservas directas.')]),
 				card([img(1563, T('R0011917_20240213175421'), 'Recorrido virtual 360 de una vivienda para inmobiliaria', '2/1'), h(3, 'Inmobiliarias', ATTRS_HERO), muted('Visitas virtuales que filtran curiosos y traen compradores e inquilinos realmente interesados.')]),
 				card([img(1565, T('R0011955_20240215094036'), 'Tour virtual 360 de un centro de estética', '2/1'), h(3, 'Clínicas, tiendas y comercios', ATTRS_HERO), muted('Transmite profesionalidad y confianza enseñando tus instalaciones tal y como son.')]),
-			], 2),
+				card([img(1601, U26 + 'tour-virtual-360-gimnasio-sala-musculacion-valencia-1024x512.webp', 'Tour virtual 360 de la sala de musculación de un gimnasio en Valencia', '2/1'), h(3, 'Gimnasios y centros deportivos', ATTRS_HERO), muted('Salas, maquinaria y zonas de entrenamiento: que el futuro socio se vea entrenando ahí antes de apuntarse.')]),
+				card([img(1605, U26 + 'tour-virtual-360-fachada-gimnasio-street-view-valencia-1024x512.jpg', 'Fachada de un gimnasio en Valencia fotografiada en 360 para Google Street View', '2/1'), h(3, 'Fachadas y exteriores', ATTRS_HERO), muted('Tu entrada y tu calle en Street View para que te reconozcan al llegar y nadie se pierda.')]),
+			], 3),
 		]),
 		section(C.dark, [
 			columns([
@@ -117,13 +122,17 @@ const tours = {
 				[
 					L.eyebrow('Certificados por Google', 'left'),
 					h(2, 'Fotógrafos Google Street View Trusted'),
-					muted('Formamos parte del programa de fotógrafos de confianza de Google: cumplimos sus estándares de calidad para capturar y publicar imágenes 360° directamente en tu ficha de Google Maps.'),
+					muted('Desde 2020 formamos parte del programa de fotógrafos de confianza de Google Street View: cumplimos sus estándares de calidad para capturar y publicar imágenes 360° directamente en tu ficha de Google Maps.'),
 					muted('Tu negocio destaca en las búsquedas locales y tus clientes pueden recorrerlo desde el móvil antes de visitarte.'),
 					link('Ver tour virtual para Google Street View', SUB.streetview),
 				],
 			], '40px'),
 		]),
 		section(C.dark2, [
+			...sectionHead('Ejemplos reales', 'Pruébalo: tours publicados en Google Maps', 'Arrastra la imagen para mirar alrededor y usa las flechas para moverte. Así lo verán tus clientes desde Google.'),
+			columns(EMBEDS.map((src, i) => [embed(src, `Ejemplo de tour virtual 360 en Google Maps ${i + 1}`)])),
+		]),
+		section(C.dark, [
 			...sectionHead('Beneficios', '¿Qué gana tu negocio con un tour virtual 360°?'),
 			...grid([
 				card([h(3, 'Más visibilidad en Google', ATTRS_HERO), muted('Una ficha con contenido 360° es más completa y atractiva en Google Maps y en la búsqueda local.')]),
@@ -131,7 +140,7 @@ const tours = {
 				card([h(3, 'Diferenciación', ATTRS_HERO), muted('Destaca frente a la competencia de tu zona que solo muestra un par de fotos.')]),
 			], 3),
 		]),
-		section(C.dark, [
+		section(C.dark2, [
 			...sectionHead('Proceso', 'Así es el proceso'),
 			...steps([
 				['Consulta', 'Nos cuentas tu negocio y preparamos un presupuesto a medida.'],
@@ -162,7 +171,7 @@ const eventos = {
 	slug: 'eventos',
 	title: 'Experiencias 360° para Bodas y Eventos en Valencia',
 	seo: {
-		title: 'Videomatón 360, Espejo Mágico y Fotomatón para Eventos en Valencia',
+		title: 'Videomatón 360, Espejo Mágico y Fotomatón en Valencia',
 		desc: 'Alquiler de videomatón 360°, espejo mágico, fotomatón y fotomosaico para bodas, comuniones y eventos de empresa en Valencia. Más de 7 años de experiencia.',
 		kw: 'videomatón 360 Valencia',
 	},
@@ -180,7 +189,7 @@ const eventos = {
 			...sectionHead('Nuestras experiencias', 'Elige la experiencia para tu evento', 'Todas se personalizan con el diseño de tu boda, tu evento o el logo de tu empresa.'),
 			...grid([
 				card([h(3, 'Videomatón 360°', ATTRS_HERO), muted('Plataforma giratoria que graba vídeos en cámara lenta 360° listos para compartir en redes al momento. La sensación de cualquier fiesta.'), link('Ver detalles', SUB.fotomatones)]),
-				card([h(3, 'Espejo mágico', ATTRS_HERO), muted('Fotomatón con forma de espejo interactivo: animaciones, firmas sobre la foto e impresión instantánea con un acabado elegante.'), link('Ver detalles', SUB.fotomatones)]),
+				card([h(3, 'Espejo mágico', ATTRS_HERO), muted('Fotomatón con forma de espejo interactivo: animaciones en pantalla, diseño personalizado e impresión instantánea con un acabado elegante.'), link('Ver detalles', SUB.fotomatones)]),
 				card([h(3, 'Fotomatón', ATTRS_HERO), muted('Fotos ilimitadas en formato 10×15 o tira 15×5, con atrezo y álbum de recuerdo incluido.'), link('Ver detalles', SUB.fotomatones)]),
 				card([h(3, 'Fotomosaico', ATTRS_HERO), muted('Las fotos de tus invitados forman, pieza a pieza, una gran imagen final que os lleváis de recuerdo.'), link('Ver detalles', SUB.fotomatones)]),
 			], 2),
