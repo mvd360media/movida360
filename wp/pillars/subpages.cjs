@@ -242,9 +242,9 @@ const espejo = {
 			B('core/spacer', { height: '24px' }),
 			h(3, 'Tiras de fotos de nuestros eventos', { textAlign: 'center' }),
 			columns([
-				[strip('tira-fotos-espejo-magico-invitadas-atrezo.webp', 'Tira de fotos de invitadas con atrezo')],
+				[strip('tira-fotos-espejo-magico-pareja-boda.webp', 'Tira de fotos completa con el diseño de una boda')],
 				[strip('tira-fotos-espejo-magico-boda-navidad.webp', 'Tira de fotos de una pareja en una boda navideña')],
-				[strip('tira-fotos-espejo-magico-amigas.webp', 'Tira de fotos de amigas con atrezo')],
+				[strip('tira-fotos-espejo-magico-evento-empresa-pareja.webp', 'Tira de fotos completa con el logo de un evento de empresa')],
 			]),
 		]),
 		section(C.dark2, [
