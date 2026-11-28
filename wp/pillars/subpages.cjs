@@ -32,6 +32,82 @@ const crossEventos = (exclude) => section(C.dark, [
 ]);
 const PRICE_NOTE = p('Cada evento es distinto: pídenos presupuesto y te lo preparamos a medida. Transporte gratuito a menos de 20 km de Torrent.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } });
 
+
+/* ------------------------------------------------------------ FAQ (SEO) */
+const FAQS = {
+	home: [
+		['¿Qué es Movida 360?', 'Movida 360 es una agencia con base en Valencia especializada en tres áreas: marketing digital para negocios locales, tours virtuales 360° para Google Maps y experiencias 360° para bodas y eventos, con servicio en toda España.'],
+		['¿Qué servicios de marketing digital ofrecéis en Valencia?', 'SEO local y optimización del Perfil de Empresa de Google, diseño web, gestión de redes sociales, fotografía de producto y campañas de captación de clientes en Google y en Meta (Facebook e Instagram).'],
+		['¿Qué es un tour virtual 360° y para qué sirve?', 'Es un recorrido interactivo por tu negocio que tus clientes pueden hacer desde Google Maps, tu web o tus redes. Genera confianza antes de la visita y mejora tu visibilidad en las búsquedas locales.'],
+		['¿Qué significa ser fotógrafo Google Street View Trusted?', 'Es el programa de Google que reconoce a los fotógrafos que cumplen sus estándares de calidad para publicar imágenes 360° en Google Maps. Formamos parte de él desde 2020.'],
+		['¿Cómo puedo aparecer en los primeros resultados de Google Maps?', 'Con una ficha de empresa completa y optimizada, reseñas, fotos y contenido 360° de calidad, y sin fichas duplicadas que dividan tus búsquedas. Es justo lo que trabajamos en nuestro servicio de tours virtuales y SEO local.'],
+		['¿Qué experiencias alquiláis para bodas y eventos?', 'Videomatón 360°, espejo mágico, fotomatón Ibiza, fotomatón low cost, el pack espejo mágico + videomatón y fotomosaico. Todas son personalizables y siempre van con asistentes de nuestro equipo.'],
+		['¿Trabajáis fuera de Valencia?', 'Sí. Estamos en Valencia y damos servicio en toda España; también hemos trabajado en Andorra.'],
+		['¿Puedo contratar varios servicios a la vez?', 'Sí. Muchos clientes combinan tour virtual, ficha de Google y redes sociales, o varias experiencias en un mismo evento.'],
+		['¿Cómo pido presupuesto?', 'Llámanos al 603 603 668, escríbenos a info@movida360.eu o usa la página de contacto. Te respondemos con una propuesta a medida y sin compromiso.'],
+	],
+	videomaton: [
+		['¿Qué es un videomatón 360° y cómo funciona?', 'Es una plataforma giratoria con un brazo que hace girar la cámara alrededor de los invitados. Graba vídeos en cámara lenta, cámara rápida o boomerang, con música y una plantilla personalizada, listos para compartir.'],
+		['¿Cuánto cuesta alquilar un videomatón 360° en Valencia?', 'Depende de las horas de servicio, el número de invitados y la ubicación del evento. Pídenos presupuesto y te lo preparamos a medida y sin compromiso.'],
+		['¿Cuántas personas caben en la plataforma del videomatón?', 'Nuestra plataforma tiene 80 cm de pisada y admite entre 2 y 4 personas a la vez.'],
+		['¿Cómo reciben los invitados sus vídeos 360°?', 'Escanean un código QR y descargan su vídeo al momento en el móvil, listo para publicar en Instagram, TikTok o WhatsApp.'],
+		['¿Los vídeos son ilimitados?', 'Sí, durante todo el servicio los invitados pueden grabar todos los vídeos que quieran.'],
+		['¿Se puede personalizar el videomatón para una boda o una empresa?', 'Sí: elegimos contigo la música y diseñamos la plantilla con los nombres de los novios, la fecha o el logo de tu empresa.'],
+		['¿El servicio incluye asistente?', 'Sí. Siempre va personal de nuestro equipo para montar, operar la plataforma, ayudar a los invitados y recoger al terminar.'],
+		['¿Cuánto espacio necesita un videomatón 360°?', 'Te indicamos el espacio exacto al reservar; además solo hace falta una toma de corriente cercana.'],
+		['¿Dais servicio de videomatón fuera de Valencia?', 'Sí, en toda la Comunitat Valenciana y en el resto de España bajo consulta.'],
+	],
+	espejo: [
+		['¿Qué es un espejo mágico para bodas y eventos?', 'Es un fotomatón con forma de espejo de cuerpo entero y marco dorado. Guía a los invitados con animaciones en pantalla y les imprime la foto en segundos.'],
+		['¿Qué diferencia hay entre un espejo mágico y un fotomatón?', 'El espejo mágico es de cuerpo entero y tiene un acabado más elegante, ideal para bodas; el fotomatón Ibiza es una columna con pantalla y marco LED, perfecta para fiestas y eventos de marca.'],
+		['¿Las fotos del espejo mágico son ilimitadas?', 'Sí, las impresiones son ilimitadas durante todo el servicio.'],
+		['¿Qué formatos de foto imprime?', 'Desde 10×15 para fotos más formales hasta tiras de 15×5 con 3 poses diferentes, que además generan un GIF animado que te enviamos después del evento.'],
+		['¿Puedo personalizar la plantilla de las fotos?', 'Sí, con tu logo o, si no tienes, te la diseñamos gratis con los nombres de los novios o del homenajeado y la fecha.'],
+		['¿Los invitados reciben también las fotos en digital?', 'Sí, te entregamos un enlace de descarga con todas las fotos del evento.'],
+		['¿Cuántas personas de vuestro equipo van al evento?', 'Van dos asistentes para operar el espejo, ayudar con el atrezo y cuidar la alfombra roja.'],
+		['¿Se puede combinar el espejo mágico con el videomatón 360°?', 'Sí, con nuestro pack espejo mágico + videomatón 360° tienes las dos experiencias en el mismo evento.'],
+	],
+	ibiza: [
+		['¿Qué es el fotomatón Ibiza?', 'Es nuestro fotomatón de columna con pantalla táctil grande y marco LED: los invitados posan, eligen formato y reciben la foto impresa al momento.'],
+		['¿Cuánto cuesta alquilar un fotomatón en Valencia?', 'Depende de las horas, el tipo de evento y la ubicación. Pídenos presupuesto sin compromiso y te lo preparamos a medida.'],
+		['¿Las fotos del fotomatón son ilimitadas?', 'Sí, las impresiones son ilimitadas durante todo el servicio.'],
+		['¿Qué formatos de foto imprime el fotomatón Ibiza?', 'Fotos 10×15 y tiras de 15×5 con 3 poses que, además, generan un GIF animado que te enviamos después del evento.'],
+		['¿Se puede personalizar para una empresa o marca?', 'Sí: plantillas, pantallas de bienvenida e incluso la propia columna con la imagen de tu marca, como hemos hecho para eventos de Mahou.'],
+		['¿Incluye atrezo y alfombra roja?', 'Sí: gorros, gafas y disfraces, además de alfombra roja y postes VIP.'],
+		['¿Hay alguien de vuestro equipo durante el evento?', 'Sí, siempre va un asistente para operar la máquina y ayudar a los invitados.'],
+		['¿Qué diferencia hay con el fotomatón low cost?', 'El Ibiza tiene pantalla grande con marco LED y columna personalizable; el low cost es más compacto y sencillo.'],
+	],
+	lowcost: [
+		['¿Qué es un fotomatón low cost?', 'Es nuestro fotomatón más compacto y sencillo, con fotos impresas al momento y sin límite. La opción ideal para fiestas y celebraciones familiares.'],
+		['¿Qué incluye el fotomatón low cost?', 'Fotos impresas sin límite, envío de fotos digitales al instante, vídeos entrevista en 4K, atrezo, enlace de descarga, álbum de fotos y un asistente durante todo el evento.'],
+		['¿Es una buena opción para cumpleaños y comuniones?', 'Sí, es perfecto para cumpleaños, comuniones, bautizos y fiestas privadas.'],
+		['¿Los invitados reciben las fotos en el móvil?', 'Sí, además de impresas, las fotos digitales se envían al instante.'],
+		['¿Qué son los vídeos entrevista en 4K?', 'Pequeños vídeos en los que los invitados dejan un mensaje a los anfitriones, grabados en calidad 4K.'],
+		['¿Va alguien a operar la máquina?', 'Sí, siempre va un asistente de nuestro equipo.'],
+		['¿Cuánto cuesta alquilar un fotomatón low cost en Valencia?', 'Depende de las horas y de la ubicación. Pídenos presupuesto sin compromiso.'],
+		['¿Qué diferencia hay con el fotomatón Ibiza?', 'El low cost es más compacto y sencillo; el Ibiza tiene pantalla grande con marco LED y una columna que podemos personalizar con tu marca.'],
+	],
+	duplex: [
+		['¿Qué incluye el pack espejo mágico + videomatón 360°?', 'Las dos experiencias en el mismo evento: fotos impresas al instante en el espejo mágico y vídeos 360° en cámara lenta descargables con un QR, con asistentes para las dos máquinas.'],
+		['¿Para qué eventos recomendáis el pack?', 'Para bodas y eventos con muchos invitados, donde una sola experiencia generaría colas.'],
+		['¿Se personalizan las dos experiencias con el mismo diseño?', 'Sí: nombres, fecha o logo de tu empresa, a juego en las fotos y en los vídeos.'],
+		['¿Cuántas personas de vuestro equipo van?', 'Van asistentes para operar las dos máquinas durante todo el servicio.'],
+		['¿Puedo contratar las experiencias por separado?', 'Sí, puedes reservar solo el espejo mágico o solo el videomatón 360°.'],
+		['¿Cuánto cuesta el pack?', 'Depende de las horas, el número de invitados y la ubicación. Pídenos presupuesto sin compromiso.'],
+	],
+	fotomosaico: [
+		['¿Qué es un fotomosaico para eventos?', 'Es un gran panel en el que las fotos de los invitados, impresas durante el evento, se colocan casilla a casilla hasta formar una imagen final: tu logo, un lema o una foto.'],
+		['¿Cómo funciona un fotomosaico en directo?', 'Los invitados se hacen una foto, la reciben impresa con una coordenada y la pegan en su casilla del panel numerado. Al final, todas juntas revelan la imagen.'],
+		['¿Qué imagen se puede usar en el fotomosaico?', 'La que quieras: el logo de tu empresa, la imagen de una campaña o una foto de los novios.'],
+		['¿Cuántas fotos necesita un fotomosaico?', 'Depende del tamaño del panel; lo dimensionamos contigo según el número de invitados y la duración del evento.'],
+		['¿Es buena idea para eventos de empresa?', 'Sí: tu marca se construye con las caras de tus clientes o empleados, una acción muy participativa que hemos montado para empresas, festivales e instituciones.'],
+		['¿Podemos quedarnos el panel al terminar?', 'Sí, el panel terminado puede quedarse en tu oficina, tienda o casa como recuerdo.'],
+		['¿Trabajáis fuera de Valencia?', 'Sí, en toda España y también en Andorra.'],
+	],
+};
+const faqSchema = (items) => '<!-- wp:html -->\n<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) + '</script>\n<!-- /wp:html -->';
+const FAQ_BY_SLUG = { 'inicio-movida-360': 'home', 'videomaton-360-valencia': 'videomaton', 'espejo-magico-valencia': 'espejo', 'fotomosaico-valencia': 'fotomosaico', 'fotomaton-ibiza-valencia': 'ibiza', 'fotomaton-low-cost-valencia': 'lowcost', 'pack-espejo-magico-videomaton-360': 'duplex' };
+
 /* ------------------------------------------------------------ HOME */
 const mm = (k) => M[k];
 const logo = (k, alt) => B('core/group', { style: { color: { background: '#ffffff' }, border: { radius: '14px' }, spacing: { padding: { top: '14px', bottom: '14px', left: '14px', right: '14px' } } }, layout: { type: 'constrained' } }, [
@@ -134,16 +210,7 @@ const home = {
 		]),
 		section(C.dark, [
 			...sectionHead('Preguntas frecuentes', 'Dudas habituales sobre Movida 360'),
-			...faq([
-				['¿Qué es Movida 360?', 'Somos una agencia con base en Valencia especializada en tres áreas: marketing digital para negocios locales, tours virtuales 360° para Google Maps y experiencias 360° para bodas y eventos.'],
-				['¿Qué servicios de marketing digital ofrecéis en Valencia?', 'SEO local y optimización del Perfil de Empresa de Google, diseño web, gestión de redes sociales, fotografía de producto y campañas de captación de clientes en Google y Meta.'],
-				['¿Qué es un tour virtual 360° y para qué sirve?', 'Es un recorrido interactivo por tu negocio que tus clientes pueden hacer desde Google Maps, tu web o tus redes. Genera confianza antes de la visita y mejora tu visibilidad en las búsquedas locales.'],
-				['¿Qué significa ser fotógrafo Google Street View Trusted?', 'Es el programa de Google que reconoce a los fotógrafos que cumplen sus estándares de calidad para publicar imágenes 360° en Google Maps. Formamos parte de él desde 2020.'],
-				['¿Qué experiencias alquiláis para bodas y eventos?', 'Videomatón 360°, espejo mágico, fotomatón Ibiza, fotomatón low cost y fotomosaico, todas personalizables y siempre con asistentes de nuestro equipo durante el evento.'],
-				['¿Trabajáis fuera de Valencia?', 'Sí. Estamos en Valencia y damos servicio en toda España; también hemos trabajado en Andorra.'],
-				['¿Puedo contratar varios servicios a la vez?', 'Sí. Muchos clientes combinan tour virtual, ficha de Google y redes sociales, o varias experiencias en un mismo evento.'],
-				['¿Cómo pido presupuesto?', 'Llámanos al 603 603 668, escríbenos a info@movida360.eu o usa la página de contacto. Te respondemos con una propuesta a medida.'],
-			]),
+			...faq(FAQS.home),
 		]),
 		ctaBand('¿Empezamos?', 'Cuéntanos qué necesitas y te preparamos una propuesta sin compromiso.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),
 		section(C.dark, [
@@ -172,11 +239,19 @@ const videomaton = {
 					L.eyebrow('Cómo funciona', 'left'),
 					h(2, 'Sube, gira y comparte'),
 					muted('Tus invitados se suben a la plataforma, la cámara gira a su alrededor y en segundos tienen su vídeo con efectos, música y la plantilla de tu evento.'),
-					B('core/list', {}, ['Cámara lenta, cámara rápida y boomerang', 'La música que tú elijas', 'Superposiciones con vuestros nombres, fecha o logo', 'Escanean el QR y descargan su vídeo al momento para compartirlo en redes', 'Montaje, recogida y asistente durante todo el evento'].map((t) => B('core/list-item', { content: t }))),
+					B('core/list', {}, ['Plataforma de 80 cm para 2 a 4 personas', 'Vídeos ilimitados durante todo el servicio', 'Cámara lenta, cámara rápida y boomerang', 'La música que tú elijas', 'Superposiciones con vuestros nombres, fecha o logo', 'Escanean el QR y descargan su vídeo al momento para compartirlo en redes', 'Montaje, recogida y asistente durante todo el evento'].map((t) => B('core/list-item', { content: t }))),
 				],
 			], '40px'),
 		]),
 		section(C.dark, [
+			...sectionHead('Nuestro videomatón', 'Así es el videomatón 360° de Movida 360'),
+			columns([
+				[B('core/image', { id: M.id1355.id, url: M.id1355.large, alt: 'Videomatón 360 de Movida 360 para bodas y eventos', sizeSlug: 'large', linkDestination: 'none', style: { border: { radius: '12px' } } })],
+				[B('core/image', { id: M.id1356.id, url: M.id1356.large, alt: 'Videomatón 360 para eventos: vídeos ilimitados, atrezo, azafatas y tecnología QR', sizeSlug: 'large', linkDestination: 'none', style: { border: { radius: '12px' } } })],
+				[B('core/image', { id: M.id1354.id, url: M.id1354.large, alt: 'Videomatón 360 de Movida 360: plataforma de 80 cm para 2 a 4 personas', sizeSlug: 'large', linkDestination: 'none', style: { border: { radius: '12px' } } })],
+			]),
+		]),
+		section(C.dark2, [
 			...sectionHead('Opciones', 'Elige tu videomatón 360°'),
 			columns([
 				price('2 horas', 'Ideal para 20–80 invitados', ['Plataforma 360°', 'Música y plantilla personalizadas', 'Instalación y recogida', 'Asistente durante todo el servicio'], null),
@@ -185,7 +260,7 @@ const videomaton = {
 			]),
 			PRICE_NOTE,
 		]),
-		section(C.dark2, [
+		section(C.dark, [
 			...sectionHead('Para quién', 'Perfecto para cualquier celebración'),
 			...grid([
 				card([h(3, 'Bodas', A3), muted('El momento más viral de la noche, con vuestros nombres y la fecha en cada vídeo.')]),
@@ -194,14 +269,9 @@ const videomaton = {
 				card([h(3, 'Fallas y fiestas', A3), muted('La atracción que llena la pista en casales y fiestas populares.')]),
 			], 4),
 		]),
-		section(C.dark, [
+		section(C.dark2, [
 			...sectionHead('Preguntas frecuentes', 'Dudas sobre el videomatón 360°'),
-			...faq([
-				['¿Cuánto espacio necesita?', 'Te indicamos el espacio exacto según la plataforma que elijas; además, solo hace falta una toma de corriente cercana.'],
-				['¿Cuántas personas caben en la plataforma?', 'Depende del modelo: te recomendamos la plataforma adecuada según el número de invitados.'],
-				['¿Cómo reciben los invitados sus vídeos?', 'Al momento, en su móvil, listos para publicar en redes sociales.'],
-				['¿Se puede personalizar?', 'Sí: música, plantilla con nombres, fecha o logo de tu empresa.'],
-			]),
+			...faq(FAQS.videomaton),
 		]),
 		crossEventos('/eventos/videomaton-360-valencia/'),
 		ctaBand('¿Tienes fecha?', 'Consulta disponibilidad para tu evento sin compromiso.', [['Consultar disponibilidad', CONTACT], ['603 603 668', TEL]]),
@@ -257,12 +327,7 @@ const espejo = {
 		]),
 		section(C.dark, [
 			...sectionHead('Preguntas frecuentes', 'Dudas sobre el espejo mágico'),
-			...faq([
-				['¿Las fotos tienen límite?', 'No: en todos los packs las impresiones son ilimitadas durante el servicio.'],
-				['¿Podemos personalizar la plantilla?', 'Sí, con tu logo o, si no tienes, te la diseñamos gratis con vuestros nombres y la fecha.'],
-				['¿Qué necesitáis en el lugar?', 'Un espacio para la instalación y una toma de corriente; te confirmamos las medidas al reservar.'],
-				['¿Se puede combinar con el videomatón 360°?', 'Sí, con el Pack Dúplex: espejo mágico y videomatón 360° en el mismo evento.'],
-			]),
+			...faq(FAQS.espejo),
 		]),
 		crossEventos('/eventos/espejo-magico-valencia/'),
 		ctaBand('Reserva tu espejo mágico', 'Consulta disponibilidad para tu fecha sin compromiso.', [['Consultar disponibilidad', CONTACT], ['603 603 668', TEL]]),
@@ -315,11 +380,7 @@ const fotomosaico = {
 		]),
 		section(C.dark, [
 			...sectionHead('Preguntas frecuentes', 'Dudas sobre el fotomosaico'),
-			...faq([
-				['¿Cuántas fotos necesita un fotomosaico?', 'Depende del tamaño del panel; lo dimensionamos según el número de invitados de tu evento.'],
-				['¿Cómo se calcula el tamaño del panel?', 'Lo dimensionamos contigo según el número de invitados y la duración del evento.'],
-				['¿Trabajáis fuera de Valencia?', 'Sí, en toda España y también en Andorra.'],
-			]),
+			...faq(FAQS.fotomosaico),
 		]),
 		crossEventos('/eventos/fotomosaico-valencia/'),
 		ctaBand('¿Quieres un fotomosaico en tu evento?', 'Cuéntanos tu idea y te preparamos una propuesta.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),
@@ -385,11 +446,7 @@ const ibiza = {
 		]),
 		section(C.dark2, [
 			...sectionHead('Preguntas frecuentes', 'Dudas sobre el fotomatón Ibiza'),
-			...faq([
-				['¿Las fotos tienen límite?', 'No: las impresiones son ilimitadas durante todo el servicio.'],
-				['¿Hay alguien de vuestro equipo durante el evento?', 'Sí, siempre va un asistente para operar la máquina y ayudar a los invitados.'],
-				['¿Se puede personalizar para una empresa?', 'Sí: plantillas, pantallas y la propia columna con la imagen de tu marca.'],
-			]),
+			...faq(FAQS.ibiza),
 		]),
 		crossEventos('/eventos/fotomaton-ibiza-valencia/'),
 		ctaBand('Reserva tu fotomatón Ibiza', 'Consulta disponibilidad para tu fecha sin compromiso.', [['Consultar disponibilidad', CONTACT], ['603 603 668', TEL]]),
@@ -437,11 +494,7 @@ const lowcost = {
 		]),
 		section(C.dark2, [
 			...sectionHead('Preguntas frecuentes', 'Dudas sobre el fotomatón low cost'),
-			...faq([
-				['¿Qué diferencia hay con el fotomatón Ibiza?', 'El low cost es más compacto y sencillo; el Ibiza tiene pantalla grande con marco LED y una columna que podemos personalizar con tu marca.'],
-				['¿Los invitados reciben las fotos en el móvil?', 'Sí, además de impresas, las fotos digitales se envían al instante.'],
-				['¿Va alguien a operar la máquina?', 'Sí, siempre va un asistente de nuestro equipo.'],
-			]),
+			...faq(FAQS.lowcost),
 		]),
 		crossEventos('/eventos/fotomaton-low-cost-valencia/'),
 		ctaBand('¿Quieres un fotomatón en tu fiesta?', 'Pídenos presupuesto sin compromiso.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),
@@ -478,17 +531,13 @@ const duplex = {
 		]),
 		section(C.dark2, [
 			...sectionHead('Preguntas frecuentes', 'Dudas sobre el Pack Dúplex'),
-			...faq([
-				['¿Para qué eventos lo recomendáis?', 'Para bodas y eventos con muchos invitados, donde una sola experiencia generaría colas.'],
-				['¿Se personalizan las dos experiencias?', 'Sí, con el mismo diseño: nombres, fecha o logo de tu empresa.'],
-				['¿Cuántas personas de vuestro equipo van?', 'Van asistentes para operar las dos máquinas durante todo el servicio.'],
-			]),
+			...faq(FAQS.duplex),
 		]),
 		crossEventos('/eventos/pack-espejo-magico-videomaton-360/'),
 		ctaBand('Reserva el Pack Dúplex', 'Consulta disponibilidad para tu fecha sin compromiso.', [['Consultar disponibilidad', CONTACT], ['603 603 668', TEL]]),
 	],
 };
 
-const pages = [home, videomaton, espejo, fotomosaico, ibiza, lowcost, duplex].map((pg) => ({ ...pg, content: render(pg.blocks), blocks: undefined }));
+const pages = [home, videomaton, espejo, fotomosaico, ibiza, lowcost, duplex].map((pg) => ({ ...pg, content: render(pg.blocks) + '\n\n' + faqSchema(FAQS[FAQ_BY_SLUG[pg.slug]]), blocks: undefined }));
 require('fs').writeFileSync(__dirname + '/subpages.json', JSON.stringify(pages, null, 1));
 pages.forEach((pg) => console.log(pg.slug, pg.content.length));
