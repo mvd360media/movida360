@@ -190,7 +190,7 @@ const home = {
 				[photo('fotomaton-ibiza-personalizado-mahou.webp', 'Fotomatón Ibiza personalizado para Mahou', '1')],
 			], '12px'),
 			columns([
-				[photo('videomaton-360-valencia-boda-baile.webp', 'Invitados bailando en el videomatón 360 de una boda', '1')],
+				[img(M.id1343.id, M.id1343.large, 'Invitada bailando en el videomatón 360 en una boda', '1')],
 				[photo('fotomosaico-evento-empresa-transglory-invitados.webp', 'Invitados completando el fotomosaico de un evento de empresa', '1')],
 				[photo('fotomaton-ibiza-boda-valencia.webp', 'Fotomatón Ibiza en una boda en Valencia', '1')],
 			], '12px'),
@@ -223,10 +223,10 @@ const home = {
 const videomaton = {
 	slug: 'videomaton-360-valencia', title: 'Videomatón 360 en Valencia', parent: 1594,
 	seo: { title: 'Alquiler de Videomatón 360 en Valencia | Movida 360', desc: 'Alquiler de videomatón 360° en Valencia para bodas, comuniones y eventos de empresa: vídeos en cámara lenta, música y diseño personalizado. Pide presupuesto.', kw: 'videomatón 360 Valencia' },
-	featured: m('videomaton-360-valencia-boda-baile.webp').id,
+	featured: M.id1343.id,
 	blocks: [
 		hero({
-			imgId: m('videomaton-360-valencia-boda-baile.webp').id, imgUrl: m('videomaton-360-valencia-boda-baile.webp').url, focal: { x: 0.5, y: 0.3 },
+			imgId: M.id1343.id, imgUrl: M.id1343.url,
 			eyebrowText: 'Eventos · Videomatón 360°',
 			h1: 'Alquiler de videomatón 360° en Valencia',
 			intro: 'La plataforma giratoria que convierte a tus invitados en protagonistas: vídeos 360° en cámara lenta, con música y tu diseño, listos para compartir en redes en segundos.',
@@ -249,6 +249,12 @@ const videomaton = {
 				[B('core/image', { id: M.id1355.id, url: M.id1355.large, alt: 'Videomatón 360 de Movida 360 para bodas y eventos', sizeSlug: 'large', linkDestination: 'none', style: { border: { radius: '12px' } } })],
 				[B('core/image', { id: M.id1356.id, url: M.id1356.large, alt: 'Videomatón 360 para eventos: vídeos ilimitados, atrezo, azafatas y tecnología QR', sizeSlug: 'large', linkDestination: 'none', style: { border: { radius: '12px' } } })],
 				[B('core/image', { id: M.id1354.id, url: M.id1354.large, alt: 'Videomatón 360 de Movida 360: plataforma de 80 cm para 2 a 4 personas', sizeSlug: 'large', linkDestination: 'none', style: { border: { radius: '12px' } } })],
+			]),
+			B('core/spacer', { height: '24px' }),
+			columns([
+				[img(M.id1343.id, M.id1343.large, 'Invitada bailando en el videomatón 360 de Movida 360 en una boda', '4/5')],
+				[img(M.id1342.id, M.id1342.large, 'Invitados grabando un vídeo en el videomatón 360 con aro de luz', '4/5')],
+				[img(M.id1341.id, M.id1341.large, 'Pareja en la plataforma del videomatón 360 en un evento en Valencia', '4/5')],
 			]),
 		]),
 		section(C.dark2, [
