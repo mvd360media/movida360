@@ -32,14 +32,24 @@ const crossEventos = (exclude) => section(C.dark, [
 const PRICE_NOTE = p('Cada evento es distinto: pídenos presupuesto y te lo preparamos a medida. Transporte gratuito a menos de 20 km de Torrent.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } });
 
 /* ------------------------------------------------------------ HOME */
+const mm = (k) => M[k];
+const logo = (k, alt) => B('core/group', { style: { color: { background: '#ffffff' }, border: { radius: '14px' }, spacing: { padding: { top: '14px', bottom: '14px', left: '14px', right: '14px' } } }, layout: { type: 'constrained' } }, [
+	B('core/image', { id: mm(k).id, url: mm(k).large, alt, sizeSlug: 'large', linkDestination: 'none', aspectRatio: '1', scale: 'contain' }),
+]);
+const badge = (k, alt, title, text) => card([
+	B('core/image', { id: mm(k).id, url: mm(k).large, alt, sizeSlug: 'large', linkDestination: 'none', width: '120px', align: 'center' }),
+	h(3, title, { textAlign: 'center', style: { typography: { fontSize: '1.2rem' } } }),
+	muted(text, { align: 'center' }),
+]);
+const IG = (u, name) => `<a href="https://www.instagram.com/${u}/" target="_blank" rel="noreferrer noopener">${name}</a>`;
 const home = {
 	slug: 'inicio-movida-360', title: 'Movida 360: Marketing, Tours Virtuales y Eventos en Valencia', parent: 0,
-	seo: { title: 'Movida 360 | Marketing, Tours Virtuales y Eventos en Valencia', desc: 'Agencia en Torrent (Valencia): marketing digital, tours virtuales 360° para Google Street View y experiencias 360° para bodas y eventos. Trabajamos en toda España.', kw: 'Movida 360 Valencia' },
+	seo: { title: 'Movida 360 | Marketing, Tours Virtuales y Eventos en Valencia', desc: 'Agencia en Valencia: marketing digital, tours virtuales 360° como fotógrafos Google Street View Trusted y experiencias 360° para bodas y eventos. Servicio en toda España.', kw: 'Movida 360 Valencia' },
 	featured: 1558,
 	blocks: [
 		hero({
 			imgId: 1558, imgUrl: U + 'R0010300_20241101204923-scaled.jpg',
-			eyebrowText: 'Valencia · Trabajamos en toda España',
+			eyebrowText: 'Estamos en Valencia · Damos servicio en toda España',
 			h1: 'Marketing digital, tours virtuales 360° y eventos que dejan huella',
 			intro: 'En Movida 360 ayudamos a que te encuentren en Google, a que te elijan antes de entrar y a que tus eventos se recuerden. Tres servicios, un mismo equipo.',
 			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
@@ -47,14 +57,34 @@ const home = {
 		section(C.dark2, [
 			...sectionHead('Nuestros servicios', '¿Qué necesitas hoy?'),
 			columns([
-				card([img(1529, U + 'tirando-foto-1024x683.webp', 'Fotografía de producto para redes sociales', '16/10'), h(3, 'Marketing digital', { style: { typography: { fontSize: '1.6rem' } } }), muted('SEO local, diseño web, redes sociales y captación de clientes para negocios que quieren crecer.'), link('Ver marketing digital', '/marketing-digital/')]),
-				card([img(1561, U + 'R0010314_20241115122220-1024x512.jpg', 'Tour virtual 360 de un restaurante en Google Maps', '16/10'), h(3, 'Tours virtuales 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Fotógrafos Google Street View Trusted: tu negocio en Google Maps, ficha optimizada y pago al publicar.'), link('Ver tours virtuales', '/tours-virtuales/')]),
-				card([photo('videomaton-360-valencia-slow-motion-poster.webp', 'Videomatón 360 en una boda en Valencia', '16/10'), h(3, 'Eventos y experiencias 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Videomatón 360°, espejo mágico, fotomatón y fotomosaico para bodas y eventos de empresa.'), link('Ver experiencias para eventos', '/eventos/')]),
+				card([img(mm('id1133').id, mm('id1133').large, 'Collage de fotografía gastronómica para redes sociales', '16/10'), h(3, 'Marketing digital', { style: { typography: { fontSize: '1.6rem' } } }), muted('SEO local, diseño web, gestión de redes sociales, fotografía de producto y campañas de captación de clientes.'), link('Ver marketing digital', '/marketing-digital/')]),
+				card([img(mm('id1134').id, mm('id1134').large, 'Tour virtual 360 interactivo con flechas de navegación de Google Street View', '16/10'), h(3, 'Tours virtuales 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Fotógrafos Google Street View Trusted: recorridos interactivos en Google Maps, ficha optimizada y pago al publicar.'), link('Ver tours virtuales', '/tours-virtuales/')]),
+				card([photo('eventos-360-valencia-videomaton-espejo-magico-fotomosaico.webp', 'Collage de experiencias para eventos: videomatón 360, espejo mágico, fotomosaico y fotomatón', '16/10'), h(3, 'Eventos y experiencias 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Videomatón 360°, espejo mágico, fotomatones y fotomosaico para bodas, festivales y eventos de empresa.'), link('Ver experiencias para eventos', '/eventos/')]),
 			], '24px'),
 		]),
-		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['+7 años', 'Animando bodas y eventos'], ['+10', 'Máquinas para eventos'], ['Toda España', 'Y también Andorra']]),
+		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['+7 años', 'Animando bodas y eventos'], ['+10', 'Máquinas para eventos'], ['4 países', 'España, México, Argentina y Costa Rica']]),
 		section(C.dark, [
-			...sectionHead('Resultados', 'Clientes que ya crecen con nosotros', 'Datos reales de los Perfiles de Empresa de Google de nuestros clientes, comparados con el mismo mes del año anterior.'),
+			...sectionHead('Confianza', 'Certificados y acreditados', 'Trabajamos con las plataformas en las que tus clientes te buscan.'),
+			columns([
+				badge('id1118', 'Insignia oficial Google Street View Trusted Photographer', 'Google Street View Trusted', 'Fotógrafos de confianza de Google desde 2020: publicamos tours 360° directamente en Google Maps.'),
+				badge('id1221', 'Insignia Meta Certified Community Manager', 'Meta Certified Community Manager', 'Certificación oficial de Meta en gestión de comunidades; además creamos campañas de anuncios en Facebook e Instagram.'),
+				card([
+					h(3, 'Nuestro perfil en Google', { textAlign: 'center', style: { typography: { fontSize: '1.2rem' } } }),
+					muted('Lo que hacemos por nuestros clientes también lo hacemos por nosotros: consulta nuestra ficha y las opiniones de quienes ya han trabajado con nosotros.', { align: 'center' }),
+					p(`<a href="${GMAPS}" target="_blank" rel="noreferrer noopener"><strong>Ver reseñas en Google Maps →</strong></a>`, { align: 'center' }),
+				]),
+			], '24px'),
+		]),
+		section(C.dark2, [
+			...sectionHead('Clientes', 'Marcas y negocios que confían en nosotros', 'Hemos trabajado con restaurantes, clínicas, alojamientos, empresas, festivales e instituciones.'),
+			...[[['id1189', 'Logo de Nou Dent Clínicas Dentales'], ['id1195', 'Logo de Vitestetic'], ['id1206', 'Logo de La Torreta']],
+				[['id1190', 'Logo de Napule Pizzeria Trattoria'], ['id1188', 'Logo de Sabbia'], ['id1197', 'Logo de El Tarantín Chiflado']]].map((row) =>
+				B('core/columns', { isStackedOnMobile: false, style: { spacing: { blockGap: { top: '16px', left: '16px' } } } }, row.map(([k, alt]) => B('core/column', {}, [logo(k, alt)])))),
+			B('core/spacer', { height: '20px' }),
+			muted('También: TransGlory, Mahou, Shop in Andorra Festival, Ayuntamiento de Mislata, MediterranIA, WAVEPOL, Cafetería Sa Calma, Clinic Sur, Villa The Rock, Delorean Lounge, Vandal Lounge y Duboh Lashes & Beauty.', { align: 'center' }),
+		]),
+		section(C.dark, [
+			...sectionHead('Resultados', 'Negocios que ya crecen con nosotros en Google', 'Datos reales de los Perfiles de Empresa de nuestros clientes, comparados con el mismo mes del año anterior.'),
 			columns([
 				card([p('+30,6 %', { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '2.4rem', fontWeight: '800' } } }), muted('llamadas desde Google · WAVEPOL, alquiler de barcos', { align: 'center' })]),
 				card([p('+40,4 %', { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '2.4rem', fontWeight: '800' } } }), muted('interacciones con el perfil · Cafetería Sa Calma', { align: 'center' })]),
@@ -63,39 +93,61 @@ const home = {
 			p('<a href="/tours-virtuales/#casos"><strong>Ver los casos completos →</strong></a>', { align: 'center' }),
 		]),
 		section(C.dark2, [
-			...sectionHead('Eventos', 'Experiencias que tus invitados no olvidan'),
 			columns([
-				[photo('fotomosaico-shop-in-andorra-festival.webp', 'Fotomosaico gigante terminado en el Shop in Andorra Festival', '4/5')],
+				[photo('redes-sociales-fotografia-delorean-lounge-valencia.webp', 'Fotografía para redes sociales de Delorean Lounge en Valencia', '3/2')],
 				[
-					L.eyebrow('Han confiado en nosotros', 'left'),
-					h(2, 'Bodas, festivales y eventos de empresa'),
-					muted('Del Shop in Andorra Festival a eventos corporativos y municipales: montamos, personalizamos y atendemos cada experiencia para que tú solo disfrutes.'),
-					muted('Videomatón 360°, espejo mágico, fotomatón y fotomosaico, con tu diseño o el logo de tu marca.'),
-					link('Ver todas las experiencias', '/eventos/'),
+					L.eyebrow('Redes sociales y fotografía', 'left'),
+					h(2, 'Contenido que hace apetecer tu negocio'),
+					muted('Gestionamos las redes de negocios de hostelería y belleza: estrategia, fotografía de producto, vídeo y publicación.'),
+					p(`Algunas cuentas que llevamos: ${IG('deloreanlounge', 'Delorean Lounge')}, ${IG('vandal.lounge', 'Vandal Lounge')} y ${IG('duboh_lashesbeauty', 'Duboh Lashes & Beauty')}.`, { style: { color: { text: '#c9d2de' } } }),
+					p('<a href="https://www.behance.net/anneglimar" target="_blank" rel="noreferrer noopener"><strong>Ver nuestro portafolio de fotografía y diseño en Behance →</strong></a>'),
+					link('Ver gestión de redes sociales', '/marketing-digital/redes-sociales-valencia/'),
 				],
 			], '40px'),
 		]),
 		section(C.dark, [
+			...sectionHead('Eventos', 'Bodas, festivales y eventos de empresa', 'Montamos, personalizamos y atendemos cada experiencia con nuestro equipo para que tú solo disfrutes.'),
+			columns([
+				[photo('fotomosaico-shop-in-andorra-festival.webp', 'Fotomosaico gigante en el Shop in Andorra Festival', '1')],
+				[photo('espejo-magico-evento-ciudad-artes-valencia.webp', 'Espejo mágico con alfombra roja en un evento en Valencia', '1')],
+				[photo('fotomaton-ibiza-personalizado-mahou.webp', 'Fotomatón Ibiza personalizado para Mahou', '1')],
+			], '12px'),
+			columns([
+				[photo('videomaton-360-valencia-slow-motion-poster.webp', 'Videomatón 360 en cámara lenta en una boda', '1')],
+				[photo('fotomosaico-evento-empresa-transglory-invitados.webp', 'Invitados completando el fotomosaico de un evento de empresa', '1')],
+				[photo('fotomaton-ibiza-boda-valencia.webp', 'Fotomatón Ibiza en una boda en Valencia', '1')],
+			], '12px'),
+			p('<a href="/eventos/"><strong>Ver todas las experiencias para eventos →</strong></a>', { align: 'center' }),
+		]),
+		section(C.dark2, [
 			columns([
 				[
 					L.eyebrow('Quiénes somos', 'left'),
 					h(2, 'Un equipo, tres especialidades'),
-					muted('Empezamos en 2020 publicando tours virtuales para Google en Ecuador. Hoy tenemos presencia en Argentina, Costa Rica, México y España, y trabajamos desde Valencia para negocios y eventos de todo el país.'),
+					muted('Empezamos en 2020 publicando tours virtuales para Google en Ecuador. Hoy tenemos presencia en Argentina, Costa Rica, México y España, y desde Valencia damos servicio a negocios y eventos de todo el país.'),
 					muted('Unimos lo que sabemos de Google, del contenido visual y de los eventos para que tu marca se vea, se elija y se recuerde.'),
 					p(`<a href="${GMAPS}" target="_blank" rel="noreferrer noopener"><strong>Ver nuestras reseñas en Google →</strong></a>`),
 				],
 				[B('core/image', { id: 1613, url: 'https://movida360.eu/wp-content/uploads/2026/11/revista-asinomas-movida-360-street-view-trusted-880x1024.webp', alt: 'Equipo de Movida 360 con chaquetas de Google Street View Trusted', caption: 'Nuestro equipo en la revista Asínomás (Ecuador).', sizeSlug: 'large', linkDestination: 'none', style: { border: { radius: '12px' } } })],
 			], '40px'),
 		]),
-		section(C.dark2, [
-			...sectionHead('Preguntas frecuentes', 'Dudas habituales'),
+		section(C.dark, [
+			...sectionHead('Preguntas frecuentes', 'Dudas habituales sobre Movida 360'),
 			...faq([
-				['¿Dónde está Movida 360?', 'Estamos en Carrer del Camp de Morvedre, 22, 46900 Torrent (Valencia), y trabajamos en toda España.'],
+				['¿Qué es Movida 360?', 'Somos una agencia con base en Valencia especializada en tres áreas: marketing digital para negocios locales, tours virtuales 360° para Google Maps y experiencias 360° para bodas y eventos.'],
+				['¿Qué servicios de marketing digital ofrecéis en Valencia?', 'SEO local y optimización del Perfil de Empresa de Google, diseño web, gestión de redes sociales, fotografía de producto y campañas de captación de clientes en Google y Meta.'],
+				['¿Qué es un tour virtual 360° y para qué sirve?', 'Es un recorrido interactivo por tu negocio que tus clientes pueden hacer desde Google Maps, tu web o tus redes. Genera confianza antes de la visita y mejora tu visibilidad en las búsquedas locales.'],
+				['¿Qué significa ser fotógrafo Google Street View Trusted?', 'Es el programa de Google que reconoce a los fotógrafos que cumplen sus estándares de calidad para publicar imágenes 360° en Google Maps. Formamos parte de él desde 2020.'],
+				['¿Qué experiencias alquiláis para bodas y eventos?', 'Videomatón 360°, espejo mágico, fotomatón Ibiza, fotomatón low cost y fotomosaico, todas personalizables y siempre con asistentes de nuestro equipo durante el evento.'],
+				['¿Trabajáis fuera de Valencia?', 'Sí. Estamos en Valencia y damos servicio en toda España; también hemos trabajado en Andorra.'],
 				['¿Puedo contratar varios servicios a la vez?', 'Sí. Muchos clientes combinan tour virtual, ficha de Google y redes sociales, o varias experiencias en un mismo evento.'],
-				['¿Cómo pido presupuesto?', 'Llámanos al 603 603 668 o escríbenos desde la página de contacto y te respondemos con una propuesta a medida.'],
+				['¿Cómo pido presupuesto?', 'Llámanos al 603 603 668, escríbenos a info@movida360.eu o usa la página de contacto. Te respondemos con una propuesta a medida.'],
 			]),
 		]),
 		ctaBand('¿Empezamos?', 'Cuéntanos qué necesitas y te preparamos una propuesta sin compromiso.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),
+		section(C.dark, [
+			B('core/image', { id: mm('id1477').id, url: mm('id1477').url, alt: 'Financiado por la Unión Europea NextGenerationEU, Gobierno de España, Red.es y Kit Digital', sizeSlug: 'full', linkDestination: 'none', align: 'center' }),
+		], { pad: '24px' }),
 	],
 };
 
