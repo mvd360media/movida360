@@ -88,9 +88,9 @@ const grid = (cards, perRow = 3) => {
 
 const link = (text, url) => p(`<a href="${url}"><strong>${text} →</strong></a>`);
 
-const hero = ({ imgId, imgUrl, eyebrowText, h1, intro, ctas }) =>
+const hero = ({ imgId, imgUrl, eyebrowText, h1, intro, ctas, focal }) =>
 	B('core/cover', {
-		url: imgUrl, id: imgId, alt: '', dimRatio: 80, customOverlayColor: '#18202c', isDark: true,
+		url: imgUrl, id: imgId, alt: '', dimRatio: 80, ...(focal ? { focalPoint: focal } : {}), customOverlayColor: '#18202c', isDark: true,
 		minHeight: 620, minHeightUnit: 'px', align: 'full',
 		style: { spacing: { padding: { top: '170px', bottom: '100px', left: '20px', right: '20px' } } },
 	}, [

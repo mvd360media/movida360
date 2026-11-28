@@ -10,7 +10,8 @@ const U = 'https://movida360.eu/wp-content/uploads/2024/11/';
 const A3 = { style: { typography: { fontSize: '1.35rem' } } };
 const m = (f) => M[f];
 const photo = (f, alt, ratio = '4/3') => img(m(f).id, m(f).large, alt, ratio);
-const video = (f, poster) => B('core/video', { id: m(f).id, src: m(f).url, poster: m(poster).url, controls: true, preload: 'none', playsInline: true });
+const video = (f, poster, width = '560px') => B('core/group', { layout: { type: 'constrained', contentSize: width } }, [B('core/video', { id: m(f).id, src: m(f).url, poster: m(poster).url, controls: true, preload: 'none', playsInline: true })]);
+const strip = (f, alt) => img(m(f).id, m(f).large, alt);
 const price = (title, amount, items, note) => card([
 	h(3, title, { textAlign: 'center' }),
 	p(amount, { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '1rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px' } } }),
@@ -113,7 +114,7 @@ const home = {
 				[photo('fotomaton-ibiza-personalizado-mahou.webp', 'Fotomatón Ibiza personalizado para Mahou', '1')],
 			], '12px'),
 			columns([
-				[photo('videomaton-360-valencia-slow-motion-poster.webp', 'Videomatón 360 en cámara lenta en una boda', '1')],
+				[photo('videomaton-360-valencia-boda-baile.webp', 'Invitados bailando en el videomatón 360 de una boda', '1')],
 				[photo('fotomosaico-evento-empresa-transglory-invitados.webp', 'Invitados completando el fotomosaico de un evento de empresa', '1')],
 				[photo('fotomaton-ibiza-boda-valencia.webp', 'Fotomatón Ibiza en una boda en Valencia', '1')],
 			], '12px'),
@@ -155,10 +156,10 @@ const home = {
 const videomaton = {
 	slug: 'videomaton-360-valencia', title: 'Videomatón 360 en Valencia', parent: 1594,
 	seo: { title: 'Alquiler de Videomatón 360 en Valencia | Movida 360', desc: 'Alquiler de videomatón 360° en Valencia para bodas, comuniones y eventos de empresa: vídeos en cámara lenta, música y diseño personalizado. Pide presupuesto.', kw: 'videomatón 360 Valencia' },
-	featured: m('videomaton-360-valencia-slow-motion-poster.webp').id,
+	featured: m('videomaton-360-valencia-boda-baile.webp').id,
 	blocks: [
 		hero({
-			imgId: m('videomaton-360-valencia-slow-motion-poster.webp').id, imgUrl: m('videomaton-360-valencia-slow-motion-poster.webp').url,
+			imgId: m('videomaton-360-valencia-boda-baile.webp').id, imgUrl: m('videomaton-360-valencia-boda-baile.webp').url, focal: { x: 0.5, y: 0.3 },
 			eyebrowText: 'Eventos · Videomatón 360°',
 			h1: 'Alquiler de videomatón 360° en Valencia',
 			intro: 'La plataforma giratoria que convierte a tus invitados en protagonistas: vídeos 360° en cámara lenta, con música y tu diseño, listos para compartir en redes en segundos.',
@@ -166,7 +167,7 @@ const videomaton = {
 		}),
 		section(C.dark2, [
 			columns([
-				[video('videomaton-360-valencia-slow-motion.mp4', 'videomaton-360-valencia-slow-motion-poster.webp')],
+				[video('videomaton-360-valencia-hd.mp4', 'videomaton-360-valencia-hd-poster.webp')],
 				[
 					L.eyebrow('Cómo funciona', 'left'),
 					h(2, 'Sube, gira y comparte'),
@@ -222,7 +223,7 @@ const espejo = {
 		}),
 		section(C.dark2, [
 			columns([
-				[video('espejo-magico-valencia-photocall.mp4', 'espejo-magico-valencia-photocall-poster.webp')],
+				[video('espejo-magico-valencia-hd.mp4', 'espejo-magico-valencia-hd-poster.webp', '360px')],
 				[
 					L.eyebrow('La experiencia', 'left'),
 					h(2, 'Posa, sonríe y llévate tu foto'),
@@ -237,7 +238,13 @@ const espejo = {
 			columns([
 				[photo('espejo-magico-evento-ciudad-artes-valencia.webp', 'Espejo mágico con marco dorado, alfombra roja y postes en un evento en Valencia', '3/4')],
 				[photo('espejo-magico-marco-dorado-alfombra-roja.webp', 'Espejo mágico de marco dorado preparado con alfombra roja', '3/4')],
-				[photo('tira-fotos-fotomaton-boda-personalizada.webp', 'Tira de fotos personalizada para una boda', '3/4')],
+			]),
+			B('core/spacer', { height: '24px' }),
+			h(3, 'Tiras de fotos de nuestros eventos', { textAlign: 'center' }),
+			columns([
+				[strip('tira-fotos-espejo-magico-invitadas-atrezo.webp', 'Tira de fotos de invitadas con atrezo')],
+				[strip('tira-fotos-espejo-magico-boda-navidad.webp', 'Tira de fotos de una pareja en una boda navideña')],
+				[strip('tira-fotos-espejo-magico-amigas.webp', 'Tira de fotos de amigas con atrezo')],
 			]),
 		]),
 		section(C.dark2, [
@@ -322,14 +329,14 @@ const fotomosaico = {
 
 /* ------------------------------------------------------------ FOTOMATÓN IBIZA */
 const strips2 = () => columns([
-	[photo('tira-fotos-fotomaton-boda-navidad.webp', 'Tira de fotos de fotomatón en una boda navideña', '1/3')],
-	[photo('tira-fotos-fotomaton-evento-corporativo-fondo-valencia.webp', 'Tira de fotos de un evento corporativo con fondo personalizado de Valencia', '1/3')],
-	[photo('tira-fotos-fotomaton-boda-invitadas.webp', 'Tira de fotos de fotomatón con invitadas de una boda', '1/3')],
+	[strip('tira-fotos-boda-atrezo-julia-javi.webp', 'Tira de fotos de una boda con atrezo')],
+	[strip('tira-fotos-evento-empresa-vip-mediterrania.webp', 'Tira de fotos de un evento de empresa con cartel VIP')],
+	[strip('tira-fotos-boda-grupo-sombreros.webp', 'Tira de fotos de un grupo con sombreros en una boda')],
 ]);
 const strips = () => columns([
-	[photo('tira-fotos-fotomaton-evento-empresa.webp', 'Tira de fotos de fotomatón con el logo de una empresa', '1/3')],
-	[photo('tira-fotos-fotomaton-boda.webp', 'Tira de fotos de fotomatón con diseño de boda', '1/3')],
-	[photo('tira-fotos-fotomaton-boda-personalizada.webp', 'Tira de fotos de fotomatón personalizada para una boda', '1/3')],
+	[strip('tira-fotos-fotomaton-evento-empresa.webp', 'Tira de fotos de fotomatón con el logo de una empresa')],
+	[strip('tira-fotos-fotomaton-boda.webp', 'Tira de fotos de fotomatón con diseño de boda')],
+	[strip('tira-fotos-fotomaton-boda-personalizada.webp', 'Tira de fotos de fotomatón personalizada para una boda')],
 ]);
 const ibiza = {
 	slug: 'fotomaton-ibiza-valencia', title: 'Fotomatón Ibiza en Valencia', parent: 1594,
@@ -345,7 +352,7 @@ const ibiza = {
 		}),
 		section(C.dark2, [
 			columns([
-				[video('fotomaton-valencia-tiras-fotos.mp4', 'fotomaton-valencia-tiras-fotos-poster.webp')],
+				[video('fotomaton-ibiza-valencia-funcionamiento.mp4', 'fotomaton-ibiza-valencia-funcionamiento-poster.webp', '340px')],
 				[
 					L.eyebrow('La experiencia', 'left'),
 					h(2, 'Fotos impresas al momento, sin límite'),
@@ -445,7 +452,7 @@ const lowcost = {
 const duplex = {
 	slug: 'pack-espejo-magico-videomaton-360', title: 'Pack Espejo Mágico + Videomatón 360', parent: 1594,
 	seo: { title: 'Pack Espejo Mágico + Videomatón 360 en Valencia | Movida 360', desc: 'Pack Dúplex para bodas y eventos en Valencia: espejo mágico con fotos impresas y videomatón 360° en cámara lenta, con asistentes para las dos máquinas.', kw: 'espejo mágico y videomatón 360' },
-	featured: m('videomaton-360-valencia-slow-motion-poster.webp').id,
+	featured: m('videomaton-360-valencia-boda-baile.webp').id,
 	blocks: [
 		hero({
 			imgId: m('espejo-magico-evento-ciudad-artes-valencia.webp').id, imgUrl: m('espejo-magico-evento-ciudad-artes-valencia.webp').url,
@@ -456,8 +463,8 @@ const duplex = {
 		}),
 		section(C.dark2, [
 			columns([
-				card([video('espejo-magico-valencia-photocall.mp4', 'espejo-magico-valencia-photocall-poster.webp'), h(3, 'Espejo mágico', A3), muted('Fotos impresas al momento y sin límite, con atrezo, alfombra roja y tu diseño.'), link('Ver espejo mágico', '/eventos/espejo-magico-valencia/')]),
-				card([video('videomaton-360-valencia-slow-motion.mp4', 'videomaton-360-valencia-slow-motion-poster.webp'), h(3, 'Videomatón 360°', A3), muted('Vídeos en cámara lenta con música y plantilla, descargables al momento con un QR.'), link('Ver videomatón 360°', '/eventos/videomaton-360-valencia/')]),
+				card([video('espejo-magico-valencia-cuadrado.mp4', 'espejo-magico-valencia-cuadrado-poster.webp'), h(3, 'Espejo mágico', A3), muted('Fotos impresas al momento y sin límite, con atrezo, alfombra roja y tu diseño.'), link('Ver espejo mágico', '/eventos/espejo-magico-valencia/')]),
+				card([video('videomaton-360-valencia-hd.mp4', 'videomaton-360-valencia-hd-poster.webp'), h(3, 'Videomatón 360°', A3), muted('Vídeos en cámara lenta con música y plantilla, descargables al momento con un QR.'), link('Ver videomatón 360°', '/eventos/videomaton-360-valencia/')]),
 			], '28px'),
 		]),
 		section(C.dark, [
