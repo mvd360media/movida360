@@ -115,7 +115,7 @@ const tours = {
 			intro: 'Tour 360°, actualización de Street View y optimización de tu ficha de Google en un solo servicio. Pago único, sin cuotas, y no pagas nada hasta que tu tour está publicado.',
 			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
 		}),
-		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['0 €', 'Por adelantado: pagas al publicar'], ['Pago único', 'Sin cuotas mensuales'], ['30 días', 'Revisión de resultados incluida']]),
+		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['Al publicar', 'Pagas cuando tu tour está online'], ['Pago único', 'Sin cuotas mensuales'], ['30 días', 'Revisión de resultados incluida']]),
 		section(C.dark2, [
 			...sectionHead('Sectores', 'Un tour virtual para cada tipo de negocio', 'Cada espacio se fotografía de forma distinta. Adaptamos el recorrido a lo que tu cliente quiere ver antes de decidirse.'),
 			...grid([

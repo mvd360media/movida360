@@ -13,7 +13,7 @@ const photo = (f, alt, ratio = '4/3') => img(m(f).id, m(f).large, alt, ratio);
 const video = (f, poster) => B('core/video', { id: m(f).id, src: m(f).url, poster: m(poster).url, controls: true, preload: 'none', playsInline: true });
 const price = (title, amount, items, note) => card([
 	h(3, title, { textAlign: 'center' }),
-	p(amount, { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '2.4rem', fontWeight: '800', lineHeight: '1.1' } } }),
+	p(amount, { align: 'center', textColor: C.magenta, style: { typography: { fontSize: '1rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px' } } }),
 	...(note ? [muted(note, { align: 'center' })] : []),
 	B('core/list', {}, items.map((t) => B('core/list-item', { content: t }))),
 ]);
@@ -26,7 +26,7 @@ const crossEventos = (exclude) => section(C.dark, [
 		['Fotomosaico', 'Las fotos de tus invitados forman una gran imagen.', '/eventos/fotomosaico-valencia/'],
 	].filter(([, , u]) => u !== exclude).map(([t, d, u]) => card([h(3, t, A3), muted(d), link('Ver ' + t.toLowerCase(), u)]))),
 ]);
-const PRICE_NOTE = p('Precios orientativos por servicio. Transporte gratuito a menos de 20 km de Torrent; para otras zonas, consúltanos.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } });
+const PRICE_NOTE = p('Cada evento es distinto: pídenos presupuesto y te lo preparamos a medida. Transporte gratuito a menos de 20 km de Torrent.', { align: 'center', style: { typography: { fontSize: '13px' }, color: { text: '#9aa6b5' } } });
 
 /* ------------------------------------------------------------ HOME */
 const home = {
@@ -99,7 +99,7 @@ const home = {
 /* ------------------------------------------------------------ VIDEOMATÓN */
 const videomaton = {
 	slug: 'videomaton-360-valencia', title: 'Videomatón 360 en Valencia', parent: 1594,
-	seo: { title: 'Alquiler de Videomatón 360 en Valencia | Movida 360', desc: 'Alquiler de videomatón 360° en Valencia para bodas, comuniones y eventos de empresa: vídeos en cámara lenta, música y diseño personalizado. Desde 395 €.', kw: 'videomatón 360 Valencia' },
+	seo: { title: 'Alquiler de Videomatón 360 en Valencia | Movida 360', desc: 'Alquiler de videomatón 360° en Valencia para bodas, comuniones y eventos de empresa: vídeos en cámara lenta, música y diseño personalizado. Pide presupuesto.', kw: 'videomatón 360 Valencia' },
 	featured: m('videomaton-360-valencia-boda-poster.webp').id,
 	blocks: [
 		hero({
@@ -116,16 +116,16 @@ const videomaton = {
 					L.eyebrow('Cómo funciona', 'left'),
 					h(2, 'Sube, gira y comparte'),
 					muted('Tus invitados se suben a la plataforma, la cámara gira a su alrededor y en segundos tienen su vídeo con efectos, música y la plantilla de tu evento.'),
-					B('core/list', {}, ['Cámara lenta, cámara rápida y boomerang', 'La música que tú elijas', 'Superposiciones con vuestros nombres, fecha o logo', 'Envío inmediato al móvil para compartir en redes', 'Montaje, asistencia y recogida incluidos'].map((t) => B('core/list-item', { content: t }))),
+					B('core/list', {}, ['Cámara lenta, cámara rápida y boomerang', 'La música que tú elijas', 'Superposiciones con vuestros nombres, fecha o logo', 'Envío inmediato al móvil para compartir en redes', 'Montaje, recogida y asistente durante todo el evento'].map((t) => B('core/list-item', { content: t }))),
 				],
 			], '40px'),
 		]),
 		section(C.dark, [
-			...sectionHead('Tarifas', 'Elige la duración de tu videomatón 360°'),
+			...sectionHead('Opciones', 'Elige tu videomatón 360°'),
 			columns([
-				price('2 horas', '395 €', ['Plataforma 360°', 'Ideal para 20–80 asistentes', 'Música y plantilla personalizadas', 'Instalación incluida'], null),
-				price('3 horas', '495 €', ['Plataforma 360°', 'Ideal para 80–120 asistentes', 'Música y plantilla personalizadas', 'Instalación incluida'], null),
-				price('Pack Dúplex', '850 €', ['Videomatón 360° + espejo mágico', 'Las dos experiencias más pedidas', 'Perfecto para bodas grandes'], null),
+				price('2 horas', 'Ideal para 20–80 invitados', ['Plataforma 360°', 'Música y plantilla personalizadas', 'Instalación y recogida', 'Asistente durante todo el servicio'], null),
+				price('3 horas', 'Ideal para 80–120 invitados', ['Plataforma 360°', 'Música y plantilla personalizadas', 'Instalación y recogida', 'Asistente durante todo el servicio'], null),
+				price('Pack Dúplex', 'Videomatón 360° + espejo mágico', ['Las dos experiencias más pedidas', 'Perfecto para bodas y eventos grandes', 'Asistentes para operar las dos máquinas'], null),
 			]),
 			PRICE_NOTE,
 		]),
@@ -155,7 +155,7 @@ const videomaton = {
 /* ------------------------------------------------------------ ESPEJO */
 const espejo = {
 	slug: 'espejo-magico-valencia', title: 'Espejo Mágico en Valencia', parent: 1594,
-	seo: { title: 'Alquiler de Espejo Mágico en Valencia | Movida 360', desc: 'Alquiler de espejo mágico para bodas y eventos en Valencia: fotos impresas al momento sin límite, atrezo, alfombra roja y álbum. Desde 399,99 €.', kw: 'espejo mágico Valencia' },
+	seo: { title: 'Alquiler de Espejo Mágico en Valencia | Movida 360', desc: 'Alquiler de espejo mágico para bodas y eventos en Valencia: fotos impresas al momento sin límite, atrezo, alfombra roja y álbum. Pide presupuesto.', kw: 'espejo mágico Valencia' },
 	featured: m('espejo-magico-valencia-photocall-poster.webp').id,
 	blocks: [
 		hero({
@@ -178,10 +178,10 @@ const espejo = {
 			], '40px'),
 		]),
 		section(C.dark, [
-			...sectionHead('Tarifas', 'Packs de espejo mágico'),
+			...sectionHead('Opciones', 'Packs de espejo mágico'),
 			columns([
-				price('Pack Pro', '399,99 €', ['2 horas de servicio', 'Fotos impresas al momento y sin límite', 'Atrezo: gorros, gafas y disfraces', 'Dos asistentes en el evento', 'Alfombra roja y postes VIP', 'Enlace de descarga de las fotos', 'Álbum de fotos', 'Transporte gratis a menos de 20 km de Torrent'], null),
-				price('Pack Premium', '519,99 €', ['3 horas de servicio', 'Fotos impresas al momento y sin límite', 'Atrezo: gorros, gafas y disfraces', 'Dos asistentes en el evento', 'Photocall de fondo', 'Alfombra roja y postes VIP', 'Enlace de descarga y álbum de fotos', 'Transporte gratis, sin importar la distancia'], null),
+				price('Pack Pro', 'Hasta 2 horas', ['2 horas de servicio', 'Fotos impresas al momento y sin límite', 'Atrezo: gorros, gafas y disfraces', 'Dos asistentes en el evento', 'Alfombra roja y postes VIP', 'Enlace de descarga de las fotos', 'Álbum de fotos', 'Transporte gratis a menos de 20 km de Torrent'], null),
+				price('Pack Premium', 'Hasta 3 horas', ['3 horas de servicio', 'Fotos impresas al momento y sin límite', 'Atrezo: gorros, gafas y disfraces', 'Dos asistentes en el evento', 'Photocall de fondo', 'Alfombra roja y postes VIP', 'Enlace de descarga y álbum de fotos', 'Transporte gratis, sin importar la distancia'], null),
 			]),
 			PRICE_NOTE,
 		]),
@@ -191,7 +191,7 @@ const espejo = {
 				['¿Las fotos tienen límite?', 'No: en todos los packs las impresiones son ilimitadas durante el servicio.'],
 				['¿Podemos personalizar la plantilla?', 'Sí, con tu logo o, si no tienes, te la diseñamos gratis con vuestros nombres y la fecha.'],
 				['¿Qué necesitáis en el lugar?', 'Un espacio para la instalación y una toma de corriente; te confirmamos las medidas al reservar.'],
-				['¿Se puede combinar con el videomatón 360°?', 'Sí, con el Pack Dúplex (espejo mágico + videomatón 360°) por 850 €.'],
+				['¿Se puede combinar con el videomatón 360°?', 'Sí, con el Pack Dúplex: espejo mágico y videomatón 360° en el mismo evento.'],
 			]),
 		]),
 		crossEventos('/eventos/espejo-magico-valencia/'),
