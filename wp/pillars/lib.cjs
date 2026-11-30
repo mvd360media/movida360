@@ -102,6 +102,20 @@ const hero = ({ imgId, imgUrl, eyebrowText, h1, intro, ctas, focal }) =>
 		]),
 	]);
 
+const heroVideo = ({ videoId, videoUrl, eyebrowText, h1, intro, ctas }) =>
+	B('core/cover', {
+		url: videoUrl, id: videoId, backgroundType: 'video', dimRatio: 75, customOverlayColor: '#18202c', isDark: true,
+		minHeight: 640, minHeightUnit: 'px', align: 'full',
+		style: { spacing: { padding: { top: '170px', bottom: '100px', left: '20px', right: '20px' } } },
+	}, [
+		B('core/group', { layout: { type: 'constrained', contentSize: W, justifyContent: 'left' } }, [
+			eyebrow(eyebrowText, 'left'),
+			h(1, h1, { style: { typography: { fontSize: 'clamp(2.1rem, 4.5vw, 3.4rem)', lineHeight: '1.15' } } }),
+			p(intro, { style: { typography: { fontSize: '1.2rem' }, color: { text: '#e6ebf2' } } }),
+			buttons(ctas),
+		]),
+	]);
+
 const stats = (items) =>
 	section(C.magenta, [
 		columns(items.map(([n, l]) => [
@@ -149,4 +163,4 @@ const render = (blocks) => {
 	return html;
 };
 
-module.exports = { B, C, p, muted, h, eyebrow, btn, buttons, section, sectionHead, card, img, columns, grid, link, hero, stats, steps, faq, ctaBand, render };
+module.exports = { B, C, p, muted, h, eyebrow, btn, buttons, section, sectionHead, card, img, columns, grid, link, hero, heroVideo, stats, steps, faq, ctaBand, render };

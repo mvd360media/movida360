@@ -93,8 +93,8 @@ const disenoWeb = {
 	featured: m('diseno-web-valencia-portfolio-movida360.webp').id,
 	faq: FAQ_WEB, schema: ['Diseño web en Valencia', 'Diseño de páginas web y tiendas online para todo tipo de negocios en Valencia.'],
 	blocks: [
-		hero({
-			imgId: m('diseno-web-valencia-portfolio-movida360.webp').id, imgUrl: m('diseno-web-valencia-portfolio-movida360.webp').url,
+		L.heroVideo({
+			videoId: m('diseno-web-valencia-portfolio-movida360.mp4').id, videoUrl: m('diseno-web-valencia-portfolio-movida360.mp4').url,
 			eyebrowText: 'Marketing digital · Empresa de diseño web',
 			h1: 'Diseño web en Valencia para todo tipo de negocios',
 			intro: 'Creamos webs a medida que convierten visitas en reservas, citas y ventas. Hacemos nosotros las fotos, te regalamos el dominio y solo pagas cuando ves tu web publicada.',
