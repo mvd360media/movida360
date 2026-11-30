@@ -22,50 +22,69 @@ const FAQ_WEB = [
 	['¿Podéis rediseñar mi web actual?', 'Sí. Analizamos tu web, conservamos lo que ya posiciona en Google y lo redirigimos correctamente para no perder visitas.'],
 	['¿Hacéis también las fotos y los textos?', 'Sí. Podemos encargarnos de la fotografía de producto, de espacios o de equipo, de los textos y de un tour virtual 360° para integrarlo en la web.'],
 ];
+const proj = (k, name, sector, url) => card([
+	mock(`web-${k}.webp`, `Web de ${name} diseñada por Movida 360, vista en ordenador y móvil`),
+	h(3, name, A3),
+	muted(sector),
+	p(`<a href="${url}" target="_blank" rel="noopener"><strong>Visitar la web →</strong></a>`),
+]);
+const sectorHead = (t, d) => [h(3, t, { style: { typography: { fontSize: '1.6rem' } } }), muted(d), B('core/spacer', { height: '12px' })];
+FAQ_WEB.splice(1, 0, ['¿Qué tipo de webs habéis hecho?', 'Hemos diseñado webs para restaurantes, clínicas médicas y estéticas, hoteles, alojamientos y gimnasios, como Clínicas Belice, Instituto Médico Ricart, La Torreta 1888, El Tarantín Chiflado o Atalanta Sport Club & Spa. Puedes verlas en esta página.']);
 const disenoWeb = {
 	slug: 'diseno-web-valencia', title: 'Diseño Web en Valencia', parent: 1592,
-	seo: { title: 'Diseño Web en Valencia | Webs WordPress y Tiendas Online', desc: 'Diseño de páginas web en Valencia: webs sencillas, corporativas y tiendas online en WordPress, rápidas, adaptadas a móvil y preparadas para SEO. Pide presupuesto.', kw: 'diseño web Valencia' },
-	featured: m('diseno-web-muestra-web-corporativa-clinica.webp').id,
+	seo: { title: 'Diseño Web en Valencia | Restaurantes, Clínicas y Hoteles', desc: 'Diseño de páginas web en Valencia: mira las webs que hemos hecho para restaurantes, clínicas, hoteles y gimnasios. WordPress, tiendas online y SEO desde el inicio.', kw: 'diseño web Valencia' },
+	featured: m('diseno-web-valencia-portfolio-movida360.webp').id,
 	faq: FAQ_WEB,
 	blocks: [
 		hero({
-			imgId: m('diseno-web-muestra-web-corporativa-clinica.webp').id, imgUrl: m('diseno-web-muestra-web-corporativa-clinica.webp').url,
-			eyebrowText: 'Marketing digital · Diseño web',
-			h1: 'Diseño web en Valencia para negocios que quieren más clientes',
-			intro: 'Webs WordPress rápidas, adaptadas a móvil y preparadas para aparecer en Google desde el primer día. Desde una web sencilla hasta una tienda online completa.',
-			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
+			imgId: m('diseno-web-valencia-portfolio-movida360.webp').id, imgUrl: m('diseno-web-valencia-portfolio-movida360.webp').url,
+			eyebrowText: 'Marketing digital · Diseño web en Valencia',
+			h1: 'Webs que ya trabajan para restaurantes, clínicas y hoteles',
+			intro: 'Diseñamos webs a medida que transmiten lo que vale tu negocio y convierten visitas en reservas, citas y ventas. Mira nuestro trabajo y hablemos del tuyo.',
+			ctas: [['Ver nuestras webs', '#portfolio'], ['Pedir presupuesto', CONTACT, true]],
 		}),
-		stats([['Móvil primero', 'Diseñadas para el teléfono'], ['SEO', 'Estructura optimizada desde el inicio'], ['WordPress', 'Fácil de editar por ti'], ['Google', 'Conectada a tu ficha y Search Console']]),
 		section(C.dark2, [
-			...sectionHead('Tipos de web', '¿Qué web necesita tu negocio?', 'Tres formatos según tu momento y tus objetivos. Todas se diseñan a medida.'),
-			columns([
-				card([h(3, 'Web sencilla', A3), p('Una página · Ideal para empezar', { textColor: C.magenta, style: { typography: { fontWeight: '700', fontSize: '14px', textTransform: 'uppercase', letterSpacing: '1px' } } }), muted('Perfecta para autónomos, hostelería y comercios que necesitan presencia profesional y que los contacten rápido.'),
-					list(['Diseño a medida en una página', 'Botón de WhatsApp y llamada', 'Mapa, horario y reseñas', 'Formulario de contacto', 'SEO básico y ficha de Google conectada'])]),
-				card([h(3, 'Web corporativa', A3), p('Varias páginas · Para crecer', { textColor: C.magenta, style: { typography: { fontWeight: '700', fontSize: '14px', textTransform: 'uppercase', letterSpacing: '1px' } } }), muted('Para empresas y clínicas que quieren posicionar cada servicio en Google y captar clientes de forma constante.'),
-					list(['Una página por servicio', 'Formularios de cita o presupuesto', 'Blog para posicionar contenidos', 'SEO por servicio y por zona', 'Analítica y medición de contactos'])]),
-				card([h(3, 'Tienda online', A3), p('E-commerce · Vende 24/7', { textColor: C.magenta, style: { typography: { fontWeight: '700', fontSize: '14px', textTransform: 'uppercase', letterSpacing: '1px' } } }), muted('Para vender tus productos en internet con una tienda rápida, segura y fácil de gestionar.'),
-					list(['Catálogo, carrito y fichas de producto', 'Pagos con tarjeta y otros métodos', 'Gestión de stock y envíos', 'Correos automáticos de pedido', 'SEO para categorías y productos'])]),
-			], '24px'),
-		]),
-		section(C.dark, [
-			...sectionHead('Diseños de muestra', 'Así trabajamos', 'Tres diseños creados por nuestro equipo para negocios ficticios, para que veas el estilo y la calidad de nuestras webs.'),
-			mock('diseno-web-muestra-web-sencilla-cafeteria.webp', 'Diseño de muestra de web sencilla para una cafetería, en ordenador y móvil', 'Web sencilla · Cafetería (diseño de muestra, negocio ficticio)'),
-			B('core/spacer', { height: '24px' }),
-			columns([
-				[mock('diseno-web-muestra-web-corporativa-clinica.webp', 'Diseño de muestra de web corporativa para una clínica dental, en ordenador y móvil', 'Web corporativa · Clínica (diseño de muestra, negocio ficticio)')],
-				[mock('diseno-web-muestra-tienda-online.webp', 'Diseño de muestra de tienda online de cerámica artesanal, en ordenador y móvil', 'Tienda online · Cerámica (diseño de muestra, negocio ficticio)')],
-			], '24px'),
-		]),
-		section(C.dark2, [
-			...sectionHead('Incluido', 'Lo que tienen todas nuestras webs'),
+			...sectionHead('Portfolio', 'Algunas webs que hemos hecho', 'Proyectos reales publicados. Haz clic para visitarlos.'),
+			...sectorHead('Restaurantes y hostelería', 'Webs con carta, reservas y mucha personalidad.'),
 			...grid([
-				card([h(3, 'Adaptada a móvil', A3), muted('La mayoría de tus clientes te buscará desde el teléfono: diseñamos primero para ellos.')]),
-				card([h(3, 'Velocidad', A3), muted('Imágenes optimizadas y código ligero para que cargue rápido, algo que Google tiene en cuenta.')]),
-				card([h(3, 'SEO desde el inicio', A3), muted('Estructura de encabezados, títulos, descripciones y URLs pensadas para posicionar.')]),
-				card([h(3, 'Contacto sin fricción', A3), muted('Botones de llamada y WhatsApp, formularios y mapa siempre a mano.')]),
-				card([h(3, 'Conectada a Google', A3), muted('Search Console, analítica y tu Perfil de Empresa de Google enlazados con la web.')]),
-				card([h(3, 'Fácil de editar', A3), muted('WordPress con formación incluida para que puedas actualizarla cuando quieras.')]),
+				proj('torreta', 'La Torreta 1888', 'Restaurante · Valencia', 'https://latorreta1888.com/'),
+				proj('tarantin', 'El Tarantín Chiflado', 'Hamburguesería premiada · Valencia', 'https://eltarantinchiflado.es/'),
+				proj('limbo', 'Limbo Restaurante', 'Cocina mediterránea y café de especialidad', 'https://limborestaurante.com/'),
+				proj('insieme', 'Insieme', 'Restaurante mexicano · Valencia', 'https://restaurantemexicano-insieme.es/'),
+			], 2),
+			B('core/spacer', { height: '40px' }),
+			...sectorHead('Clínicas, salud y estética', 'Webs que generan confianza y facilitan pedir cita.'),
+			...grid([
+				proj('belice', 'Clínicas Belice', 'Medicina estética · Valencia y Palma', 'https://clinicasbelice.com/'),
+				proj('ricart', 'Instituto Médico Ricart', 'Dermatología, medicina capilar y estética', 'https://institutomedicoricart.com/'),
+				proj('virina', 'Dra. Virina González', 'Cirugía plástica y estética', 'https://dravirinagonzalez.com/'),
 			], 3),
+			B('core/spacer', { height: '40px' }),
+			...sectorHead('Hoteles, alojamientos y deporte', 'Webs pensadas para reservar y apuntarse en pocos clics.'),
+			...grid([
+				proj('citygarden', 'City Garden B&B', 'Alojamiento · Valencia', 'https://citygardenbnb.com/home/'),
+				proj('reydonjaime', 'Exe Rey Don Jaime', 'Hotel · Valencia', 'https://www.eurostarshotels.com/exe-rey-don-jaime.html'),
+				proj('atalanta', 'Atalanta Sport Club & Spa', 'Club deportivo · 3 centros', 'https://atalantaclub.com/'),
+				proj('urbansix', 'Urban Six Fitness', 'Gimnasio · Valencia', 'https://urbansix.es/'),
+			], 2),
+		], { anchor: 'portfolio' }),
+		section(C.dark, [
+			...sectionHead('Tipos de web', '¿Qué web necesita tu negocio?'),
+			columns([
+				[h(3, 'Web sencilla', A3), muted('Una página para autónomos, hostelería y comercios: quién eres, qué ofreces, dónde estás y cómo contactarte por WhatsApp o teléfono.')],
+				[h(3, 'Web corporativa', A3), muted('Varias páginas, una por servicio, con formularios de cita o presupuesto y blog para posicionar en Google por cada servicio y zona.')],
+				[h(3, 'Tienda online', A3), muted('Catálogo, carrito, pagos y envíos para vender tus productos 24/7, con una gestión sencilla de pedidos y stock.')],
+			], '40px'),
+		]),
+		section(C.dark2, [
+			columns([
+				[
+					L.eyebrow('Incluido en todas', 'left'),
+					h(2, 'Lo que tienen todas nuestras webs'),
+					muted('No entregamos solo un diseño bonito: entregamos una herramienta para conseguir clientes.'),
+				],
+				[list(['Diseño a medida, pensado primero para el móvil', 'Velocidad de carga optimizada', 'Estructura SEO: encabezados, títulos, descripciones y URLs', 'Botones de llamada y WhatsApp, formularios y mapa', 'Conexión con Google Search Console, analítica y tu ficha de Google', 'WordPress fácil de editar, con formación incluida'])],
+			], '40px'),
 		]),
 		section(C.dark, [
 			columns([
@@ -91,15 +110,7 @@ const disenoWeb = {
 			...sectionHead('Preguntas frecuentes', 'Dudas sobre diseño web'),
 			...faq(FAQ_WEB),
 		]),
-		section(C.dark2, [
-			...sectionHead('Marketing digital', 'Completa tu web con'),
-			columns([
-				card([h(3, 'Gestión de redes sociales', A3), muted('Contenido y community manager para atraer tráfico a tu web.'), link('Ver redes sociales', '/marketing-digital/redes-sociales-valencia/')]),
-				card([h(3, 'Tours virtuales 360°', A3), muted('Muestra tu local en Google Maps y en tu web.'), link('Ver tours virtuales', '/tours-virtuales/')]),
-				card([h(3, 'Marketing digital', A3), muted('SEO local, captación de clientes y fotografía.'), link('Ver marketing digital', '/marketing-digital/')]),
-			]),
-		]),
-		ctaBand('¿Hablamos de tu nueva web?', 'Cuéntanos tu proyecto y te preparamos una propuesta sin compromiso.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),
+		ctaBand('¿Tu negocio será el próximo?', 'Cuéntanos tu proyecto y te preparamos una propuesta sin compromiso.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),
 	],
 };
 
