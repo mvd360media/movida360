@@ -27,6 +27,7 @@ const PROJ = {
 	belice: ['Clínicas Belice', 'Medicina estética · Valencia y Palma', 'https://clinicasbelice.com/'],
 	ricart: ['Instituto Médico Ricart', 'Dermatología, medicina capilar y estética', 'https://institutomedicoricart.com/'],
 	virina: ['Dra. Virina González', 'Cirugía plástica y estética', 'https://dravirinagonzalez.com/'],
+	sleepn: ["Sleep'n Valencia", 'Hotel · Valencia', 'https://sleepnvalencia.com/es/'],
 	citygarden: ['City Garden B&B', 'Alojamiento · Valencia', 'https://citygardenbnb.com/home/'],
 	atalanta: ['Atalanta Sport Club & Spa', 'Club deportivo · 3 centros', 'https://atalantaclub.com/'],
 	urbansix: ['Urban Six Fitness', 'Gimnasio · Valencia', 'https://urbansix.es/'],
@@ -106,7 +107,7 @@ const disenoWeb = {
 			B('core/spacer', { height: '24px' }),
 			...projGrid(['limbo', 'virina', 'atalanta']),
 			B('core/spacer', { height: '24px' }),
-			...projGrid(['citygarden', 'urbansix', 'insieme']),
+			...projGrid(['sleepn', 'citygarden', 'urbansix', 'insieme']),
 			muted('Y muchos más proyectos para comercios, profesionales y empresas de todo tipo.', { align: 'center' }),
 		], { anchor: 'portfolio' }),
 		section(C.dark, [
@@ -181,7 +182,7 @@ const hoteles = niche({
 	needsTitle: 'Cada reserva directa es margen que no pagas a las plataformas',
 	needs: ['El huésped compara en Booking, Google y tu web. Si tu web transmite más confianza y le pone fácil reservar, la reserva es tuya y sin comisiones.', 'Diseñamos webs de alojamiento con motor de reservas, fotografía profesional de habitaciones y un tour virtual 360° para que el huésped se vea allí.'],
 	features: ['Integración con tu motor de reservas', 'Fotografía de habitaciones y zonas comunes', 'Tour virtual 360° del alojamiento', 'Web en varios idiomas', 'SEO para búsquedas turísticas', 'Ficha de Google optimizada'],
-	portfolioTitle: 'Webs de alojamientos y ocio que hemos hecho', projects: ['citygarden', 'atalanta'], faqTitle: 'Dudas sobre webs para hoteles', ctaTitle: '¿Quieres más reservas directas?',
+	portfolioTitle: 'Webs de alojamientos que hemos hecho', projects: ['sleepn', 'citygarden'], faqTitle: 'Dudas sobre webs para hoteles', ctaTitle: '¿Quieres más reservas directas?',
 	faq: [['¿Se puede integrar mi motor de reservas?', 'Sí, integramos el motor de reservas que ya uses para que el huésped reserve sin salir de tu web.'], ['¿Hacéis la web en varios idiomas?', 'Sí, preparamos la web en los idiomas que necesiten tus huéspedes.'], ['¿Incluye tour virtual 360°?', 'Podemos hacerlo: somos fotógrafos Google Street View Trusted y lo integramos en tu web y en Google Maps.']],
 });
 const gimnasios = niche({
