@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terra · Diseño de muestra Movida 360</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ee;--ink:#1d1d1b;--olive:#5d6b3c;--clay:#c56b45;--line:#e4ddd2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.ribbon{background:var(--ink);color:#eee;text-align:center;font-size:13px;padding:6px}
+.promo{background:var(--olive);color:#fff;text-align:center;font-size:14px;padding:8px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:20px}
+.logo{font-family:'DM Serif Display',serif;font-size:30px;letter-spacing:1px}
+nav a{margin:0 14px;color:var(--ink);text-decoration:none;font-weight:500}
+.icons{display:flex;gap:18px;align-items:center;font-size:20px}
+.cart{position:relative}.cart b{position:absolute;top:-8px;right:-10px;background:var(--clay);color:#fff;font-size:11px;border-radius:10px;padding:1px 6px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:40px 0 60px}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.02}
+.hero p{margin:18px 0 26px;font-size:1.1rem;color:#4a4a45}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:700}
+.hero-art{aspect-ratio:1;border-radius:32px;background:radial-gradient(circle at 70% 30%,#e8c9a8,#c56b45 55%,#7d3b22);display:grid;place-items:center}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:50px}
+.cats a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;text-decoration:none;color:var(--ink);font-weight:500}
+.shop{display:grid;grid-template-columns:230px 1fr;gap:30px}
+aside h4{margin:18px 0 8px}aside label{display:block;font-size:14px;margin:6px 0;color:#4a4a45}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:14px;color:#4a4a45}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.p{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.p .img{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.p .img span{position:absolute;top:12px;left:12px;background:var(--clay);color:#fff;font-size:12px;padding:3px 10px;border-radius:20px}
+.p .info{padding:16px}
+.p .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.add{background:var(--olive);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-family:inherit}
+.stars{color:#d49a2a;font-size:13px}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:60px 0}
+.perks div{background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line);font-size:14px}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:#6b6b63;text-align:center}
+@media(max-width:860px){nav{display:none}.hero,.shop{grid-template-columns:1fr}aside{display:none}.products{grid-template-columns:1fr 1fr}.cats,.perks{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="ribbon">Diseño de muestra creado por Movida 360 · Tienda ficticia</div>
+<div class="promo">Envío gratis en pedidos superiores a una cantidad mínima · Devoluciones en 30 días</div>
+<header><div class="wrap"><div class="logo">TERRA</div><nav><a href="#">Cerámica</a><a href="#">Hogar</a><a href="#">Cosmética natural</a><a href="#">Regalos</a></nav><div class="icons"><span>🔍</span><span>♡</span><span class="cart">🛍<b>2</b></span></div></div></header>
+<div class="wrap">
+<div class="hero"><div><h1>Objetos hechos a mano para un hogar con alma</h1><p>Cerámica artesanal y productos naturales de talleres locales. Pago seguro y envío en 24/48 h.</p><a class="btn" href="#tienda">Comprar ahora</a></div>
+<div class="hero-art"><svg viewBox="0 0 200 200" width="62%"><ellipse cx="100" cy="170" rx="70" ry="10" fill="#000" opacity=".15"/><path d="M60 60c0-12 80-12 80 0l-6 90c-2 14-66 14-68 0z" fill="#f3e3cf"/><ellipse cx="100" cy="60" rx="40" ry="8" fill="#e5cfb2"/><path d="M66 100h68" stroke="#c56b45" stroke-width="6"/><path d="M70 120h60" stroke="#5d6b3c" stroke-width="4"/></svg></div></div>
+<div class="cats"><a href="#">🏺 Cerámica</a><a href="#">🕯 Velas</a><a href="#">🧼 Cosmética</a><a href="#">🎁 Packs regalo</a></div>
+<div class="shop" id="tienda">
+<aside><h3>Filtrar</h3><h4>Categoría</h4><label>☑ Cerámica</label><label>☐ Hogar</label><label>☐ Cosmética</label><h4>Color</h4><label>☐ Terracota</label><label>☐ Arena</label><label>☐ Oliva</label><h4>Disponibilidad</h4><label>☑ En stock</label></aside>
+<div><div class="toolbar"><span>24 productos</span><span>Ordenar: Más vendidos ▾</span></div>
+<div class="products">
+<div class="p"><div class="img" style="background:#efe2d2"><span>Nuevo</span><svg viewBox="0 0 100 100" width="55%"><path d="M30 25h40l-4 55c-1 8-31 8-32 0z" fill="#c56b45"/></svg></div><div class="info"><b>Jarrón Alba</b><div class="stars">★★★★★ (48)</div><div class="row"><span>Precio de ejemplo</span><button class="add">Añadir</button></div></div></div>
+<div class="p"><div class="img" style="background:#e3e8d6"><svg viewBox="0 0 100 100" width="55%"><ellipse cx="50" cy="60" rx="30" ry="18" fill="#5d6b3c"/><ellipse cx="50" cy="52" rx="30" ry="8" fill="#7c8a55"/></svg></div><div class="info"><b>Cuenco Oliva</b><div class="stars">★★★★☆ (31)</div><div class="row"><span>Precio de ejemplo</span><button class="add">Añadir</button></div></div></div>
+<div class="p"><div class="img" style="background:#f3ece2"><span>-15 %</span><svg viewBox="0 0 100 100" width="50%"><rect x="32" y="30" width="36" height="46" rx="6" fill="#f7f1e8" stroke="#c9b79f" stroke-width="3"/><path d="M50 18c6 6 0 10 0 12" stroke="#d49a2a" stroke-width="4" fill="none"/></svg></div><div class="info"><b>Vela de soja</b><div class="stars">★★★★★ (62)</div><div class="row"><span>Precio de ejemplo</span><button class="add">Añadir</button></div></div></div>
+<div class="p"><div class="img" style="background:#ede4d8"><svg viewBox="0 0 100 100" width="55%"><path d="M35 30h30v50H35z" fill="#d9c2a3"/><path d="M40 22h20v10H40z" fill="#5d6b3c"/></svg></div><div class="info"><b>Jabón artesano</b><div class="stars">★★★★★ (27)</div><div class="row"><span>Precio de ejemplo</span><button class="add">Añadir</button></div></div></div>
+<div class="p"><div class="img" style="background:#f0e0d5"><svg viewBox="0 0 100 100" width="55%"><circle cx="50" cy="55" r="26" fill="#c56b45"/><path d="M62 45h10a8 8 0 0 1 0 16h-8" stroke="#c56b45" stroke-width="6" fill="none"/></svg></div><div class="info"><b>Taza Terra</b><div class="stars">★★★★☆ (19)</div><div class="row"><span>Precio de ejemplo</span><button class="add">Añadir</button></div></div></div>
+<div class="p"><div class="img" style="background:#e6e9da"><span>Pack</span><svg viewBox="0 0 100 100" width="55%"><rect x="25" y="40" width="50" height="36" rx="4" fill="#5d6b3c"/><path d="M25 50h50M50 40v36" stroke="#e8c9a8" stroke-width="4"/></svg></div><div class="info"><b>Pack regalo</b><div class="stars">★★★★★ (55)</div><div class="row"><span>Precio de ejemplo</span><button class="add">Añadir</button></div></div></div>
+</div></div></div>
+<div class="perks"><div>🚚 <b>Envío 24/48 h</b><br>A toda la península</div><div>🔒 <b>Pago seguro</b><br>Tarjeta, Bizum y PayPal</div><div>↩️ <b>Devoluciones</b><br>30 días sin preguntas</div><div>⭐ <b>Valoraciones</b><br>De clientes verificados</div></div>
+</div>
+<footer>Terra es una tienda ficticia. Diseño de muestra de una tienda online creada por Movida 360.</footer>
+</body>
+</html>
