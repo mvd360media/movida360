@@ -37,7 +37,7 @@ const PRICE_NOTE = p('Cada evento es distinto: pídenos presupuesto y te lo prep
 const FAQS = {
 	home: [
 		['¿Qué es Movida 360?', 'Movida 360 es una agencia con base en Valencia especializada en tres áreas: marketing digital para negocios locales, tours virtuales 360° para Google Maps y experiencias 360° para bodas y eventos, con servicio en toda España.'],
-		['¿Qué servicios de marketing digital ofrecéis en Valencia?', 'SEO local y optimización del Perfil de Empresa de Google, diseño web, gestión de redes sociales, fotografía de producto y campañas de captación de clientes en Google y en Meta (Facebook e Instagram).'],
+		['¿Qué servicios de marketing digital ofrecéis en Valencia?', 'SEO local y optimización del Perfil de Empresa de Google, diseño web (pagas al ver tu web publicada y el dominio va de regalo), gestión de redes sociales, fotografía de producto y campañas de captación de clientes en Google y en Meta (Facebook e Instagram).'],
 		['¿Qué es un tour virtual 360° y para qué sirve?', 'Es un recorrido interactivo por tu negocio que tus clientes pueden hacer desde Google Maps, tu web o tus redes. Genera confianza antes de la visita y mejora tu visibilidad en las búsquedas locales.'],
 		['¿Qué significa ser fotógrafo Google Street View Trusted?', 'Es el programa de Google que reconoce a los fotógrafos que cumplen sus estándares de calidad para publicar imágenes 360° en Google Maps. Formamos parte de él desde 2020.'],
 		['¿Cómo puedo aparecer en los primeros resultados de Google Maps?', 'Con una ficha de empresa completa y optimizada, reseñas, fotos y contenido 360° de calidad, y sin fichas duplicadas que dividan tus búsquedas. Es justo lo que trabajamos en nuestro servicio de tours virtuales y SEO local.'],
@@ -134,7 +134,7 @@ const home = {
 		section(C.dark2, [
 			...sectionHead('Nuestros servicios', '¿Qué necesitas hoy?'),
 			columns([
-				card([img(mm('id1133').id, mm('id1133').large, 'Collage de fotografía gastronómica para redes sociales', '16/10'), h(3, 'Marketing digital', { style: { typography: { fontSize: '1.6rem' } } }), muted('SEO local, diseño web, gestión de redes sociales, fotografía de producto y campañas de captación de clientes.'), link('Ver marketing digital', '/marketing-digital/')]),
+				card([img(mm('id1133').id, mm('id1133').large, 'Collage de fotografía gastronómica para redes sociales', '16/10'), h(3, 'Marketing digital', { style: { typography: { fontSize: '1.6rem' } } }), muted('SEO local, <a href="/marketing-digital/diseno-web-valencia/">diseño web</a>, gestión de redes sociales, fotografía de producto y campañas de captación de clientes.'), link('Ver marketing digital', '/marketing-digital/')]),
 				card([img(mm('id1134').id, mm('id1134').large, 'Tour virtual 360 interactivo con flechas de navegación de Google Street View', '16/10'), h(3, 'Tours virtuales 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Fotógrafos Google Street View Trusted: recorridos interactivos en Google Maps, ficha optimizada y pago al publicar.'), link('Ver tours virtuales', '/tours-virtuales/')]),
 				card([photo('eventos-360-valencia-collage.webp', 'Collage de experiencias para eventos: videomatón 360, espejo mágico, fotomosaico y fotomatón', '16/10'), h(3, 'Eventos y experiencias 360°', { style: { typography: { fontSize: '1.6rem' } } }), muted('Videomatón 360°, espejo mágico, fotomatones y fotomosaico para bodas, festivales y eventos de empresa.'), link('Ver experiencias para eventos', '/eventos/')]),
 			], '24px'),

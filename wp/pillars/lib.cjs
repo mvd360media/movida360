@@ -104,7 +104,7 @@ const hero = ({ imgId, imgUrl, eyebrowText, h1, intro, ctas, focal }) =>
 
 const heroVideo = ({ videoId, videoUrl, eyebrowText, h1, intro, ctas }) =>
 	B('core/cover', {
-		url: videoUrl, id: videoId, backgroundType: 'video', dimRatio: 75, customOverlayColor: '#18202c', isDark: true,
+		url: videoUrl, id: videoId, backgroundType: 'video', dimRatio: 60, customOverlayColor: '#18202c', isDark: true,
 		minHeight: 640, minHeightUnit: 'px', align: 'full',
 		style: { spacing: { padding: { top: '170px', bottom: '100px', left: '20px', right: '20px' } } },
 	}, [
