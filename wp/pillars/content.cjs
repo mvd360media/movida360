@@ -51,7 +51,7 @@ const marketing = {
 		section(C.dark2, [
 			...sectionHead('Servicios', 'Servicios de marketing digital para negocios locales', 'Todo lo que necesitas para que te encuentren, confíen en ti y te contacten. Puedes contratar un servicio suelto o un plan integral.'),
 			...grid([
-				card([h(3, 'SEO local y Google Business Profile', ATTRS_HERO), muted('Optimizamos tu ficha de Google, tu web y tus reseñas para que aparezcas en el mapa cuando alguien busca lo que vendes en tu zona.')]),
+				card([h(3, 'SEO local y Google Business Profile', ATTRS_HERO), muted('Optimizamos tu ficha de Google, tu web y tus reseñas para que aparezcas en el mapa cuando alguien busca lo que vendes en tu zona.'), link('Ver SEO local', '/marketing-digital/seo-local-valencia/')]),
 				card([h(3, 'Diseño web en Valencia', ATTRS_HERO), muted('Webs a medida para todo tipo de negocios, con SEO, fotografía propia y dominio de regalo. Pagas cuando ves tu web publicada.'), link('Ver diseño web', '/marketing-digital/diseno-web-valencia/')]),
 				card([h(3, 'Gestión de redes sociales', ATTRS_HERO), muted('Community manager en Valencia: calendario editorial, contenido propio, gestión de la comunidad e informes de resultados.'), link('Ver gestión de redes sociales', SUB.redes)]),
 				card([h(3, 'Captación de leads', ATTRS_HERO), muted('Landing pages, formularios y campañas orientadas a conseguir contactos reales y medibles, no solo tráfico.')]),
