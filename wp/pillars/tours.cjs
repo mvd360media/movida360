@@ -56,7 +56,7 @@ const processSec = () => section(C.dark, [
 ]);
 const SECTORS = [
 	['Restaurantes y cafeterías', 'tour-virtual-restaurantes'], ['Hoteles y alojamientos', 'tour-virtual-hoteles'],
-	['Clínicas y centros de estética', 'tour-virtual-clinicas'], ['Gimnasios y centros deportivos', 'tour-virtual-gimnasios'], ['Comercios, belleza y ocio', 'tour-virtual-comercios'],
+	['Clínicas y centros de estética', 'tour-virtual-clinicas'], ['Inmobiliarias y alquiler vacacional', 'tour-virtual-inmobiliarias'], ['Gimnasios y centros deportivos', 'tour-virtual-gimnasios'], ['Comercios, belleza y ocio', 'tour-virtual-comercios'],
 ];
 const sectorLinks = (exclude) => section(C.dark2, [
 	...sectionHead('Por sector', 'Tours virtuales para cada tipo de negocio'),
@@ -134,9 +134,9 @@ const hoteles = sector({
 	benefits: ['Más reservas directas desde Google y tu web', 'Menos dudas y menos cancelaciones', 'Habitaciones y zonas comunes tal y como son', 'Fotos para tu web y plataformas de reservas'],
 	galleryTitle: 'Alojamientos que hemos fotografiado',
 	gallery: [own(1564, 'R0011942_20240215075035', 'Tour virtual 360 de una habitación de hotel'), own(1563, 'R0011917_20240213175421', 'Tour virtual 360 de una habitación de alojamiento'), own(1558, 'R0010300_20241101204923', 'Tour virtual 360 del restaurante de un alojamiento')],
-	embeds: ['11', '13', '9'],
+	embeds: ['11', '14'],
 	faqTitle: 'Dudas sobre tours virtuales para hoteles', ctaTitle: '¿Más reservas directas para tu alojamiento?',
-	faq: [['¿Qué espacios del hotel conviene incluir?', 'Fachada, recepción, los tipos de habitación, baños, zonas comunes, restaurante, piscina o terraza: todo lo que el huésped quiere ver antes de decidir.'], ['¿Se puede poner el tour en Booking u otras plataformas?', 'Te entregamos fotos de alta calidad para tus plataformas, y el tour para tu ficha de Google y tu web, donde consigues la reserva directa.'], ['¿Hacéis tours de casas rurales y B&B?', 'Sí, como BB Casa Azul en Crevillente o Casa Barranquero en Riglos (Huesca), además de hoteles como el Hotel Florazar en Massalfassar.']],
+	faq: [['¿Qué espacios del hotel conviene incluir?', 'Fachada, recepción, los tipos de habitación, baños, zonas comunes, restaurante, piscina o terraza: todo lo que el huésped quiere ver antes de decidir.'], ['¿Se puede poner el tour en Booking u otras plataformas?', 'Te entregamos fotos de alta calidad para tus plataformas, y el tour para tu ficha de Google y tu web, donde consigues la reserva directa.'], ['¿Hacéis también tours de casas rurales y apartamentos turísticos?', 'Sí. Para viviendas, casas rurales y alquiler vacacional tenemos una página específica de tours para inmobiliarias y alojamientos turísticos.']],
 });
 
 const gimnasios = sector({
@@ -200,10 +200,26 @@ const clinicas = sector({
 		], '40px'),
 	])],
 	faqTitle: 'Dudas sobre tours virtuales para clínicas', ctaTitle: '¿Que tus pacientes conozcan tu clínica antes de venir?',
-	faq: [['¿Se respeta la privacidad de los pacientes?', 'Sí. Hacemos la sesión con la clínica vacía, sin pacientes, y fotografiamos solo los espacios que tú decidas mostrar.'], ['¿Qué espacios de la clínica conviene mostrar?', 'Fachada, recepción, sala de espera y una o varias salas de tratamiento o gabinetes, para que el paciente sepa a dónde va.'], ['¿Trabajáis con clínicas dentales y de medicina estética?', 'Sí, como Victoria Bagán Centro Médico Estético en Valencia, la Clínica Dental Dra. Mayra Lucero o la consulta del Dr. Tomás Zamora.']],
+	faq: [['¿Se respeta la privacidad de los pacientes?', 'Sí. Hacemos la sesión con la clínica vacía, sin pacientes, y fotografiamos solo los espacios que tú decidas mostrar.'], ['¿Qué espacios de la clínica conviene mostrar?', 'Fachada, recepción, sala de espera y una o varias salas de tratamiento o gabinetes, para que el paciente sepa a dónde va.'], ['¿Trabajáis con clínicas dentales y de medicina estética?', 'Sí, trabajamos con clínicas dentales, consultas médicas y centros de medicina estética en Valencia, Murcia y el resto de España.']],
 });
 
-const PAGES = [restaurantes, hoteles, clinicas, gimnasios, comercios];
+
+const inmobiliarias = sector({
+	slug: 'tour-virtual-inmobiliarias', title: 'Tour Virtual 360 para Inmobiliarias', eyebrow: 'Inmobiliarias y alquiler vacacional', kw: 'tour virtual inmobiliaria',
+	seoTitle: 'Tour Virtual 360 para Inmobiliarias y Alquiler Vacacional', desc: 'Tour virtual 360° para inmobiliarias, viviendas en venta o alquiler, casas rurales y apartamentos turísticos: visitas virtuales que filtran curiosos.',
+	featured: 1563, heroMedia: own(1563, 'R0011917_20240213175421', 'Tour virtual 360 de un dormitorio'),
+	h1: 'Tour virtual 360° para inmobiliarias y alquiler vacacional', intro: 'Visitas virtuales para viviendas en venta o alquiler, casas rurales y apartamentos turísticos. El interesado recorre cada estancia desde el móvil y solo visita en persona si de verdad le encaja.',
+	whyTitle: 'Menos visitas perdidas, más operaciones cerradas',
+	why: ['Cada visita presencial a una vivienda que no encaja con el cliente es tiempo perdido para la agencia y para el propietario. Un tour 360° deja que el interesado vea la distribución real, la luz y los acabados antes de llamar.', 'En alquiler vacacional y casas rurales, el huésped quiere saber exactamente cómo es el alojamiento. Un recorrido 360° genera confianza y empuja la reserva.'],
+	benefits: ['Filtra a los curiosos antes de la visita presencial', 'Distribución, luz y acabados tal y como son', 'Enlace para tu web, tus anuncios y tus redes', 'Más confianza para reservar alojamientos turísticos'],
+	galleryTitle: 'Espacios que hemos fotografiado en 360°',
+	gallery: [own(1563, 'R0011917_20240213175421', 'Tour virtual 360 de un dormitorio'), own(1564, 'R0011942_20240215075035', 'Tour virtual 360 de un dormitorio con salón'), own(1559, 'R0010309_20241115121402', 'Fotografía 360 de una fachada y su calle')],
+	embeds: ['13', '9'],
+	faqTitle: 'Dudas sobre tours virtuales para inmobiliarias', ctaTitle: '¿Vendes o alquilas viviendas?',
+	faq: [['¿Puedo poner el tour en mis anuncios y en mi web?', 'Sí. Te entregamos el enlace y el código del tour para tu web, tus anuncios y tus redes sociales.'], ['¿Se publican las viviendas particulares en Google Maps?', 'Las viviendas particulares en venta o alquiler se comparten mediante enlace, en tu web y en tus anuncios. Los alojamientos turísticos, casas rurales y oficinas de la inmobiliaria sí pueden publicarse en Google Maps.'], ['¿Trabajáis con agencias que tienen muchas viviendas?', 'Sí, organizamos las sesiones para fotografiar varias viviendas y te entregamos cada tour listo para publicar.']],
+});
+
+const PAGES = [restaurantes, hoteles, clinicas, inmobiliarias, gimnasios, comercios];
 const pages = PAGES.map((pg) => ({ ...pg, content: fillMaps(render(pg.blocks)) + '\n\n' + faqSchema(pg.faq) + '\n\n' + serviceSchema(pg.schema[0], pg.schema[1], BASE + pg.slug + '/'), blocks: undefined, faq: undefined, schema: undefined }));
 require('fs').writeFileSync(__dirname + '/tours.json', JSON.stringify(pages, null, 1));
 pages.forEach((pg) => console.log(pg.slug, pg.content.length, pg.seo.title.length, pg.seo.desc.length, (pg.content.match(/google\.com\/maps\/embed/g) || []).length));
