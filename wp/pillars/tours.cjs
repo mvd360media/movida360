@@ -56,7 +56,7 @@ const processSec = () => section(C.dark, [
 ]);
 const SECTORS = [
 	['Restaurantes y cafeterías', 'tour-virtual-restaurantes'], ['Hoteles y alojamientos', 'tour-virtual-hoteles'],
-	['Gimnasios y centros deportivos', 'tour-virtual-gimnasios'], ['Comercios, belleza y ocio', 'tour-virtual-comercios'],
+	['Clínicas y centros de estética', 'tour-virtual-clinicas'], ['Gimnasios y centros deportivos', 'tour-virtual-gimnasios'], ['Comercios, belleza y ocio', 'tour-virtual-comercios'],
 ];
 const sectorLinks = (exclude) => section(C.dark2, [
 	...sectionHead('Por sector', 'Tours virtuales para cada tipo de negocio'),
@@ -134,9 +134,9 @@ const hoteles = sector({
 	benefits: ['Más reservas directas desde Google y tu web', 'Menos dudas y menos cancelaciones', 'Habitaciones y zonas comunes tal y como son', 'Fotos para tu web y plataformas de reservas'],
 	galleryTitle: 'Alojamientos que hemos fotografiado',
 	gallery: [own(1564, 'R0011942_20240215075035', 'Tour virtual 360 de una habitación de hotel'), own(1563, 'R0011917_20240213175421', 'Tour virtual 360 de una habitación de alojamiento'), own(1558, 'R0010300_20241101204923', 'Tour virtual 360 del restaurante de un alojamiento')],
-	embeds: ['11'],
+	embeds: ['11', '13', '9'],
 	faqTitle: 'Dudas sobre tours virtuales para hoteles', ctaTitle: '¿Más reservas directas para tu alojamiento?',
-	faq: [['¿Qué espacios del hotel conviene incluir?', 'Fachada, recepción, los tipos de habitación, baños, zonas comunes, restaurante, piscina o terraza: todo lo que el huésped quiere ver antes de decidir.'], ['¿Se puede poner el tour en Booking u otras plataformas?', 'Te entregamos fotos de alta calidad para tus plataformas, y el tour para tu ficha de Google y tu web, donde consigues la reserva directa.'], ['¿Trabajáis con hoteles de l’Horta Nord?', 'Sí, como el Hotel Florazar en Massalfassar, y en toda Valencia y España.']],
+	faq: [['¿Qué espacios del hotel conviene incluir?', 'Fachada, recepción, los tipos de habitación, baños, zonas comunes, restaurante, piscina o terraza: todo lo que el huésped quiere ver antes de decidir.'], ['¿Se puede poner el tour en Booking u otras plataformas?', 'Te entregamos fotos de alta calidad para tus plataformas, y el tour para tu ficha de Google y tu web, donde consigues la reserva directa.'], ['¿Hacéis tours de casas rurales y B&B?', 'Sí, como BB Casa Azul en Crevillente o Casa Barranquero en Riglos (Huesca), además de hoteles como el Hotel Florazar en Massalfassar.']],
 });
 
 const gimnasios = sector({
@@ -176,12 +176,34 @@ const comercios = sector({
 		pano('tour-virtual-360-centro-comercial-restaurante.webp', 'Tour virtual 360 del restaurante de un centro comercial'),
 		own(1565, 'R0011955_20240215094036', 'Tour virtual 360 de un centro de estética'),
 	],
-	embeds: ['4'],
+	embeds: ['4', '10'],
 	faqTitle: 'Dudas sobre tours virtuales para comercios', ctaTitle: '¿Que tus clientes entren en tu local desde Google?',
 	faq: [['¿Funciona para negocios pequeños?', 'Sí. En una peluquería o una tienda pequeña el tour es rápido de hacer y marca mucho la diferencia frente a la competencia del barrio.'], ['¿Se incluye la fachada?', 'Sí, la entrada y la calle ayudan a que el cliente reconozca tu local al llegar.'], ['¿Sirve para espacios grandes como galerías o centros comerciales?', 'Sí, conectamos todas las zonas en un único recorrido navegable.']],
 });
 
-const PAGES = [restaurantes, hoteles, gimnasios, comercios];
+
+const clinicas = sector({
+	slug: 'tour-virtual-clinicas', title: 'Tour Virtual 360 para Clínicas', eyebrow: 'Clínicas y centros de estética', kw: 'tour virtual clínica',
+	seoTitle: 'Tour Virtual 360 para Clínicas y Centros de Estética', desc: 'Tour virtual 360° para clínicas dentales, médicas y centros de estética: que el paciente conozca tus instalaciones en Google Maps antes de pedir cita.',
+	featured: 1566, heroMedia: own(1566, 'R0011962_20240215104038', 'Tour virtual 360 de la recepción de una clínica'),
+	h1: 'Tour virtual 360° para clínicas y centros de estética', intro: 'Un paciente pide cita donde siente confianza. Con un tour 360° conoce tu recepción, tus salas y tu equipo desde Google Maps antes de llamarte.',
+	whyTitle: 'La confianza empieza antes de la primera visita',
+	why: ['En salud y estética, el paciente investiga mucho antes de decidir: quiere ver unas instalaciones cuidadas, modernas y limpias, y saber dónde va a estar.', 'Un tour 360° publicado en tu ficha de Google transmite profesionalidad, reduce la incertidumbre de la primera visita y hace que tu clínica destaque frente a las de tu zona.'],
+	benefits: ['Más confianza para pedir la primera cita', 'Instalaciones y equipamiento a la vista', 'Más llamadas y solicitudes desde Google Maps', 'Contenido para tu web y tus redes'],
+	galleryTitle: 'Clínicas que hemos fotografiado',
+	gallery: [own(1566, 'R0011962_20240215104038', 'Tour virtual 360 de la recepción de una clínica'), own(1565, 'R0011955_20240215094036', 'Tour virtual 360 de una cabina de un centro de estética')],
+	embeds: ['1', '12', '6'],
+	extra: [section(C.dark2, [
+		columns([
+			[L.eyebrow('Caso real', 'left'), h(2, 'Clinic Sur: +46 % de interacciones'), muted('Clínica dental en Murcia: en junio de 2026 su Perfil de Empresa de Google creció un 46 % en interacciones y un 41,3 % en solicitudes de cómo llegar frente al mismo mes del año anterior.'), link('Ver más casos reales', BASE + '#casos')],
+			[B('core/image', { id: M['seo-local-clinic-sur-interacciones-google.webp'].id, url: M['seo-local-clinic-sur-interacciones-google.webp'].large, alt: 'Interacciones del Perfil de Empresa de Google de Clinic Sur: +46 %', sizeSlug: 'large', linkDestination: 'none' })],
+		], '40px'),
+	])],
+	faqTitle: 'Dudas sobre tours virtuales para clínicas', ctaTitle: '¿Que tus pacientes conozcan tu clínica antes de venir?',
+	faq: [['¿Se respeta la privacidad de los pacientes?', 'Sí. Hacemos la sesión con la clínica vacía, sin pacientes, y fotografiamos solo los espacios que tú decidas mostrar.'], ['¿Qué espacios de la clínica conviene mostrar?', 'Fachada, recepción, sala de espera y una o varias salas de tratamiento o gabinetes, para que el paciente sepa a dónde va.'], ['¿Trabajáis con clínicas dentales y de medicina estética?', 'Sí, como Victoria Bagán Centro Médico Estético en Valencia, la Clínica Dental Dra. Mayra Lucero o la consulta del Dr. Tomás Zamora.']],
+});
+
+const PAGES = [restaurantes, hoteles, clinicas, gimnasios, comercios];
 const pages = PAGES.map((pg) => ({ ...pg, content: fillMaps(render(pg.blocks)) + '\n\n' + faqSchema(pg.faq) + '\n\n' + serviceSchema(pg.schema[0], pg.schema[1], BASE + pg.slug + '/'), blocks: undefined, faq: undefined, schema: undefined }));
 require('fs').writeFileSync(__dirname + '/tours.json', JSON.stringify(pages, null, 1));
 pages.forEach((pg) => console.log(pg.slug, pg.content.length, pg.seo.title.length, pg.seo.desc.length, (pg.content.match(/google\.com\/maps\/embed/g) || []).length));
