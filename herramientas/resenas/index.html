@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de QR y NFC para reseñas de Google | Movida 360</title>
+<meta name="description" content="Crea gratis un QR y un enlace NFC para pedir reseñas de Google a tus clientes, atiende en privado a quien no quedó contento y gestiona las valoraciones desde una bandeja.">
+<meta name="robots" content="index,follow" id="robots">
+<link rel="canonical" href="https://movida360.eu/herramientas/resenas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Generador de QR y NFC para reseñas de Google">
+<meta property="og:description" content="QR descargable, enlace para tarjetas NFC y bandeja de valoraciones para negocios locales. Herramienta de Movida 360.">
+<meta property="og:url" content="https://movida360.eu/herramientas/resenas/">
+<meta name="theme-color" content="#18202c">
+<script>
+  // Modo cliente (llega desde el QR o la tarjeta NFC): se decide antes de pintar para evitar parpadeos
+  if (/[?&]g=/.test(location.search)) document.documentElement.classList.add('is-client');
+</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { m: '#c3317d', m2: '#a8286a', ink: '#18202c', ink2: '#1c2735', card: '#243244', line: '#2f3e52', soft: '#c9d2de', star: '#f5b301' } } } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<style>
+  .is-client .owner { display: none !important; }
+  html:not(.is-client) .client-only { display: none !important; }
+  .star-btn svg { transition: transform .12s ease; }
+  .star-btn:hover svg, .star-btn:focus-visible svg { transform: scale(1.12); }
+  .star-btn:focus-visible { outline: 3px solid #c3317d; outline-offset: 3px; border-radius: 10px; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] summary .chev { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Generador de QR y NFC para reseñas de Google","url":"https://movida360.eu/herramientas/resenas/","applicationCategory":"BusinessApplication","operatingSystem":"Cualquiera con navegador","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"LocalBusiness","name":"Movida 360","url":"https://movida360.eu/","telephone":"+34603603668"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cómo consigo el enlace para que me dejen reseñas en Google?","acceptedAnswer":{"@type":"Answer","text":"Entra en tu Perfil de Empresa de Google con tu cuenta, pulsa «Pedir reseñas» o «Compartir formulario de reseñas» y copia el enlace. Suele empezar por g.page/r/ o por search.google.com/local/writereview."}},
+{"@type":"Question","name":"¿Puedo evitar que las opiniones negativas lleguen a Google?","acceptedAnswer":{"@type":"Answer","text":"No, y no conviene intentarlo: las normas de Google prohíben pedir reseñas solo a clientes satisfechos o desanimar las negativas, y puede retirar reseñas. Esta herramienta invita a todos a Google y, además, da a quien no ha quedado contento un canal directo para que puedas solucionarlo."}},
+{"@type":"Question","name":"¿Dónde se guardan las valoraciones?","acceptedAnswer":{"@type":"Answer","text":"En esta versión no se suben a ningún servidor. En el modo mostrador se guardan en la tablet o el ordenador del local, y cuando el cliente valora desde su móvil la valoración te llega por WhatsApp o por email."}},
+{"@type":"Question","name":"¿Cómo grabo el enlace en una tarjeta NFC?","acceptedAnswer":{"@type":"Answer","text":"Desde un móvil Android con Chrome puedes grabarla directamente con el botón «Grabar tarjeta NFC». En cualquier otro móvil usa una app gratuita de grabación NFC, elige escribir un registro de tipo URL y pega el enlace."}},
+{"@type":"Question","name":"¿Funciona con iPhone?","acceptedAnswer":{"@type":"Answer","text":"Sí. El QR se escanea con la cámara y las tarjetas NFC se leen acercándolas a cualquier iPhone reciente. Para grabar tarjetas desde la propia web hace falta Android con Chrome."}},
+{"@type":"Question","name":"¿Tiene algún coste la herramienta?","acceptedAnswer":{"@type":"Answer","text":"Es gratuita. Si prefieres que lo dejemos todo instalado con tarjetas o expositores NFC para tu negocio, Movida 360 se encarga de la implantación."}}
+]}
+</script>
+</head>
+<body class="bg-ink text-white antialiased">
+
+<!-- ====================================================== MODO CLIENTE (QR / NFC) -->
+<main id="client" class="client-only min-h-screen flex flex-col items-center justify-center px-4 py-10 bg-gradient-to-b from-ink2 to-ink">
+  <div id="clientWidget" class="w-full max-w-md"></div>
+  <p class="mt-8 text-xs text-soft/70">Herramienta de <a class="underline hover:text-white" href="https://movida360.eu/" rel="noopener">Movida 360</a></p>
+</main>
+
+<!-- ====================================================== MODO DUEÑO -->
+<header class="owner border-b border-line/70 bg-ink/95 sticky top-0 z-20 backdrop-blur">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+    <a href="https://movida360.eu/" class="font-extrabold tracking-tight text-lg">Movida <span class="text-m">360</span></a>
+    <nav class="hidden sm:flex items-center gap-6 text-sm text-soft">
+      <a href="#herramienta" class="hover:text-white">Herramienta</a>
+      <a href="#bandeja" class="hover:text-white">Bandeja</a>
+      <a href="#movida" class="hover:text-white">Implantación</a>
+      <a href="#faq" class="hover:text-white">Preguntas</a>
+    </nav>
+    <a href="https://movida360.eu/contacto/" class="text-sm font-semibold bg-m hover:bg-m2 px-4 py-2 rounded-full">Contactar</a>
+  </div>
+</header>
+
+<main class="owner">
+  <!-- Cabecera corta: la herramienta tiene que verse sin desplazarse -->
+  <section id="herramienta" class="max-w-6xl mx-auto px-4 pt-8 pb-12">
+    <p class="text-m text-xs font-bold tracking-[.2em] uppercase">Herramienta gratuita · Negocios locales</p>
+    <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold leading-tight">Generador de QR y NFC para conseguir reseñas en Google</h1>
+    <p class="mt-3 text-soft max-w-3xl">Rellena los datos de tu negocio, descarga tu QR o graba tu tarjeta NFC. Los clientes contentos van directos a Google y los que no lo están te escriben a ti para que puedas solucionarlo.</p>
+
+    <div class="mt-7 grid lg:grid-cols-[1.05fr_1fr] gap-6">
+      <!-- Configuración -->
+      <form id="cfgForm" class="bg-card border border-line rounded-2xl p-5 sm:p-6 space-y-5" novalidate>
+        <div class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-m grid place-items-center text-sm font-bold">1</span><h2 class="text-lg font-bold">Datos de tu negocio</h2></div>
+
+        <label class="block">
+          <span class="text-sm font-semibold">Nombre del negocio *</span>
+          <input id="fName" maxlength="80" required class="mt-1 w-full rounded-xl bg-ink2 border border-line px-3 py-2.5 focus:border-m focus:outline-none" placeholder="Ej.: Restaurante La Plaza">
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-semibold">Enlace para dejar reseñas en Google *</span>
+          <input id="fGoogle" type="url" inputmode="url" required class="mt-1 w-full rounded-xl bg-ink2 border border-line px-3 py-2.5 focus:border-m focus:outline-none" placeholder="https://g.page/r/.../review">
+          <span id="gHelp" class="block mt-1 text-xs text-soft">Lo encuentras en tu Perfil de Empresa de Google → «Pedir reseñas». <a href="#faq" class="underline">¿Cómo?</a></span>
+        </label>
+
+        <fieldset>
+          <legend class="text-sm font-semibold">¿A partir de qué nota destacamos Google?</legend>
+          <div class="mt-2 grid sm:grid-cols-2 gap-2">
+            <label class="flex gap-3 items-start rounded-xl border border-line bg-ink2 p-3 cursor-pointer has-[:checked]:border-m">
+              <input type="radio" name="thr" value="5" class="mt-1 accent-[#c3317d]" checked>
+              <span><b>Solo 5 ★</b><span class="block text-xs text-soft">De 1 a 4 ★ se prioriza el contacto contigo.</span></span>
+            </label>
+            <label class="flex gap-3 items-start rounded-xl border border-line bg-ink2 p-3 cursor-pointer has-[:checked]:border-m">
+              <input type="radio" name="thr" value="4" class="mt-1 accent-[#c3317d]">
+              <span><b>4 y 5 ★</b><span class="block text-xs text-soft">De 1 a 3 ★ se prioriza el contacto contigo.</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block">
+            <span class="text-sm font-semibold">Tu WhatsApp</span>
+            <input id="fWa" inputmode="tel" class="mt-1 w-full rounded-xl bg-ink2 border border-line px-3 py-2.5 focus:border-m focus:outline-none" placeholder="34 600 000 000">
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Tu email</span>
+            <input id="fEmail" type="email" inputmode="email" class="mt-1 w-full rounded-xl bg-ink2 border border-line px-3 py-2.5 focus:border-m focus:outline-none" placeholder="hola@tunegocio.es">
+          </label>
+        </div>
+        <p class="-mt-2 text-xs text-soft">Aquí te llegan las valoraciones bajas que los clientes hacen desde su móvil. Pon al menos uno.</p>
+
+        <div>
+          <span class="text-sm font-semibold">Logo (opcional)</span>
+          <div class="mt-1 flex items-center gap-3">
+            <img id="logoPrev" alt="" class="hidden w-14 h-14 rounded-xl object-contain bg-white p-1">
+            <label class="cursor-pointer text-sm font-semibold border border-line rounded-full px-4 py-2 hover:border-m">Elegir imagen<input id="fLogo" type="file" accept="image/*" class="sr-only"></label>
+            <button type="button" id="logoDel" class="hidden text-sm text-soft underline">Quitar</button>
+          </div>
+          <p class="mt-1 text-xs text-soft">Se guarda solo en este navegador. Aparece en el QR y en el modo mostrador.</p>
+        </div>
+
+        <p id="cfgMsg" class="text-sm min-h-[1.25rem]" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- QR y NFC -->
+      <div class="bg-card border border-line rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
+        <div class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-m grid place-items-center text-sm font-bold">2</span><h2 class="text-lg font-bold">Tu QR y tu tarjeta NFC</h2></div>
+        <div class="rounded-xl bg-ink2 border border-line p-4 grid place-items-center min-h-[260px]">
+          <canvas id="qrCard" class="hidden w-full max-w-[300px] h-auto rounded-lg shadow-lg" aria-label="Vista previa del QR para imprimir"></canvas>
+          <p id="qrEmpty" class="text-soft text-sm text-center px-4">Rellena el nombre y el enlace de Google para ver tu QR.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="dlCard" type="button" disabled class="bg-m hover:bg-m2 disabled:opacity-40 disabled:cursor-not-allowed font-semibold rounded-full px-4 py-2.5 text-sm">Descargar cartel (PNG)</button>
+          <button id="dlQr" type="button" disabled class="border border-line hover:border-m disabled:opacity-40 disabled:cursor-not-allowed font-semibold rounded-full px-4 py-2.5 text-sm">Solo el código (PNG)</button>
+        </div>
+
+        <div>
+          <span class="text-sm font-semibold">Enlace para el QR y las tarjetas NFC</span>
+          <div class="mt-1 flex gap-2">
+            <input id="linkOut" readonly class="min-w-0 flex-1 rounded-xl bg-ink2 border border-line px-3 py-2 text-xs text-soft" value="">
+            <button id="copyLink" type="button" disabled class="shrink-0 border border-line hover:border-m disabled:opacity-40 rounded-xl px-3 text-sm font-semibold">Copiar</button>
+          </div>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <button id="nfcWrite" type="button" disabled class="hidden border border-line hover:border-m disabled:opacity-40 rounded-full px-4 py-2 text-sm font-semibold">Grabar tarjeta NFC</button>
+            <a id="kioskLink" href="#" target="_blank" rel="noopener" class="pointer-events-none opacity-40 border border-line hover:border-m rounded-full px-4 py-2 text-sm font-semibold">Abrir modo mostrador ↗</a>
+          </div>
+          <p id="nfcMsg" class="mt-2 text-xs text-soft" role="status" aria-live="polite">Para grabar tarjetas NFC usa una app gratuita de grabación NFC: escribe un registro de tipo URL y pega este enlace.</p>
+          <p class="mt-1 text-xs text-soft">El <b>modo mostrador</b> es para una tablet en tu local: las valoraciones se guardan en ese dispositivo y aparecen en tu bandeja.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista del cliente -->
+    <div class="mt-6 bg-card border border-line rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-m grid place-items-center text-sm font-bold">3</span><h2 class="text-lg font-bold">Así lo verá tu cliente</h2></div>
+        <button id="resetPreview" type="button" class="text-sm text-soft underline">Reiniciar prueba</button>
+      </div>
+      <p class="mt-1 text-sm text-soft">Pruébalo: las valoraciones de prueba bajas se guardan en tu bandeja para que veas cómo funciona.</p>
+      <div class="mt-4 rounded-2xl bg-ink2 border border-line p-4 sm:p-8 grid place-items-center">
+        <div id="previewWidget" class="w-full max-w-md"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bandeja -->
+  <section id="bandeja" class="bg-ink2 border-y border-line/70">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-m text-xs font-bold tracking-[.2em] uppercase">Panel del dueño</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold">Bandeja de valoraciones</h2>
+          <p class="mt-1 text-sm text-soft">Las valoraciones del modo mostrador y de tus pruebas. Se guardan solo en este navegador.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="loadDemo" type="button" class="border border-line hover:border-m rounded-full px-4 py-2 text-sm font-semibold">Cargar ejemplos (4 ★ y 3 ★)</button>
+          <button id="exportCsv" type="button" class="border border-line hover:border-m rounded-full px-4 py-2 text-sm font-semibold">Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3" id="stats"></div>
+
+      <div class="mt-6 flex flex-wrap gap-2" role="tablist" id="filters">
+        <button data-f="pendiente" class="filter px-4 py-1.5 rounded-full text-sm font-semibold border border-line">Pendientes</button>
+        <button data-f="invitada" class="filter px-4 py-1.5 rounded-full text-sm font-semibold border border-line">Invitadas a Google</button>
+        <button data-f="archivada" class="filter px-4 py-1.5 rounded-full text-sm font-semibold border border-line">Archivadas</button>
+        <button data-f="todas" class="filter px-4 py-1.5 rounded-full text-sm font-semibold border border-line">Todas</button>
+      </div>
+      <div id="inbox" class="mt-4 grid md:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="max-w-6xl mx-auto px-4 py-14">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-center">Cómo funciona</h2>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-card border border-line rounded-2xl p-5"><p class="text-m text-3xl font-extrabold">01</p><h3 class="mt-2 font-bold">El cliente escanea</h3><p class="mt-1 text-sm text-soft">Con el QR del cartel o acercando el móvil a la tarjeta NFC, sin instalar nada.</p></div>
+      <div class="bg-card border border-line rounded-2xl p-5"><p class="text-m text-3xl font-extrabold">02</p><h3 class="mt-2 font-bold">Valora de 1 a 5 ★</h3><p class="mt-1 text-sm text-soft">Y si quiere, escribe un comentario. Le lleva segundos.</p></div>
+      <div class="bg-card border border-line rounded-2xl p-5"><p class="text-m text-3xl font-extrabold">03</p><h3 class="mt-2 font-bold">Nota alta: a Google</h3><p class="mt-1 text-sm text-soft">Copiamos su comentario para que solo tenga que pegarlo en tu ficha.</p></div>
+      <div class="bg-card border border-line rounded-2xl p-5"><p class="text-m text-3xl font-extrabold">04</p><h3 class="mt-2 font-bold">Nota baja: a ti primero</h3><p class="mt-1 text-sm text-soft">Te deja su contacto para que puedas solucionarlo. Google sigue disponible para todos.</p></div>
+    </div>
+    <div class="mt-8 rounded-2xl border border-m/50 bg-m/10 p-5 text-sm text-soft">
+      <b class="text-white">Por qué no ocultamos Google a nadie:</b> las normas de Google prohíben pedir reseñas solo a clientes satisfechos o desanimar las negativas, y puede retirar reseñas de tu ficha. Esta herramienta prioriza que hables con quien no quedó contento, sin quitarle la opción de opinar en público.
+    </div>
+  </section>
+
+  <!-- Movida 360 -->
+  <section id="movida" class="bg-ink2 border-y border-line/70">
+    <div class="max-w-6xl mx-auto px-4 py-14">
+      <p class="text-m text-xs font-bold tracking-[.2em] uppercase text-center">Movida 360 · Valencia</p>
+      <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-center">¿Prefieres que te lo dejemos todo funcionando?</h2>
+      <p class="mt-2 text-soft text-center max-w-2xl mx-auto">Somos una agencia de Valencia especializada en que los negocios locales se vean y se elijan en Google.</p>
+      <div class="mt-8 grid md:grid-cols-3 gap-4">
+        <div class="bg-card border border-line rounded-2xl p-6 flex flex-col gap-3">
+          <h3 class="text-lg font-bold">Implantación con tarjetas NFC</h3>
+          <p class="text-sm text-soft flex-1">Configuramos tu enlace de reseñas, diseñamos tu cartel con QR y grabamos tus tarjetas o expositores NFC para el mostrador, las mesas o el equipo.</p>
+          <a href="https://movida360.eu/contacto/" class="font-semibold text-m hover:underline">Pedir implantación →</a>
+        </div>
+        <div class="bg-card border border-line rounded-2xl p-6 flex flex-col gap-3">
+          <h3 class="text-lg font-bold">Tours virtuales 360°</h3>
+          <p class="text-sm text-soft flex-1">Muestra tu local por dentro en Google Maps y Street View. Somos fotógrafos Google Street View Trusted desde 2020.</p>
+          <a href="https://movida360.eu/tours-virtuales/" class="font-semibold text-m hover:underline">Ver tours virtuales →</a>
+        </div>
+        <div class="bg-card border border-line rounded-2xl p-6 flex flex-col gap-3">
+          <h3 class="text-lg font-bold">Marketing digital</h3>
+          <p class="text-sm text-soft flex-1">Diseño web, SEO local para aparecer en Google Maps, redes sociales y fotografía para tu negocio.</p>
+          <a href="https://movida360.eu/marketing-digital/" class="font-semibold text-m hover:underline">Ver marketing digital →</a>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="https://movida360.eu/contacto/" class="bg-m hover:bg-m2 font-semibold rounded-full px-6 py-3">Pedir presupuesto</a>
+        <a href="tel:+34603603668" class="border border-white/70 hover:border-m font-semibold rounded-full px-6 py-3">Llamar: 603 603 668</a>
+      </div>
+      <p class="mt-4 text-center text-sm"><a href="https://movida360.eu/marketing-digital/seo-local-valencia/" class="text-soft underline hover:text-white">Cómo influyen las reseñas en el SEO local →</a></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-3xl mx-auto px-4 py-14">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-center">Preguntas frecuentes</h2>
+    <div class="mt-8 space-y-3">
+      <details class="bg-card border border-line rounded-2xl p-5"><summary class="cursor-pointer font-semibold flex justify-between gap-4">¿Cómo consigo el enlace para que me dejen reseñas en Google?<span class="chev transition">⌄</span></summary><p class="mt-3 text-sm text-soft">Entra en tu Perfil de Empresa de Google con tu cuenta (búscalo en Google o en Maps), pulsa «Pedir reseñas» o «Compartir formulario de reseñas» y copia el enlace. Suele empezar por <code>g.page/r/</code> o por <code>search.google.com/local/writereview</code>.</p></details>
+      <details class="bg-card border border-line rounded-2xl p-5"><summary class="cursor-pointer font-semibold flex justify-between gap-4">¿Puedo evitar que las opiniones negativas lleguen a Google?<span class="chev transition">⌄</span></summary><p class="mt-3 text-sm text-soft">No, y no conviene intentarlo: las normas de Google prohíben pedir reseñas solo a clientes satisfechos o desanimar las negativas, y puede retirar reseñas. Esta herramienta invita a todos a Google y, además, da a quien no ha quedado contento un canal directo para que puedas solucionarlo.</p></details>
+      <details class="bg-card border border-line rounded-2xl p-5"><summary class="cursor-pointer font-semibold flex justify-between gap-4">¿Dónde se guardan las valoraciones?<span class="chev transition">⌄</span></summary><p class="mt-3 text-sm text-soft">En esta versión no se suben a ningún servidor. En el modo mostrador se guardan en la tablet o el ordenador del local, y cuando el cliente valora desde su móvil la valoración te llega por WhatsApp o por email.</p></details>
+      <details class="bg-card border border-line rounded-2xl p-5"><summary class="cursor-pointer font-semibold flex justify-between gap-4">¿Cómo grabo el enlace en una tarjeta NFC?<span class="chev transition">⌄</span></summary><p class="mt-3 text-sm text-soft">Desde un móvil Android con Chrome puedes grabarla directamente con el botón «Grabar tarjeta NFC». En cualquier otro móvil usa una app gratuita de grabación NFC, elige escribir un registro de tipo URL y pega el enlace.</p></details>
+      <details class="bg-card border border-line rounded-2xl p-5"><summary class="cursor-pointer font-semibold flex justify-between gap-4">¿Funciona con iPhone?<span class="chev transition">⌄</span></summary><p class="mt-3 text-sm text-soft">Sí. El QR se escanea con la cámara y las tarjetas NFC se leen acercándolas a cualquier iPhone reciente. Para grabar tarjetas desde la propia web hace falta Android con Chrome.</p></details>
+      <details class="bg-card border border-line rounded-2xl p-5"><summary class="cursor-pointer font-semibold flex justify-between gap-4">¿Tiene algún coste la herramienta?<span class="chev transition">⌄</span></summary><p class="mt-3 text-sm text-soft">Es gratuita. Si prefieres que lo dejemos todo instalado con tarjetas o expositores NFC para tu negocio, <a class="underline" href="https://movida360.eu/contacto/">Movida 360 se encarga de la implantación</a>.</p></details>
+    </div>
+  </section>
+
+  <footer class="border-t border-line/70">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-sm text-soft flex flex-wrap justify-between gap-3">
+      <span>© Movida 360 · Torrent (Valencia) · <a href="mailto:info@movida360.eu" class="hover:text-white">info@movida360.eu</a></span>
+      <span class="flex gap-4"><a href="https://movida360.eu/" class="hover:text-white">Inicio</a><a href="https://movida360.eu/tours-virtuales/" class="hover:text-white">Tours 360°</a><a href="https://movida360.eu/marketing-digital/" class="hover:text-white">Marketing</a></span>
+    </div>
+  </footer>
+</main>
+
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-white text-ink text-sm font-semibold rounded-full px-5 py-2.5 shadow-xl" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var safe = function (fn) { try { return fn(); } catch (e) { console.error(e); } };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var BASE_URL = 'https://movida360.eu/herramientas/resenas/';
+
+  /* ================================================================ CAPA DE DATOS
+     Hoy: localStorage. Mañana: Supabase o Firebase con la MISMA interfaz
+     (list, add, update, remove), así el resto del código no cambia.
+
+     Ejemplo para Supabase (tabla "resenas" con columnas id, business, rating,
+     comment, contact, status, source, created_at; política de inserción pública
+     y de lectura solo para el dueño autenticado):
+
+       const sb = supabase.createClient(URL_PROYECTO, CLAVE_PUBLICA_ANON);
+       const SupabaseStore = {
+         async list(business) { const { data } = await sb.from('resenas').select('*').eq('business', business).order('created_at', { ascending: false }); return data || []; },
+         async add(r)         { await sb.from('resenas').insert(r); return r; },
+         async update(id, p)  { await sb.from('resenas').update(p).eq('id', id); },
+         async remove(id)     { await sb.from('resenas').delete().eq('id', id); }
+       };
+
+     Con eso, las valoraciones hechas desde el móvil del cliente también
+     llegarían a la bandeja (hoy llegan por WhatsApp o email). */
+  var LocalStore = {
+    key: 'm360_resenas_v1',
+    read: function () { try { return JSON.parse(localStorage.getItem(this.key)) || []; } catch (e) { return []; } },
+    write: function (a) { try { localStorage.setItem(this.key, JSON.stringify(a)); return true; } catch (e) { return false; } },
+    list: function (business) { var a = this.read(); return Promise.resolve(business ? a.filter(function (r) { return r.business === business; }) : a); },
+    add: function (r) { var a = this.read(); a.unshift(r); return Promise.resolve(this.write(a) ? r : null); },
+    update: function (id, patch) { var a = this.read().map(function (r) { return r.id === id ? Object.assign({}, r, patch) : r; }); return Promise.resolve(this.write(a)); },
+    remove: function (id) { return Promise.resolve(this.write(this.read().filter(function (r) { return r.id !== id; }))); }
+  };
+  var Store = LocalStore;
+
+  var CfgStore = {
+    key: 'm360_resenas_cfg_v1',
+    get: function () { try { return JSON.parse(localStorage.getItem(this.key)) || {}; } catch (e) { return {}; } },
+    set: function (c) { try { localStorage.setItem(this.key, JSON.stringify(c)); return true; } catch (e) { return false; } }
+  };
+
+  /* ================================================================ VALIDACIÓN */
+  // Solo se aceptan enlaces de Google: evita que alguien use esta página para redirigir a webs falsas
+  function safeGoogle(u) {
+    try {
+      var x = new URL(String(u).trim());
+      if (x.protocol !== 'https:') return null;
+      var h = x.hostname.toLowerCase();
+      if (/(^|\.)google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(h) || h === 'g.page' || h === 'maps.app.goo.gl' || h === 'goo.gl' || h === 'g.co') return x.href;
+    } catch (e) {}
+    return null;
+  }
+  var cleanWa = function (v) { var d = String(v || '').replace(/\D/g, ''); if (/^[6789]\d{8}$/.test(d)) d = '34' + d; return /^\d{8,15}$/.test(d) ? d : ''; };
+  var cleanEmail = function (v) { v = String(v || '').trim(); return /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v) ? v : ''; };
+  var cleanName = function (v) { return String(v || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 80); };
+  var uid = function () { return (Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); };
+
+  /* ================================================================ UTILIDADES */
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.add('hidden'); }, 2600);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); return ok;
+  }
+  function contactKind(c) {
+    c = String(c || '').trim();
+    if (cleanEmail(c)) return { type: 'email', value: cleanEmail(c) };
+    var w = cleanWa(c); if (w) return { type: 'wa', value: w };
+    return null;
+  }
+  var waUrl = function (num, text) { return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text); };
+  var mailUrl = function (to, subject, body) { return 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); };
+  var starsTxt = function (n) { return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); };
+  var STAR_SVG = '<svg viewBox="0 0 24 24" class="w-11 h-11 sm:w-12 sm:h-12" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+
+  /* ================================================================ WIDGET DEL CLIENTE
+     cfg: { id, n, g, t, w, e, logo }   opts: { save: bool, source: 'mostrador'|'prueba' } */
+  function mountWidget(root, cfg, opts) {
+    var state = { rating: 0, comment: '' };
+    var card = function (inner) { return '<div class="bg-white text-ink rounded-3xl shadow-2xl p-6 sm:p-8 text-center">' + inner + '</div>'; };
+    var head = function () {
+      return (cfg.logo ? '<img src="' + esc(cfg.logo) + '" alt="' + esc(cfg.n) + '" class="mx-auto mb-3 h-16 max-w-[180px] object-contain">' : '') +
+        '<p class="text-xs font-bold tracking-[.18em] uppercase text-m">' + esc(cfg.n || 'Tu negocio') + '</p>';
+    };
+    var btnMain = 'inline-flex items-center justify-center w-full rounded-full bg-m hover:bg-m2 text-white font-bold px-6 py-3.5 disabled:opacity-40 disabled:cursor-not-allowed';
+    var btnAlt = 'inline-flex items-center justify-center w-full rounded-full border-2 border-ink/15 hover:border-m text-ink font-bold px-6 py-3';
+
+    function step1() {
+      root.innerHTML = card(head() +
+        '<h2 class="mt-2 text-2xl font-extrabold leading-snug">¿Qué tal ha sido tu experiencia?</h2>' +
+        '<div class="mt-5 flex justify-center gap-1" role="radiogroup" aria-label="Valoración de 1 a 5 estrellas">' +
+        [1, 2, 3, 4, 5].map(function (i) { return '<button type="button" role="radio" aria-checked="false" aria-label="' + i + (i === 1 ? ' estrella' : ' estrellas') + '" data-s="' + i + '" class="star-btn text-slate-300 p-0.5">' + STAR_SVG + '</button>'; }).join('') +
+        '</div><p class="js-label mt-2 h-5 text-sm text-slate-500"></p>' +
+        '<label class="block mt-4 text-left"><span class="text-sm font-semibold">Cuéntanos más <span class="font-normal text-slate-500">(opcional)</span></span>' +
+        '<textarea class="js-comment mt-1 w-full rounded-2xl border border-slate-300 px-4 py-3 text-base focus:border-m focus:outline-none" rows="3" maxlength="1000" placeholder="¿Qué es lo que más te ha gustado?"></textarea></label>' +
+        '<button type="button" class="js-send mt-4 ' + btnMain + '" disabled>Enviar valoración</button>');
+      var labels = ['', 'Muy mal', 'Mejorable', 'Normal', 'Muy bien', '¡Excelente!'];
+      var btns = root.querySelectorAll('.star-btn');
+      var paint = function (n) { btns.forEach(function (b) { var on = +b.dataset.s <= n; b.classList.toggle('text-star', on); b.classList.toggle('text-slate-300', !on); }); };
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.rating = +b.dataset.s; paint(state.rating);
+          btns.forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
+          root.querySelector('.js-label').textContent = labels[state.rating];
+          root.querySelector('.js-send').disabled = false;
+          root.querySelector('.js-comment').placeholder = state.rating >= cfg.t ? '¿Qué es lo que más te ha gustado?' : '¿Qué podemos mejorar?';
+        });
+        b.addEventListener('mouseenter', function () { paint(+b.dataset.s); });
+        b.addEventListener('mouseleave', function () { paint(state.rating); });
+        b.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var n = Math.min(5, Math.max(1, (state.rating || 0) + (e.key === 'ArrowRight' ? 1 : -1))); btns[n - 1].click(); btns[n - 1].focus(); }
+        });
+      });
+      root.querySelector('.js-send').addEventListener('click', function () {
+        state.comment = root.querySelector('.js-comment').value.trim().slice(0, 1000);
+        if (state.rating >= cfg.t) high(); else low();
+      });
+    }
+
+    function high() {
+      var hasC = !!state.comment;
+      if (opts.save) Store.add({ id: uid(), business: cfg.id, rating: state.rating, comment: state.comment, contact: '', status: 'google', source: opts.source, createdAt: new Date().toISOString() });
+      var go = function () { if (hasC) copyText(state.comment); };
+      root.innerHTML = card(head() +
+        '<div class="mt-3 text-5xl" aria-hidden="true">🎉</div>' +
+        '<h2 class="mt-2 text-2xl font-extrabold">¡Muchas gracias!</h2>' +
+        '<p class="mt-2 text-slate-600">' + (hasC ? 'Hemos copiado tu comentario. En Google solo tienes que <b>pegarlo</b> y elegir las estrellas: te llevará un minuto.' : '¿Nos ayudas contándolo en Google? Te llevará un minuto y a nosotros nos ayuda muchísimo.') + '</p>' +
+        '<a href="' + esc(cfg.g) + '" target="_blank" rel="noopener" class="js-google mt-5 ' + btnMain + '">Publicar mi reseña en Google</a>' +
+        (hasC ? '<button type="button" class="js-copy mt-2 text-sm text-slate-500 underline">Copiar otra vez mi comentario</button>' : ''));
+      go();
+      root.querySelector('.js-google').addEventListener('click', go);
+      var c = root.querySelector('.js-copy'); if (c) c.addEventListener('click', function () { go(); toast('Comentario copiado'); });
+    }
+
+    function low() {
+      var sendable = opts.save || cfg.w || cfg.e;
+      root.innerHTML = card(head() +
+        '<h2 class="mt-2 text-2xl font-extrabold">Gracias por contárnoslo</h2>' +
+        '<p class="mt-2 text-slate-600">Sentimos que no haya sido perfecto. Déjanos un teléfono o un email y te contactaremos para solucionarlo.</p>' +
+        '<label class="block mt-4 text-left"><span class="text-sm font-semibold">Teléfono, WhatsApp o email</span>' +
+        '<input class="js-contact mt-1 w-full rounded-2xl border border-slate-300 px-4 py-3 text-base focus:border-m focus:outline-none" autocomplete="tel" placeholder="600 000 000 o tu@email.com"></label>' +
+        '<p class="js-err mt-1 h-5 text-left text-sm text-red-600" role="alert"></p>' +
+        (opts.save ? '<button type="button" class="js-save mt-2 ' + btnMain + '">Enviar</button>' : '') +
+        (!opts.save && cfg.w ? '<button type="button" class="js-wa mt-2 ' + btnMain + '">Enviar por WhatsApp</button>' : '') +
+        (!opts.save && cfg.e ? '<button type="button" class="js-mail mt-2 ' + (cfg.w ? btnAlt : btnMain) + '">Enviar por email</button>' : '') +
+        (!sendable ? '<p class="mt-3 text-sm text-slate-600">Puedes comentarlo directamente con el equipo de ' + esc(cfg.n) + '.</p>' : '') +
+        '<p class="mt-3 text-xs text-slate-500">Usaremos tu contacto solo para responder a tu valoración. Responsable: ' + esc(cfg.n) + '.</p>' +
+        '<p class="mt-4 text-sm text-slate-500">¿Prefieres dejar tu opinión en público? <a href="' + esc(cfg.g) + '" target="_blank" rel="noopener" class="underline">Escríbela en Google</a></p>');
+      var read = function () {
+        var raw = root.querySelector('.js-contact').value.trim();
+        var k = contactKind(raw);
+        root.querySelector('.js-err').textContent = k ? '' : 'Escribe un teléfono o un email válido.';
+        return k ? raw : null;
+      };
+      var msg = function (contact) {
+        return 'Nueva valoración para ' + cfg.n + '\n' + starsTxt(state.rating) + ' (' + state.rating + '/5)\n' +
+          (state.comment ? 'Comentario: ' + state.comment + '\n' : '') + 'Contacto: ' + contact;
+      };
+      var done = function () {
+        root.innerHTML = card(head() + '<div class="mt-3 text-5xl" aria-hidden="true">🤝</div><h2 class="mt-2 text-2xl font-extrabold">¡Recibido!</h2><p class="mt-2 text-slate-600">Gracias por ayudarnos a mejorar. Te contactaremos lo antes posible.</p>' +
+          (opts.save ? '<button type="button" class="js-again mt-5 ' + btnAlt + '">Nueva valoración</button>' : ''));
+        var a = root.querySelector('.js-again'); if (a) a.addEventListener('click', function () { state = { rating: 0, comment: '' }; step1(); });
+      };
+      var s = root.querySelector('.js-save');
+      if (s) s.addEventListener('click', function () {
+        var c = read(); if (!c) return;
+        Store.add({ id: uid(), business: cfg.id, rating: state.rating, comment: state.comment, contact: c, status: 'pendiente', source: opts.source, createdAt: new Date().toISOString() })
+          .then(function (ok) { if (!ok) toast('No se ha podido guardar en este navegador'); done(); if (opts.onSaved) opts.onSaved(); });
+      });
+      var w = root.querySelector('.js-wa');
+      if (w) w.addEventListener('click', function () { var c = read(); if (!c) return; window.open(waUrl(cfg.w, msg(c)), '_blank', 'noopener'); done(); });
+      var m = root.querySelector('.js-mail');
+      if (m) m.addEventListener('click', function () { var c = read(); if (!c) return; location.href = mailUrl(cfg.e, 'Valoración de ' + state.rating + '/5 para ' + cfg.n, msg(c)); done(); });
+    }
+
+    if (opts.save && cfg.n && opts.source === 'mostrador') {
+      // En el mostrador, tras dar las gracias vuelve solo al inicio para el siguiente cliente
+      root.addEventListener('click', function (e) {
+        if (e.target.closest('.js-google')) setTimeout(function () { state = { rating: 0, comment: '' }; step1(); }, 15000);
+      });
+    }
+    step1();
+    return { reset: function () { state = { rating: 0, comment: '' }; step1(); } };
+  }
+
+  /* ================================================================ ENLACES */
+  function buildLink(cfg, kiosk) {
+    var base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : BASE_URL;
+    var q = new URLSearchParams();
+    q.set('n', cfg.n); q.set('g', cfg.g); q.set('t', String(cfg.t));
+    if (cfg.w) q.set('w', cfg.w);
+    if (cfg.e) q.set('e', cfg.e);
+    q.set('b', cfg.id);
+    if (kiosk) q.set('k', '1');
+    return base + '?' + q.toString();
+  }
+
+  /* ================================================================ MODO CLIENTE */
+  function startClient() {
+    var robots = $('robots'); if (robots) robots.setAttribute('content', 'noindex,follow');
+    var q = new URLSearchParams(location.search);
+    var g = safeGoogle(q.get('g'));
+    var root = $('clientWidget');
+    if (!g) {
+      root.innerHTML = '<div class="bg-white text-ink rounded-3xl p-8 text-center"><h1 class="text-xl font-extrabold">Este enlace no es válido</h1><p class="mt-2 text-slate-600">Pide al negocio que revise su código QR o su tarjeta.</p></div>';
+      return;
+    }
+    var kiosk = q.get('k') === '1';
+    var saved = CfgStore.get();
+    var cfg = { id: String(q.get('b') || '').slice(0, 40), n: cleanName(q.get('n')) || 'nuestro negocio', g: g, t: q.get('t') === '4' ? 4 : 5, w: cleanWa(q.get('w')), e: cleanEmail(q.get('e')) };
+    if (kiosk && saved.id && saved.id === cfg.id && saved.logo) cfg.logo = saved.logo;
+    document.title = 'Valora tu experiencia en ' + cfg.n;
+    mountWidget(root, cfg, { save: kiosk, source: 'mostrador' });
+  }
+
+  /* ================================================================ MODO DUEÑO */
+  function startOwner() {
+    var cfg = Object.assign({ id: uid(), n: '', g: '', t: 5, w: '', e: '', logo: '' }, CfgStore.get());
+    if (!cfg.id) cfg.id = uid();
+    var preview = null, qrReady = false, lastLink = '';
+
+    // Rellenar formulario
+    $('fName').value = cfg.n; $('fGoogle').value = cfg.g; $('fWa').value = cfg.w; $('fEmail').value = cfg.e;
+    document.querySelectorAll('input[name=thr]').forEach(function (r) { r.checked = +r.value === +cfg.t; });
+    showLogo();
+
+    function valid() { return !!(cleanName(cfg.n) && safeGoogle(cfg.g)); }
+
+    function readForm() {
+      cfg.n = cleanName($('fName').value);
+      cfg.g = $('fGoogle').value.trim();
+      cfg.t = +(document.querySelector('input[name=thr]:checked') || { value: 5 }).value;
+      cfg.w = cleanWa($('fWa').value);
+      cfg.e = cleanEmail($('fEmail').value);
+      CfgStore.set(cfg);
+      var msg = $('cfgMsg'), gOk = safeGoogle(cfg.g);
+      $('fGoogle').classList.toggle('border-red-500', !!cfg.g && !gOk);
+      if (cfg.g && !gOk) { msg.className = 'text-sm min-h-[1.25rem] text-red-300'; msg.textContent = 'El enlace tiene que ser de Google (g.page, google.com, maps.app.goo.gl…).'; }
+      else if ($('fWa').value.trim() && !cfg.w) { msg.className = 'text-sm min-h-[1.25rem] text-red-300'; msg.textContent = 'Revisa el WhatsApp: escribe el número con su prefijo, por ejemplo 34 600 000 000.'; }
+      else if ($('fEmail').value.trim() && !cfg.e) { msg.className = 'text-sm min-h-[1.25rem] text-red-300'; msg.textContent = 'Revisa el email.'; }
+      else if (valid() && !cfg.w && !cfg.e) { msg.className = 'text-sm min-h-[1.25rem] text-amber-300'; msg.textContent = 'Sin WhatsApp ni email, las valoraciones bajas desde el móvil del cliente no te llegarán.'; }
+      else if (valid()) { msg.className = 'text-sm min-h-[1.25rem] text-emerald-300'; msg.textContent = '✓ Guardado en este navegador.'; }
+      else msg.textContent = '';
+    }
+
+    var timer;
+    function refresh() { clearTimeout(timer); timer = setTimeout(function () { safe(readForm); safe(updateOutputs); }, 180); }
+    $('cfgForm').addEventListener('input', refresh);
+    $('cfgForm').addEventListener('change', refresh);
+    $('cfgForm').addEventListener('submit', function (e) { e.preventDefault(); });
+
+    // Logo: se reduce a 256 px para que quepa en el navegador
+    $('fLogo').addEventListener('change', function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      if (!/^image\//.test(f.type)) { toast('Elige una imagen'); return; }
+      var rd = new FileReader();
+      rd.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var s = Math.min(1, 256 / Math.max(im.width, im.height));
+          var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * s)); c.height = Math.max(1, Math.round(im.height * s));
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          cfg.logo = c.toDataURL('image/png');
+          if (!CfgStore.set(cfg)) toast('El logo es demasiado grande para guardarlo');
+          showLogo(); updateOutputs();
+        };
+        im.onerror = function () { toast('No se ha podido leer la imagen'); };
+        im.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+      this.value = '';
+    });
+    $('logoDel').addEventListener('click', function () { cfg.logo = ''; CfgStore.set(cfg); showLogo(); updateOutputs(); });
+    function showLogo() {
+      $('logoPrev').classList.toggle('hidden', !cfg.logo); $('logoDel').classList.toggle('hidden', !cfg.logo);
+      if (cfg.logo) $('logoPrev').src = cfg.logo; else $('logoPrev').removeAttribute('src');
+    }
+
+    // QR
+    function makeQr(text, size) {
+      return new Promise(function (resolve, reject) {
+        if (!window.QRCode) return reject(new Error('qr'));
+        var holder = document.createElement('div');
+        new window.QRCode(holder, { text: text, width: size, height: size, colorDark: '#18202c', colorLight: '#ffffff', correctLevel: window.QRCode.CorrectLevel.H });
+        var cv = holder.querySelector('canvas');
+        if (cv) return resolve(cv);
+        var img = holder.querySelector('img');
+        if (img) { img.onload = function () { var c = document.createElement('canvas'); c.width = c.height = size; c.getContext('2d').drawImage(img, 0, 0, size, size); resolve(c); }; return; }
+        reject(new Error('qr'));
+      });
+    }
+    function loadImg(src) { return new Promise(function (res) { if (!src) return res(null); var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; }); }
+    function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    function fitFont(ctx, text, weight, max, min, width) { var s = max; do { ctx.font = weight + ' ' + s + 'px system-ui, -apple-system, Segoe UI, Roboto, sans-serif'; s -= 2; } while (ctx.measureText(text).width > width && s > min); }
+
+    function drawLogoOnQr(ctx, logo, x, y, qrSize) {
+      if (!logo) return;
+      var box = qrSize * 0.22, pad = box * 0.12;
+      var bx = x + (qrSize - box) / 2, by = y + (qrSize - box) / 2;
+      ctx.fillStyle = '#ffffff'; roundRect(ctx, bx, by, box, box, box * 0.18); ctx.fill();
+      var s = Math.min((box - pad * 2) / logo.width, (box - pad * 2) / logo.height);
+      var w = logo.width * s, h = logo.height * s;
+      ctx.drawImage(logo, bx + (box - w) / 2, by + (box - h) / 2, w, h);
+    }
+
+    function renderCard(link) {
+      return Promise.all([makeQr(link, 1000), loadImg(cfg.logo)]).then(function (r) {
+        var qr = r[0], logo = r[1];
+        var W = 1240, H = 1754; // A5/A4 en vertical
+        var c = $('qrCard'); c.width = W; c.height = H;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#18202c'; ctx.fillRect(0, 0, W, 330);
+        ctx.fillStyle = '#c3317d'; ctx.fillRect(0, 330, W, 14);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff';
+        fitFont(ctx, cfg.n, '800', 88, 40, W - 140); ctx.fillText(cfg.n, W / 2, 160);
+        ctx.fillStyle = '#f5b301'; ctx.font = '64px system-ui, sans-serif'; ctx.fillText('★★★★★', W / 2, 262);
+        ctx.fillStyle = '#18202c'; fitFont(ctx, '¿Qué tal tu experiencia?', '800', 72, 40, W - 140); ctx.fillText('¿Qué tal tu experiencia?', W / 2, 470);
+        ctx.fillStyle = '#4a5568'; ctx.font = '500 44px system-ui, sans-serif'; ctx.fillText('Escanea el código con la cámara del móvil', W / 2, 545);
+        var qs = 860, qx = (W - qs) / 2, qy = 600;
+        ctx.imageSmoothingEnabled = false; ctx.drawImage(qr, qx, qy, qs, qs); ctx.imageSmoothingEnabled = true;
+        drawLogoOnQr(ctx, logo, qx, qy, qs);
+        ctx.fillStyle = '#18202c'; ctx.font = '700 46px system-ui, sans-serif'; ctx.fillText('Tu opinión nos ayuda a mejorar', W / 2, 1570);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '500 26px system-ui, sans-serif'; ctx.fillText('QR creado con movida360.eu', W / 2, 1690);
+        return { qr: qr, logo: logo };
+      });
+    }
+
+    var parts = null;
+    function updateOutputs() {
+      var ok = valid();
+      $('qrEmpty').classList.toggle('hidden', ok); $('qrCard').classList.toggle('hidden', !ok);
+      ['dlCard', 'dlQr', 'copyLink', 'nfcWrite'].forEach(function (id) { $(id).disabled = !ok; });
+      var k = $('kioskLink'); k.classList.toggle('pointer-events-none', !ok); k.classList.toggle('opacity-40', !ok);
+      var pcfg = Object.assign({}, cfg, { g: safeGoogle(cfg.g) || 'https://www.google.com/' });
+      if (preview) preview.update(pcfg);
+      if (!ok) { $('linkOut').value = ''; qrReady = false; return; }
+      lastLink = buildLink(cfg, false);
+      $('linkOut').value = lastLink;
+      k.href = buildLink(cfg, true);
+      renderCard(lastLink).then(function (p) { parts = p; qrReady = true; }, function () {
+        $('qrEmpty').textContent = 'No se ha podido cargar el generador de QR. Revisa tu conexión y recarga la página.';
+        $('qrEmpty').classList.remove('hidden'); $('qrCard').classList.add('hidden');
+      });
+    }
+
+    function slug(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'negocio'; }
+    function download(canvas, name) {
+      var a = document.createElement('a'); a.download = name; a.href = canvas.toDataURL('image/png');
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    $('dlCard').addEventListener('click', function () { if (qrReady) { download($('qrCard'), 'cartel-resenas-' + slug(cfg.n) + '.png'); toast('Cartel descargado ✓'); } });
+    $('dlQr').addEventListener('click', function () {
+      if (!qrReady || !parts) return;
+      var s = 1000, m = 80, c = document.createElement('canvas'); c.width = c.height = s + m * 2;
+      var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.imageSmoothingEnabled = false; ctx.drawImage(parts.qr, m, m, s, s); ctx.imageSmoothingEnabled = true;
+      drawLogoOnQr(ctx, parts.logo, m, m, s);
+      download(c, 'qr-resenas-' + slug(cfg.n) + '.png'); toast('Código QR descargado ✓');
+    });
+    $('copyLink').addEventListener('click', function () { copyText(lastLink).then(function (ok) { toast(ok ? 'Enlace copiado ✓' : 'Cópialo manualmente'); }); });
+
+    // NFC: grabación directa solo en Android con Chrome; en el resto, instrucciones
+    if ('NDEFReader' in window) {
+      $('nfcWrite').classList.remove('hidden');
+      $('nfcMsg').textContent = 'Pulsa «Grabar tarjeta NFC» y acerca la tarjeta a la parte trasera del móvil.';
+      $('nfcWrite').addEventListener('click', function () {
+        safe(function () {
+          var nd = new window.NDEFReader();
+          $('nfcMsg').textContent = 'Acerca la tarjeta NFC al móvil…';
+          nd.write({ records: [{ recordType: 'url', data: lastLink }] })
+            .then(function () { $('nfcMsg').textContent = '✓ Tarjeta grabada. Pruébala acercándola a otro móvil.'; toast('Tarjeta NFC grabada ✓'); })
+            .catch(function (e) { $('nfcMsg').textContent = e && e.name === 'NotAllowedError' ? 'Necesitamos permiso para usar el NFC del móvil.' : 'No se ha podido grabar. Comprueba que el NFC está activado y vuelve a intentarlo.'; });
+        });
+      });
+    }
+
+    // Vista previa (guarda las valoraciones de prueba en la bandeja)
+    var pRoot = $('previewWidget');
+    preview = {
+      w: null,
+      sig: '',
+      update: function (c) {
+        // Solo se reinicia la prueba si cambia algo que el cliente ve
+        var sig = JSON.stringify([c.n, c.g, c.t, c.w, c.e, c.logo]);
+        if (this.w && sig === this.sig) return;
+        this.sig = sig; this.w = mountWidget(pRoot, c, { save: true, source: 'prueba', onSaved: renderInbox });
+      }
+    };
+    $('resetPreview').addEventListener('click', function () { if (preview.w) preview.w.reset(); });
+
+    /* ---------------------------------------------- Bandeja */
+    var filter = 'pendiente';
+    var LABEL = { pendiente: ['Pendiente', 'bg-amber-400/15 text-amber-300'], invitada: ['Invitada a Google', 'bg-sky-400/15 text-sky-300'], archivada: ['Archivada', 'bg-slate-400/15 text-slate-300'], google: ['Enviada a Google', 'bg-emerald-400/15 text-emerald-300'] };
+    document.querySelectorAll('.filter').forEach(function (b) { b.addEventListener('click', function () { filter = b.dataset.f; renderInbox(); }); });
+
+    function renderInbox() {
+      Store.list().then(function (all) {
+        var retained = all.filter(function (r) { return r.status !== 'google'; });
+        var stats = [
+          ['Valoraciones', all.length],
+          ['Enviadas a Google', all.filter(function (r) { return r.status === 'google'; }).length],
+          ['Pendientes', all.filter(function (r) { return r.status === 'pendiente'; }).length],
+          ['Nota media', all.length ? (all.reduce(function (s, r) { return s + r.rating; }, 0) / all.length).toFixed(1) + ' ★' : '—']
+        ];
+        $('stats').innerHTML = stats.map(function (s) { return '<div class="bg-card border border-line rounded-2xl p-4"><p class="text-2xl font-extrabold">' + s[1] + '</p><p class="text-xs text-soft">' + s[0] + '</p></div>'; }).join('');
+        document.querySelectorAll('.filter').forEach(function (b) { var on = b.dataset.f === filter; b.classList.toggle('bg-m', on); b.classList.toggle('border-m', on); });
+        var list = filter === 'todas' ? all : retained.filter(function (r) { return r.status === filter; });
+        if (!list.length) {
+          $('inbox').innerHTML = '<div class="md:col-span-2 rounded-2xl border border-dashed border-line p-8 text-center text-soft text-sm">' +
+            (all.length ? 'No hay valoraciones en esta vista.' : 'Aún no hay valoraciones. Prueba la vista del cliente con una nota baja o carga los ejemplos.') + '</div>';
+          return;
+        }
+        $('inbox').innerHTML = list.map(function (r) {
+          var k = contactKind(r.contact), lb = LABEL[r.status] || LABEL.pendiente;
+          var d = new Date(r.createdAt);
+          var canAct = r.status !== 'google';
+          return '<article class="bg-card border border-line rounded-2xl p-5 flex flex-col gap-3" data-id="' + esc(r.id) + '">' +
+            '<div class="flex items-start justify-between gap-3"><div><p class="text-star text-xl tracking-wider" aria-label="' + r.rating + ' de 5 estrellas">' + starsTxt(r.rating) + '</p>' +
+            '<p class="text-xs text-soft">' + esc(d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })) + ' · ' + esc(d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })) + ' · ' + esc(r.source || '') + '</p></div>' +
+            '<span class="shrink-0 text-xs font-semibold rounded-full px-2.5 py-1 ' + lb[1] + '">' + lb[0] + '</span></div>' +
+            '<p class="text-sm ' + (r.comment ? '' : 'text-soft italic') + '">' + (r.comment ? '«' + esc(r.comment) + '»' : 'Sin comentario') + '</p>' +
+            (r.contact ? '<p class="text-sm text-soft">Contacto: <b class="text-white">' + esc(r.contact) + '</b></p>' : '') +
+            (canAct ? '<div class="flex flex-wrap gap-2 pt-1">' +
+              (k ? '<button data-a="contact" class="act bg-m hover:bg-m2 rounded-full px-3.5 py-1.5 text-xs font-bold">' + (k.type === 'wa' ? 'Contactar por WhatsApp' : 'Contactar por email') + '</button>' : '') +
+              (k ? '<button data-a="invite" class="act border border-line hover:border-m rounded-full px-3.5 py-1.5 text-xs font-bold">Invitar a Google</button>' : '') +
+              (r.status === 'archivada' ? '<button data-a="restore" class="act border border-line hover:border-m rounded-full px-3.5 py-1.5 text-xs font-bold">Recuperar</button>'
+                : '<button data-a="archive" class="act border border-line hover:border-m rounded-full px-3.5 py-1.5 text-xs font-bold">Archivar</button>') +
+              '<button data-a="delete" class="act text-soft hover:text-white underline px-1 text-xs">Eliminar</button></div>' : '') +
+            '</article>';
+        }).join('');
+      });
+    }
+
+    $('inbox').addEventListener('click', function (e) {
+      var b = e.target.closest('.act'); if (!b) return;
+      var id = b.closest('article').dataset.id;
+      Store.list().then(function (all) {
+        var r = all.find(function (x) { return x.id === id; }); if (!r) return;
+        var k = contactKind(r.contact), a = b.dataset.a, g = safeGoogle(cfg.g);
+        var name = cfg.n || 'nuestro negocio';
+        if (a === 'contact' && k) {
+          var t = 'Hola, te escribimos de ' + name + '. Gracias por tu valoración. Sentimos que tu experiencia no fuera la que esperabas y nos gustaría saber qué pasó para solucionarlo. ¿Podemos hablar?';
+          if (k.type === 'wa') window.open(waUrl(k.value, t), '_blank', 'noopener'); else location.href = mailUrl(k.value, 'Tu valoración de ' + name, t);
+        } else if (a === 'invite' && k) {
+          if (!g) { toast('Primero añade tu enlace de reseñas de Google arriba'); return; }
+          var t2 = 'Hola, te escribimos de ' + name + '. Gracias de nuevo por tu opinión y por darnos la oportunidad de mejorar. Si te apetece, puedes compartir tu experiencia en Google aquí: ' + g;
+          if (k.type === 'wa') window.open(waUrl(k.value, t2), '_blank', 'noopener'); else location.href = mailUrl(k.value, 'Tu opinión sobre ' + name, t2);
+          Store.update(id, { status: 'invitada' }).then(renderInbox);
+        } else if (a === 'archive') Store.update(id, { status: 'archivada' }).then(renderInbox);
+        else if (a === 'restore') Store.update(id, { status: 'pendiente' }).then(renderInbox);
+        else if (a === 'delete') { if (confirm('¿Eliminar esta valoración? No se puede deshacer.')) Store.remove(id).then(renderInbox); }
+      });
+    });
+
+    $('loadDemo').addEventListener('click', function () {
+      var now = Date.now();
+      Promise.all([
+        Store.add({ id: uid(), business: cfg.id, rating: 4, comment: 'Todo muy rico y el trato genial, pero tardaron un poco en traer los postres.', contact: '600 123 456', status: 'pendiente', source: 'ejemplo', createdAt: new Date(now - 3600e3).toISOString() }),
+        Store.add({ id: uid(), business: cfg.id, rating: 3, comment: 'El servicio fue correcto, aunque la música estaba demasiado alta para hablar.', contact: 'cliente.ejemplo@email.com', status: 'pendiente', source: 'ejemplo', createdAt: new Date(now - 7200e3).toISOString() })
+      ]).then(function () { filter = 'pendiente'; renderInbox(); toast('Ejemplos cargados'); });
+    });
+
+    $('exportCsv').addEventListener('click', function () {
+      Store.list().then(function (all) {
+        if (!all.length) { toast('No hay valoraciones que exportar'); return; }
+        var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+        var rows = [['fecha', 'estrellas', 'comentario', 'contacto', 'estado', 'origen']].concat(all.map(function (r) { return [r.createdAt, r.rating, r.comment, r.contact, r.status, r.source]; }));
+        var blob = new Blob(['﻿' + rows.map(function (r) { return r.map(q).join(';'); }).join('\n')], { type: 'text/csv;charset=utf-8' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'valoraciones-' + slug(cfg.n || 'negocio') + '.csv';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+    });
+
+    window.addEventListener('storage', function (e) { if (e.key === LocalStore.key) renderInbox(); }); // el modo mostrador abierto en otra pestaña
+
+    readForm(); renderInbox();
+    // El generador de QR se carga con "defer": esperamos a que esté listo
+    var tries = 0;
+    (function waitQr() { if (window.QRCode || tries++ > 50) updateOutputs(); else setTimeout(waitQr, 100); })();
+  }
+
+  var start = function () { safe(document.documentElement.classList.contains('is-client') ? startClient : startOwner); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>
