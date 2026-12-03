@@ -314,7 +314,86 @@ const fotografia = {
 	],
 };
 
-const PAGES = [disenoWeb, restaurantes, clinicas, hoteles, gimnasios, tienda, autonomos, torrent, hortaNord, fotografia];
-const pages = PAGES.map((pg) => ({ ...pg, content: L.fillBehance(render(pg.blocks)) + '\n\n' + faqSchema(pg.faq) + '\n\n' + serviceSchema(pg.schema[0], pg.schema[1], pg.slug === 'diseno-web-valencia' ? BASE : pg.slug === 'fotografia-producto-valencia' ? '/marketing-digital/fotografia-producto-valencia/' : BASE + pg.slug + '/'), blocks: undefined, faq: undefined, schema: undefined }));
+/* ------------------------------------------------------------ SEO LOCAL */
+const FAQ_SEO = [
+	['¿Qué es el SEO local?', 'Es el trabajo para que tu negocio aparezca en Google y Google Maps cuando alguien busca lo que ofreces cerca de donde está: “dentista en Alboraya”, “restaurante cerca de mí”, “gimnasio en Valencia”. Se apoya sobre todo en tu Perfil de Empresa de Google, tu web y tus reseñas.'],
+	['¿Cómo decide Google qué negocios mostrar en el mapa?', 'Google explica que se basa en tres factores: relevancia (si tu ficha encaja con lo que se busca), distancia (lo cerca que estás de quien busca) y prominencia (lo conocido que es tu negocio: reseñas, enlaces, menciones). Nosotros trabajamos la relevancia y la prominencia, que son las que se pueden mejorar.'],
+	['¿Cuánto tarda en notarse el SEO local?', 'Las mejoras en la ficha suelen empezar a notarse en pocas semanas. Por eso guardamos una captura de tus estadísticas antes de empezar y las revisamos contigo entre 20 y 30 días después.'],
+	['¿Cuánto cuesta el SEO local en Valencia?', 'Depende del estado de tu ficha, de tu competencia y de lo que haya que trabajar (fotos, tour 360°, web, fichas duplicadas). Te preparamos una propuesta a medida tras revisar tu perfil, sin compromiso.'],
+	['¿Necesito una página web para aparecer en Google Maps?', 'No es obligatorio, pero ayuda mucho: una web con tu información, tus servicios y tu zona refuerza tu relevancia y la confianza de quien te encuentra.'],
+	['Tengo fichas duplicadas o el PIN de mi negocio mal ubicado, ¿podéis solucionarlo?', 'Sí. Gestionamos la eliminación de fichas duplicadas o falsas que dividen tus búsquedas y corregimos la ubicación del PIN y las indicaciones para que los clientes lleguen sin perderse.'],
+	['¿Compráis reseñas?', 'No. Las reseñas falsas van contra las normas de Google y pueden hacer que suspendan tu ficha. Te ayudamos a conseguir reseñas reales, por ejemplo con nuestras tarjetas NFC de reseñas.'],
+	['¿En qué zonas trabajáis?', 'En Valencia ciudad, l’Horta Nord, l’Horta Sud y el resto de España.'],
+];
+const seoLocal = {
+	slug: 'seo-local-valencia', title: 'SEO Local en Valencia', parent: 1592,
+	seo: { title: 'SEO Local en Valencia | Aparece en Google Maps', desc: 'SEO local en Valencia y l’Horta: optimizamos tu Perfil de Empresa de Google para aparecer en Google Maps. Resultados reales y revisión a 30 días.', kw: 'SEO local Valencia' },
+	featured: m('seo-local-valencia-resultados-google-maps.webp').id, faq: FAQ_SEO,
+	schema: ['SEO local en Valencia', 'Optimización del Perfil de Empresa de Google y posicionamiento local en Google Maps para negocios de Valencia.'],
+	blocks: [
+		L.splitHero({
+			media: B('core/image', { id: m('seo-local-valencia-resultados-google-maps.webp').id, url: m('seo-local-valencia-resultados-google-maps.webp').large, alt: 'Estadísticas reales del Perfil de Empresa de Google de clientes de Movida 360', sizeSlug: 'large', linkDestination: 'none' }),
+			eyebrowText: 'Marketing digital · SEO local',
+			h1: 'SEO local en Valencia para que te encuentren en Google Maps',
+			intro: 'Cuando alguien busca lo que ofreces cerca de él, Google le enseña tres negocios en el mapa. Trabajamos tu ficha de Google para que uno de ellos seas tú, y te lo demostramos con tus propias estadísticas.',
+			ctas: [['Revisar mi ficha de Google', CONTACT], ['Llamar: 603 603 668', TEL, true]],
+		}),
+		section(C.dark, [
+			columns([
+				[L.eyebrow('Cómo funciona', 'left'), h(2, 'Lo que Google tiene en cuenta'), muted('Google decide qué negocios mostrar en el mapa por tres factores. La distancia no se puede cambiar; los otros dos, sí.')],
+				[list(['<strong>Relevancia:</strong> que tu ficha, tus categorías, tus servicios y tu web respondan exactamente a lo que buscan tus clientes.', '<strong>Distancia:</strong> lo cerca que estás de quien busca. Por eso una ficha bien trabajada gana en su zona.', '<strong>Prominencia:</strong> reseñas, fotos, actividad y menciones que demuestran que tu negocio es conocido y fiable.'])],
+			], '40px'),
+		]),
+		section(C.dark2, [
+			...sectionHead('Qué hacemos', 'Todo lo que trabajamos en tu SEO local'),
+			...grid([
+				card([h(3, 'Perfil de Empresa optimizado', A3), muted('Categorías, servicios, descripción, horarios, atributos y productos configurados a fondo.')]),
+				card([h(3, 'Fotos y tour virtual 360°', A3), muted('Fotografía profesional y tour 360° publicado como fotógrafos Google Street View Trusted.')]),
+				card([h(3, 'Reseñas reales', A3), muted('Estrategia y tarjetas NFC para que tus clientes te valoren en segundos.')]),
+				card([h(3, 'Fichas duplicadas y PIN', A3), muted('Eliminamos fichas que dividen tus búsquedas y corregimos la ubicación del negocio.')]),
+				card([h(3, 'Web preparada para tu zona', A3), muted('Páginas por servicio y por zona que refuerzan tu relevancia local.')]),
+				card([h(3, 'Medición a los 30 días', A3), muted('Comparamos tus estadísticas con el punto de partida y ajustamos.')]),
+			], 3),
+		]),
+		section(C.dark, [
+			...sectionHead('Resultados reales', 'Así crecen las fichas de nuestros clientes', 'Capturas de sus Perfiles de Empresa de Google, comparadas con el mismo mes del año anterior. Publicadas con su permiso.'),
+			columns([
+				card([B('core/image', { id: m('seo-local-wavepol-llamadas-google.webp').id, url: m('seo-local-wavepol-llamadas-google.webp').large, alt: 'Llamadas desde el Perfil de Empresa de Google de WAVEPOL: 94 en julio, +30,6 %', sizeSlug: 'large', linkDestination: 'none' }), h(3, 'WAVEPOL · +30,6 % llamadas', A3), muted('Alquiler de barcos en la Marina de Valencia.')]),
+				card([B('core/image', { id: m('seo-local-sa-calma-interacciones-google.webp').id, url: m('seo-local-sa-calma-interacciones-google.webp').large, alt: 'Interacciones del Perfil de Empresa de Google de Cafetería Sa Calma: +40,4 %', sizeSlug: 'large', linkDestination: 'none' }), h(3, 'Sa Calma · +40,4 % interacciones', A3), muted('Cafetería en Valencia, con una ficha duplicada eliminada.')]),
+				card([B('core/image', { id: m('seo-local-clinic-sur-interacciones-google.webp').id, url: m('seo-local-clinic-sur-interacciones-google.webp').large, alt: 'Interacciones del Perfil de Empresa de Google de Clinic Sur: +46 %', sizeSlug: 'large', linkDestination: 'none' }), h(3, 'Clinic Sur · +46 % interacciones', A3), muted('Clínica dental en Murcia.')]),
+			], '24px'),
+			p('<a href="/tours-virtuales/#casos"><strong>Ver los casos completos →</strong></a>', { align: 'center' }),
+		]),
+		section(C.dark2, [
+			...sectionHead('Proceso', 'Cómo trabajamos tu SEO local'),
+			...steps([
+				['Auditoría', 'Revisamos tu ficha, tu web, tus reseñas y a tus competidores en el mapa.'],
+				['Captura inicial', 'Guardamos tus estadísticas actuales como punto de partida.'],
+				['Optimización', 'Ficha, fotos, tour 360°, fichas duplicadas, PIN y web.'],
+				['Revisión a 30 días', 'Medimos juntos el avance y ajustamos lo necesario.'],
+			]),
+		]),
+		section(C.dark, [
+			columns([
+				[L.eyebrow('Zona de trabajo', 'left'), h(2, 'Valencia, l’Horta Nord y l’Horta Sud'), muted('Nos movemos a diario por Valencia y l’Horta Nord, y tenemos oficina en Torrent. Conocemos cómo buscan los clientes de cada municipio y quién es tu competencia en el mapa.'),
+					p('<a href="/marketing-digital/diseno-web-valencia/diseno-web-horta-nord/"><strong>Webs y SEO en l’Horta Nord →</strong></a>'), p('<a href="/marketing-digital/diseno-web-valencia/diseno-web-torrent/"><strong>Webs y SEO en Torrent y l’Horta Sud →</strong></a>')],
+				[img(1134, M.id1134.large, 'Tour virtual 360 en Google Maps de un negocio local', '16/10')],
+			], '40px'),
+		]),
+		section(C.dark2, [...sectionHead('Preguntas frecuentes', 'Dudas sobre SEO local'), ...faq(FAQ_SEO)]),
+		section(C.dark, [
+			...sectionHead('Servicios relacionados', 'Refuerza tu presencia local'),
+			columns([
+				card([h(3, 'Tours virtuales 360°', A3), muted('El contenido que más diferencia tu ficha de Google.'), link('Ver tours virtuales', '/tours-virtuales/')]),
+				card([h(3, 'Diseño web', A3), muted('Una web que confirma a Google y a tus clientes que eres la mejor opción.'), link('Ver diseño web', BASE)]),
+				card([h(3, 'Fotografía de producto', A3), muted('Fotos que hacen que tu ficha destaque entre la competencia.'), link('Ver fotografía', '/marketing-digital/fotografia-producto-valencia/')]),
+			]),
+		]),
+		ctaBand('¿Revisamos tu ficha de Google?', 'Te decimos qué está frenando tu negocio en Google Maps y cómo mejorarlo, sin compromiso.', [['Revisar mi ficha', CONTACT], ['603 603 668', TEL]]),
+	],
+};
+
+const PAGES = [disenoWeb, restaurantes, clinicas, hoteles, gimnasios, tienda, autonomos, torrent, hortaNord, fotografia, seoLocal];
+const pages = PAGES.map((pg) => ({ ...pg, content: L.fillBehance(render(pg.blocks)) + '\n\n' + faqSchema(pg.faq) + '\n\n' + serviceSchema(pg.schema[0], pg.schema[1], pg.slug === 'diseno-web-valencia' ? BASE : pg.slug === 'fotografia-producto-valencia' ? '/marketing-digital/fotografia-producto-valencia/' : pg.slug === 'seo-local-valencia' ? '/marketing-digital/seo-local-valencia/' : BASE + pg.slug + '/'), blocks: undefined, faq: undefined, schema: undefined }));
 require('fs').writeFileSync(__dirname + '/marketing.json', JSON.stringify(pages, null, 1));
 pages.forEach((pg) => console.log(pg.slug, pg.content.length, pg.seo.title.length, pg.seo.desc.length));
