@@ -68,7 +68,7 @@ const nicheLinks = (exclude) => section(C.dark2, [
 	...sectionHead('Por sector', 'Webs para todo tipo de negocios', 'Conocemos lo que necesita cada sector para captar clientes en internet.'),
 	...grid(NICHES.filter(([, s]) => s !== exclude).map(([t, s]) => card([h(3, t, A3), link('Ver webs para ' + t.toLowerCase(), BASE + s + '/')])), 3),
 	p(`<a href="${BASE}"><strong>Ver todo nuestro servicio de diseño web en Valencia →</strong></a>`, { align: 'center' }),
-	p('<a href="/marketing-digital/diseno-web-valencia/diseno-web-torrent/"><strong>Diseño web en Torrent →</strong></a>', { align: 'center' }),
+	p('<a href="/marketing-digital/diseno-web-valencia/diseno-web-horta-nord/"><strong>Diseño web en l’Horta Nord →</strong></a> · <a href="/marketing-digital/diseno-web-valencia/diseno-web-torrent/"><strong>Diseño web en Torrent y l’Horta Sud →</strong></a>', { align: 'center' }),
 ]);
 const COMMON_FAQ = [
 	['¿Cuándo se paga la web?', 'Cuando ya está publicada y la has visto funcionando. Así trabajas con total tranquilidad.'],
@@ -93,8 +93,8 @@ const disenoWeb = {
 	featured: m('diseno-web-valencia-portfolio-movida360.webp').id,
 	faq: FAQ_WEB, schema: ['Diseño web en Valencia', 'Diseño de páginas web y tiendas online para todo tipo de negocios en Valencia.'],
 	blocks: [
-		L.heroVideo({
-			videoId: m('diseno-web-valencia-portfolio-movida360.mp4').id, videoUrl: m('diseno-web-valencia-portfolio-movida360.mp4').url,
+		L.splitHero({
+			media: B('core/video', { id: m('diseno-web-valencia-portfolio-portatil.mp4').id, src: m('diseno-web-valencia-portfolio-portatil.mp4').url, poster: m('diseno-web-valencia-portfolio-portatil-poster.webp').url, autoplay: true, loop: true, muted: true, playsInline: true, controls: false, preload: 'auto' }),
 			eyebrowText: 'Marketing digital · Empresa de diseño web',
 			h1: 'Diseño web en Valencia para todo tipo de negocios',
 			intro: 'Creamos webs a medida que convierten visitas en reservas, citas y ventas. Hacemos nosotros las fotos, te regalamos el dominio y solo pagas cuando ves tu web publicada.',
@@ -139,7 +139,7 @@ const niche = (o) => ({
 	slug: o.slug, title: o.title, parent: 'PARENT_DISENO', faq: [...o.faq, ...COMMON_FAQ], schema: [o.title, o.desc],
 	seo: { title: o.seoTitle, desc: o.desc, kw: o.kw }, featured: m(`web-${o.projects[0]}.webp`).id,
 	blocks: [
-		hero({ imgId: m(`web-${o.projects[0]}.webp`).id, imgUrl: m(`web-${o.projects[0]}.webp`).url, eyebrowText: 'Diseño web · ' + o.eyebrow, h1: o.h1, intro: o.intro,
+		L.splitHero({ media: mock(`web-${o.projects[0]}.webp`, `Web de ${PROJ[o.projects[0]][0]} diseñada por Movida 360, vista en ordenador y móvil`), eyebrowText: 'Diseño web · ' + o.eyebrow, h1: o.h1, intro: o.intro,
 			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]] }),
 		usp(),
 		section(C.dark2, [
@@ -149,6 +149,7 @@ const niche = (o) => ({
 			], '40px'),
 		]),
 		section(C.dark, [...sectionHead('Portfolio', o.portfolioTitle, 'Proyectos reales que hemos diseñado.'), ...projGrid(o.projects)]),
+		...(o.extra || []),
 		processSec(),
 		section(C.dark2, [...sectionHead('Preguntas frecuentes', o.faqTitle), ...faq([...o.faq, ...COMMON_FAQ])]),
 		nicheLinks(o.slug),
@@ -162,6 +163,12 @@ const restaurantes = niche({
 	needsTitle: 'Tus clientes deciden dónde comer en segundos',
 	needs: ['Antes de reservar, miran tus fotos, tu carta y tus reseñas en el móvil. Si tu web tarda en cargar o la carta es un PDF ilegible, se van al restaurante de al lado.', 'Diseñamos webs de restaurante pensadas para el móvil, con la carta en texto (que Google sí lee), reservas directas sin comisiones y fotografía gastronómica propia.'],
 	features: ['Carta y menús editables por ti', 'Botón de reserva, llamada y WhatsApp', 'Fotografía gastronómica y del local', 'Mapa, horarios y reseñas de Google', 'SEO local para búsquedas como “restaurante cerca de mí”', 'Integración con tu tour virtual 360°'],
+	extra: [section(C.dark2, [
+		columns([
+			[L.eyebrow('Fotografía gastronómica', 'left'), h(2, 'Fotos que abren el apetito'), muted('La fotografía es lo primero que mira un cliente antes de reservar. Hacemos nosotros las fotos de tus platos, tu local y tu equipo para tu web, tu carta y tus redes.'), link('Ver fotografía de producto y gastronómica', '/marketing-digital/fotografia-producto-valencia/')],
+			[L.behance('186714821')],
+		], '40px'),
+	])],
 	portfolioTitle: 'Webs de restaurantes que hemos hecho', projects: ['torreta', 'tarantin', 'limbo', 'insieme'], faqTitle: 'Dudas sobre webs para restaurantes', ctaTitle: '¿Quieres más reservas desde tu web?',
 	faq: [['¿Puedo actualizar la carta yo mismo?', 'Sí, la carta y los menús se editan desde WordPress en minutos, sin depender de nadie.'], ['¿Se pueden recibir reservas desde la web?', 'Sí, con un botón de reserva, un formulario o integrando la plataforma de reservas que ya uses.'], ['¿Hacéis las fotos de los platos?', 'Sí, hacemos fotografía gastronómica y del local para que tu web transmita tu cocina.']],
 });
@@ -226,7 +233,88 @@ const torrent = niche({
 	faq: [['¿Dónde estáis en Torrent?', 'En Carrer del Camp de Morvedre, 22, 46900 Torrent (Valencia).'], ['¿Trabajáis con negocios de pueblos cercanos?', 'Sí, en toda l’Horta Sud y el área metropolitana de Valencia, y también en el resto de España.'], ['¿Podemos reunirnos en persona?', 'Sí, nos reunimos contigo en tu negocio o en nuestra oficina.']],
 });
 
-const PAGES = [disenoWeb, restaurantes, clinicas, hoteles, gimnasios, tienda, autonomos, torrent];
-const pages = PAGES.map((pg) => ({ ...pg, content: render(pg.blocks) + '\n\n' + faqSchema(pg.faq) + '\n\n' + serviceSchema(pg.schema[0], pg.schema[1], pg.slug === 'diseno-web-valencia' ? BASE : BASE + pg.slug + '/'), blocks: undefined, faq: undefined, schema: undefined }));
+
+const hortaNord = niche({
+	slug: 'diseno-web-horta-nord', title: 'Diseño Web en l’Horta Nord', eyebrow: 'Horta Nord, Valencia', kw: 'diseño web Horta Nord',
+	seoTitle: 'Diseño Web en l’Horta Nord | Alboraya, Burjassot, Moncada…', desc: 'Páginas web para negocios de l’Horta Nord: Alboraya, Burjassot, Godella, Moncada, Meliana, Puçol… Visita en persona y pagas al ver tu web publicada.',
+	h1: 'Diseño web en l’Horta Nord para negocios de la comarca', intro: 'Trabajamos cada semana en l’Horta Nord: nos acercamos a tu negocio, hacemos las fotos en persona y creamos una web pensada para que te encuentren los vecinos de tu municipio.',
+	needsTitle: 'Tus clientes buscan en Google “cerca de mí”',
+	needs: ['Cuando alguien de Alboraya, Burjassot o Moncada busca un restaurante, una clínica o un taller, Google le muestra los negocios de su zona que tienen una web clara y una ficha bien trabajada. Si no apareces, ese cliente se va a otro.', 'Es la zona donde más clientes tenemos: conocemos sus municipios y nos movemos por ellos a diario, así que podemos reunirnos contigo en tu negocio, hacer la sesión de fotos allí mismo y trabajar el SEO local de tu municipio.'],
+	features: ['Visita y sesión de fotos en tu negocio', 'SEO local para tu municipio y la comarca', 'Ficha de Google optimizada', 'Botones de llamada, WhatsApp y cómo llegar', 'Web adaptada a móvil y rápida', 'Dominio de regalo y pago al ver tu web publicada'],
+	extra: [section(C.dark2, [
+		...sectionHead('Zona de trabajo', 'Municipios de l’Horta Nord donde trabajamos', 'Y también en Valencia ciudad y el resto del área metropolitana.'),
+		p('Alboraya · Almàssera · Albalat dels Sorells · Alfara del Patriarca · Bonrepòs i Mirambell · Burjassot · Emperador · Foios · Godella · Massalfassar · Massamagrell · Meliana · Moncada · Museros · El Puig · La Pobla de Farnals · Puçol · Rafelbunyol · Rocafort · Tavernes Blanques · Vinalesa', { align: 'center', style: { typography: { fontSize: '1.1rem', lineHeight: '1.9' }, color: { text: '#e6ebf2' } } }),
+	])],
+	portfolioTitle: 'Algunas webs que hemos hecho', projects: ['limbo', 'belice', 'tarantin', 'urbansix'], faqTitle: 'Dudas sobre diseño web en l’Horta Nord', ctaTitle: '¿Tienes un negocio en l’Horta Nord?',
+	faq: [['¿Venís a mi negocio en l’Horta Nord?', 'Sí. Nos movemos a diario por la comarca: nos reunimos contigo en tu negocio y hacemos allí la sesión de fotos.'], ['¿Podéis posicionar mi web en mi municipio?', 'Sí, trabajamos el SEO local para que aparezcas cuando buscan tu servicio en tu municipio y alrededores, junto con tu ficha de Google.'], ['¿Trabajáis también en Valencia ciudad?', 'Sí, en Valencia ciudad, l’Horta Nord, l’Horta Sud y el resto de España.']],
+});
+
+/* ------------------------------------------------------------ FOTOGRAFÍA DE PRODUCTO */
+const FAQ_FOTO = [
+	['¿Cuánto cuesta una sesión de fotografía de producto en Valencia?', 'Depende del número de productos o platos, del nivel de producción (sencillo o elaborado) y de dónde se haga la sesión. Te preparamos un presupuesto a medida y sin compromiso.'],
+	['¿Dónde se hace la sesión?', 'Normalmente en tu negocio: nos desplazamos con el equipo de iluminación por Valencia, l’Horta Nord, l’Horta Sud y alrededores.'],
+	['¿Qué diferencia hay entre una sesión sencilla y una elaborada?', 'La sencilla busca fotos limpias y homogéneas para tu tienda online, tu carta o tus redes. La elaborada incluye estilismo, ambientación y dirección de arte para campañas, lanzamientos o una imagen de marca premium.'],
+	['¿Para qué puedo usar las fotos?', 'Te las entregamos editadas y optimizadas para tu web, tu tienda online, tus redes sociales, tu ficha de Google y las plataformas de delivery.'],
+	['¿Hacéis también vídeo?', 'Sí, grabamos vídeos cortos de producto y de tus platos para redes sociales y para tu web.'],
+	['¿Hacéis fotos para restaurantes y cartas?', 'Sí, la fotografía gastronómica es una de nuestras especialidades: platos, bebidas, local y equipo.'],
+];
+const fotografia = {
+	slug: 'fotografia-producto-valencia', title: 'Fotografía de Producto y Gastronómica en Valencia', parent: 1592,
+	seo: { title: 'Fotografía de Producto y Gastronómica en Valencia', desc: 'Fotografía de producto, gastronómica y de bebidas en Valencia para tu web, tienda online, carta y redes. Sesiones sencillas o producciones elaboradas.', kw: 'fotografía de producto Valencia' },
+	featured: 1133, faq: FAQ_FOTO, schema: ['Fotografía de producto y gastronómica en Valencia', 'Fotografía de producto, gastronómica y de bebidas para webs, tiendas online, cartas y redes sociales.'],
+	blocks: [
+		L.splitHero({
+			media: B('core/image', { id: 1133, url: M.id1133.large, alt: 'Fotografía gastronómica de platos realizada por Movida 360', sizeSlug: 'large', linkDestination: 'none', style: { border: { radius: '14px' } } }),
+			eyebrowText: 'Marketing digital · Fotografía',
+			h1: 'Fotografía de producto y gastronómica en Valencia',
+			intro: 'Fotos que hacen que tus productos y tus platos se vendan solos: para tu web, tu tienda online, tu carta y tus redes. Nos desplazamos a tu negocio con todo el equipo.',
+			ctas: [['Pedir presupuesto', CONTACT], ['Llamar: 603 603 668', TEL, true]],
+		}),
+		section(C.dark, [
+			...sectionHead('Dos niveles', 'Una sesión a la medida de tu objetivo', 'No todos los negocios necesitan lo mismo: adaptamos la producción a lo que quieres conseguir.'),
+			columns([
+				card([h(3, 'Sesión sencilla', A3), muted('Fotos limpias, bien iluminadas y homogéneas, perfectas para tu tienda online, tu catálogo, tu carta o el día a día en redes.'), L.behance('172905463'), muted('Ejemplo: fotografía de producto de bebidas.')]),
+				card([h(3, 'Producción elaborada', A3), muted('Estilismo, ambientación y dirección de arte para campañas, lanzamientos y marcas que quieren una imagen premium.'), L.behance('94218387'), muted('Ejemplo: proyecto de fotografía gastronómica FOOD.')]),
+			], '24px'),
+		]),
+		section(C.dark2, [
+			...sectionHead('Qué fotografiamos', 'Fotografía para cada necesidad'),
+			...grid([
+				card([h(3, 'Producto para tienda online', A3), muted('Fichas de producto que transmiten calidad y reducen dudas antes de comprar.')]),
+				card([h(3, 'Gastronomía y bebidas', A3), muted('Platos, cócteles y bebidas para cartas, webs de restaurante y delivery.')]),
+				card([h(3, 'Espacios y equipo', A3), muted('Tu local y las personas que hay detrás, para generar confianza.')]),
+			], 3),
+		]),
+		section(C.dark, [
+			columns([
+				[img(M['redes-sociales-fotografia-delorean-lounge-valencia.webp'].id, M['redes-sociales-fotografia-delorean-lounge-valencia.webp'].large, 'Fotografía para redes sociales de Delorean Lounge en Valencia', '3/2')],
+				[L.eyebrow('Contenido para redes', 'left'), h(2, 'De la sesión a tus redes sociales'), muted('Las fotos y vídeos de cada sesión alimentan tus redes durante semanas. Si lo necesitas, también nos encargamos de la gestión.'), link('Ver gestión de redes sociales', '/marketing-digital/redes-sociales-valencia/')],
+			], '40px'),
+		]),
+		section(C.dark2, [
+			...sectionHead('Proceso', 'Cómo trabajamos'),
+			...steps([
+				['Briefing', 'Definimos qué fotos necesitas, para qué canales y con qué estilo.'],
+				['Preproducción', 'Preparamos estilismo, ambientación y lista de tomas.'],
+				['Sesión', 'Nos desplazamos a tu negocio con el equipo de iluminación.'],
+				['Edición y entrega', 'Retocamos y te entregamos las fotos optimizadas para cada uso.'],
+			]),
+		]),
+		section(C.dark, [...sectionHead('Preguntas frecuentes', 'Dudas sobre fotografía de producto'), ...faq(FAQ_FOTO)]),
+		section(C.dark2, [
+			...sectionHead('Más servicios', 'Saca el máximo partido a tus fotos'),
+			columns([
+				card([h(3, 'Diseño web para restaurantes', A3), muted('Tu carta y tus platos en una web que llena mesas.'), link('Ver webs para restaurantes', BASE + 'paginas-web-restaurantes/')]),
+				card([h(3, 'Tiendas online', A3), muted('Tus productos, bien fotografiados, vendiendo 24/7.'), link('Ver tiendas online', BASE + 'tienda-online/')]),
+				card([h(3, 'Redes sociales', A3), muted('Contenido constante y de calidad para tu marca.'), link('Ver redes sociales', '/marketing-digital/redes-sociales-valencia/')]),
+			]),
+			p('<a href="https://www.behance.net/anneglimar" target="_blank" rel="noopener"><strong>Ver más proyectos en nuestro Behance →</strong></a>', { align: 'center' }),
+		]),
+		ctaBand('¿Hacemos tu próxima sesión?', 'Cuéntanos qué necesitas fotografiar y te preparamos una propuesta.', [['Pedir presupuesto', CONTACT], ['603 603 668', TEL]]),
+	],
+};
+
+const PAGES = [disenoWeb, restaurantes, clinicas, hoteles, gimnasios, tienda, autonomos, torrent, hortaNord, fotografia];
+const pages = PAGES.map((pg) => ({ ...pg, content: L.fillBehance(render(pg.blocks)) + '\n\n' + faqSchema(pg.faq) + '\n\n' + serviceSchema(pg.schema[0], pg.schema[1], pg.slug === 'diseno-web-valencia' ? BASE : pg.slug === 'fotografia-producto-valencia' ? '/marketing-digital/fotografia-producto-valencia/' : BASE + pg.slug + '/'), blocks: undefined, faq: undefined, schema: undefined }));
 require('fs').writeFileSync(__dirname + '/marketing.json', JSON.stringify(pages, null, 1));
 pages.forEach((pg) => console.log(pg.slug, pg.content.length, pg.seo.title.length, pg.seo.desc.length));

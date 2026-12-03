@@ -156,6 +156,28 @@ const ctaBand = (title, text, ctas) =>
 		]),
 	]);
 
+
+// Cabecera dividida: texto sobre fondo liso a la izquierda, imagen o vídeo a la derecha
+const splitHero = ({ eyebrowText, h1, intro, ctas, media }) =>
+	B('core/group', {
+		align: 'full', backgroundColor: C.dark2, layout: { type: 'constrained', contentSize: W },
+		style: { spacing: { padding: { top: '150px', bottom: '80px', left: '20px', right: '20px' } } },
+	}, [
+		B('core/columns', { verticalAlignment: 'center', style: { spacing: { blockGap: { top: '32px', left: '48px' } } } }, [
+			B('core/column', { verticalAlignment: 'center', width: '46%' }, [
+				eyebrow(eyebrowText, 'left'),
+				h(1, h1, { style: { typography: { fontSize: 'clamp(2rem, 4vw, 3.1rem)', lineHeight: '1.15' } } }),
+				p(intro, { style: { typography: { fontSize: '1.15rem' }, color: { text: '#e6ebf2' } } }),
+				buttons(ctas),
+			]),
+			B('core/column', { verticalAlignment: 'center', width: '54%' }, [media]),
+		]),
+	]);
+// Behance: el serializador no admite HTML libre, así que se usa un marcador y se sustituye al final
+const behance = (id) => p('%%BEHANCE:' + id + '%%');
+const fillBehance = (html) => html.replace(/<!-- wp:paragraph -->\n<p>%%BEHANCE:(\d+)%%<\/p>\n<!-- \/wp:paragraph -->/g, (_, id) =>
+	'<!-- wp:html -->\n<iframe src="https://www.behance.net/embed/project/' + id + '?ilo0=1" title="Proyecto de Movida 360 en Behance" style="border:0;width:100%;aspect-ratio:404/316;border-radius:12px" allowfullscreen loading="lazy" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>\n<!-- /wp:html -->');
+
 const render = (blocks) => {
 	const html = serialize(blocks);
 	const invalid = parse(html).filter(function walk(b) { return !b.isValid || (b.innerBlocks || []).some(walk); });
@@ -163,4 +185,4 @@ const render = (blocks) => {
 	return html;
 };
 
-module.exports = { B, C, p, muted, h, eyebrow, btn, buttons, section, sectionHead, card, img, columns, grid, link, hero, heroVideo, stats, steps, faq, ctaBand, render };
+module.exports = { B, C, p, muted, h, eyebrow, btn, buttons, section, sectionHead, card, img, columns, grid, link, hero, heroVideo, splitHero, behance, fillBehance, stats, steps, faq, ctaBand, render };

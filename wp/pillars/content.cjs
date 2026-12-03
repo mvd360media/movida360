@@ -55,7 +55,7 @@ const marketing = {
 				card([h(3, 'Diseño web en Valencia', ATTRS_HERO), muted('Webs a medida para todo tipo de negocios, con SEO, fotografía propia y dominio de regalo. Pagas cuando ves tu web publicada.'), link('Ver diseño web', '/marketing-digital/diseno-web-valencia/')]),
 				card([h(3, 'Gestión de redes sociales', ATTRS_HERO), muted('Community manager en Valencia: calendario editorial, contenido propio, gestión de la comunidad e informes de resultados.'), link('Ver gestión de redes sociales', SUB.redes)]),
 				card([h(3, 'Captación de leads', ATTRS_HERO), muted('Landing pages, formularios y campañas orientadas a conseguir contactos reales y medibles, no solo tráfico.')]),
-				card([h(3, 'Fotografía y contenido de marca', ATTRS_HERO), muted('Fotografía profesional de producto, gastronomía, espacios y equipo para tu web, tu ficha de Google y tus redes.')]),
+				card([h(3, 'Fotografía de producto', ATTRS_HERO), muted('Fotografía profesional de producto, gastronomía, espacios y equipo para tu web, tu ficha de Google y tus redes.'), link('Ver fotografía de producto', '/marketing-digital/fotografia-producto-valencia/')]),
 				card([h(3, 'Tour virtual 360° en Google', ATTRS_HERO), muted('El complemento perfecto para tu SEO local: deja que tus clientes entren en tu negocio desde Google Maps.'), link('Ver tours virtuales', '/tours-virtuales/')]),
 			], 3),
 		]),
@@ -75,6 +75,19 @@ const marketing = {
 				['Ejecución', 'Ponemos en marcha la web, el SEO, el contenido y las campañas.'],
 				['Medición', 'Informes claros y mejora continua según los datos.'],
 			]),
+		]),
+		section(C.dark2, [
+			...sectionHead('Campañas', 'Campañas y producción audiovisual', 'Además del día a día, dirigimos campañas completas: estrategia, identidad visual, producción y contenido.'),
+			columns([
+				card([h(3, 'Campaña audiovisual ECOGUÍA', ATTRS_HERO), L.behance('110395865'), muted('Campaña “Pide lo que quieras”: concepto, piezas audiovisuales y gráficas para redes.')]),
+				card([h(3, 'Dirección de marketing y producción', ATTRS_HERO), L.behance('172908579'), muted('Dirección de marketing, producción ejecutiva y material audiovisual de campaña.')]),
+			], '24px'),
+			B('core/spacer', { height: '24px' }),
+			columns([
+				[B('core/image', { id: 1798, url: 'https://movida360.eu/wp-content/uploads/2026/12/campana-ecoguia-propuesta-diseno-instagram.webp', alt: 'Propuesta de diseño para Instagram de la campaña de ECOGUÍA', caption: 'ECOGUÍA: propuesta de diseño para Instagram.', sizeSlug: 'large', linkDestination: 'none', style: { border: { radius: '12px' } } })],
+				[B('core/image', { id: 1799, url: 'https://movida360.eu/wp-content/uploads/2026/12/campana-ecoguia-paleta-colores-marca.webp', alt: 'Paleta de colores por servicio de la marca ECOGUÍA', caption: 'ECOGUÍA: paleta de colores por servicio.', sizeSlug: 'large', linkDestination: 'none', style: { border: { radius: '12px' } } })],
+			], '24px'),
+			p('<a href="https://www.behance.net/anneglimar" target="_blank" rel="noopener"><strong>Ver más proyectos en nuestro Behance →</strong></a>', { align: 'center' }),
 		]),
 		crossSell('¿Buscas algo más que marketing?', [
 			['Tours virtuales 360°', 'Fotógrafos certificados Google Street View Trusted. Muestra tu local en Google Maps y genera confianza antes de la visita.', '/tours-virtuales/', 'Ver tours virtuales'],
@@ -283,6 +296,6 @@ const fillHtml = (html) => { let i = 0; return html.replace(/<!-- wp:html \/-->/
 	const src = EMBEDS[i]; i++;
 	return `<!-- wp:html -->\n<iframe src="${src}" title="Ejemplo de tour virtual 360 en Google Maps ${i}" style="border:0;width:100%;aspect-ratio:4/3;border-radius:12px" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>\n<!-- /wp:html -->`;
 }); };
-const pages = [marketing, tours, eventos].map((pg) => ({ ...pg, content: fillHtml(render(pg.blocks)), blocks: undefined }));
+const pages = [marketing, tours, eventos].map((pg) => ({ ...pg, content: L.fillBehance(fillHtml(render(pg.blocks))), blocks: undefined }));
 require('fs').writeFileSync(__dirname + '/pillars.json', JSON.stringify(pages, null, 1));
 pages.forEach((pg) => console.log(pg.slug, pg.content.length, 'bytes'));
