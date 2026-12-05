@@ -91,10 +91,23 @@ Estructura propuesta:
 8. **FAQ.**
 9. **Cierre:** WhatsApp.
 
+## Cuarta sesión (5 dic 2026)
+
+- **Base de datos creada:** las 15 tablas están importadas y `resenas-config.php` está en `domains/movida360.eu/`, junto a `public_html`. Falta comprobar con el primer PHP que el hosting deja leer fuera de `public_html`.
+- **Anual:** 12 €/mes solo para el Básico. Para el Pro anual se propone **19 €/mes (228 €/año)**, pendiente de confirmar.
+- **Precios publicados en la página.** La implantación aparece como «según la cantidad de pegatinas y tarjetas».
+- **`index.html` rehecho**, siguiendo la estructura de review-360.org.
+  - Orden: hero con ilustración → 4 pilares (Consigue, Protege, Fideliza, Mide) → **Escudo ante quejas** → soportes → sectores → 3 pasos → precios con selector mensual/anual → generador gratuito (la v1, intacta) → FAQ → contacto por WhatsApp → Movida 360.
+  - Se quitaron «Por qué no ocultamos Google» y la FAQ de las negativas; en su lugar va «¿Qué pasa cuando un cliente no ha quedado contento?». El modo estricto no se nombra.
+  - El modo cliente (`?g=`) sigue funcionando.
+  - Borrador privado: https://claude.ai/artifact/V2wdXMkp1vKPtC6hJAoj8C
+  - **Aún no subida a Hostinger.**
+- **Nombre en inglés (ReviewMVD360):** desaconsejado porque se parece demasiado a «Review 360», el competidor. Se mantiene ReseñasMVD360 hasta que el usuario decida.
+
 ## Pendiente del usuario
 
-- Crear la base de datos siguiendo `app/GUIA-BASE-DE-DATOS.md` y avisar con «hecho».
-- Aclarar a qué plan se aplica el anual de 12 €/mes y si se publican los precios.
+- Confirmar el Pro anual a 19 €/mes y el nombre definitivo.
+- Dar el visto bueno a la página para subirla a `public_html/herramientas/resenas/`.
 - Contrato de encargo del tratamiento (revisión legal recomendada).
 
 ## Avisos ya identificados (decírselos al usuario con claridad)
