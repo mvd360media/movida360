@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pegatinas ReseñasMVD360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+/* VOICE taller de impresión: eliges, ves la hoja A4 real e imprimes
+   IDEA una hoja de pegatinas recién salida de la impresora
+   PICTURE las hojas A4 a escala, con las pegatinas tal cual se cortarán
+   COLOUR marino #18202c y magenta #c3317d en los controles; las pegatinas, blancas con estrellas doradas y el color del negocio
+   TYPE Manrope 800 / 500
+   LAYOUT controles en una columna a la izquierda, hojas a la derecha; al imprimir solo salen las hojas */
+:root{--ink:#18202c;--soft:#5b6676;--line:#dfe3e9;--m:#c3317d;--bg:#eef0f3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:100vh}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+.ctl{background:#fff;border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:24px;line-height:1.1;margin:0;font-weight:800}
+.hint{font-size:13px;color:var(--soft);margin:0}
+label{display:block;font-size:13px;font-weight:700;color:var(--soft)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;margin-top:3px;background:#fff}
+textarea{min-height:120px;font-family:ui-monospace,monospace;font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;min-height:44px;font:inherit;font-weight:800;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px}
+.chk input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--m)}
+.go{background:var(--m);color:#fff;border:0;border-radius:999px;min-height:48px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.info{font-size:13px;color:var(--soft);background:#f6f7f9;border-radius:10px;padding:10px}
+.sheets{padding:24px;display:flex;flex-direction:column;align-items:center;gap:24px;overflow:auto}
+.sheet{width:210mm;height:297mm;background:#fff;box-shadow:0 10px 30px -12px #18202c55;padding:8mm;display:grid;align-content:start;justify-content:center;gap:var(--gap);grid-template-columns:repeat(var(--cols),var(--w));grid-auto-rows:var(--h);flex:none;transform-origin:top center}
+/* pegatina */
+.st{width:var(--w);height:var(--h);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#18202c;overflow:hidden;border-radius:var(--rad)}
+.cut .st{outline:.2mm dashed #b5bcc6;outline-offset:0}
+.qr svg{display:block;width:100%;height:100%}
+.stars{color:#f5b301;letter-spacing:.06em;line-height:1}
+/* solo código */
+.cod{padding:2.2mm;gap:1mm}
+.cod .qr{width:calc(var(--w) - 7mm);height:calc(var(--w) - 7mm)}
+.cod .tx{font-weight:800;font-size:calc(var(--w) * .062);line-height:1.1;display:flex;align-items:center;gap:1mm}
+.cod .tx .stars{font-size:calc(var(--w) * .07)}
+/* mesa */
+.mesa{padding:4.5mm 3.5mm 0;gap:2mm;border:.4mm solid #e6e9ee;justify-content:flex-start}
+.mesa .nm{font-weight:800;font-size:3.1mm;letter-spacing:.02em;color:var(--acc)}
+.mesa .h{font-weight:800;font-size:5.4mm;line-height:1.06;margin:0 1mm;text-wrap:balance}
+.mesa .stars{font-size:7mm}
+.mesa .qr{width:calc(var(--w) * .52);height:calc(var(--w) * .52)}
+.mesa .how{display:flex;align-items:center;justify-content:center;gap:1.2mm;font-size:2.7mm;font-weight:700;color:#3a4656;white-space:nowrap}
+.mesa .how svg{width:5mm;height:5mm;flex:none}
+.mesa .g{font-size:2.9mm;font-weight:700;color:#3a4656}
+.mesa .bar{margin-top:auto;align-self:stretch;margin-inline:-3.5mm;min-height:3mm;background:var(--acc);color:#fff;font-size:2.8mm;font-weight:800;line-height:1;padding:1.3mm 2mm}
+.mesa .bar:empty{padding:0}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff}
+ .ctl{display:none}.app{display:block}.sheets{padding:0;gap:0}
+ .sheet{box-shadow:none;page-break-after:always;break-after:page;transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="ctl">
+  <div><h1>Pegatinas</h1><p class="hint">Genera hojas A4 listas para imprimir en vinilo adhesivo y cortar.</p></div>
+  <div class="seg" role="group" aria-label="Tipo de pegatina">
+   <button id="tCod" aria-pressed="false">Solo código</button>
+   <button id="tMesa" aria-pressed="true">Mesa</button>
+  </div>
+  <p class="hint" id="tHint"></p>
+  <div><label for="size">Tamaño</label><select id="size"></select></div>
+  <div><label for="codes">Códigos, uno por línea (opcional: código;nombre del punto)</label>
+   <textarea id="codes" spellcheck="false">k7x2;Mesa 1
+p3mq;Mesa 2
+z8rt;Mesa 3
+b4nh;Mesa 4
+w2cd;Mesa 5
+h9vs;Mesa 6</textarea>
+   <p class="hint">Códigos de ejemplo. En el panel saldrán del lote de stock.</p></div>
+  <div class="mesaOnly"><label for="neg">Nombre del negocio (opcional)</label><input id="neg" value="Clínica Dental Sonrisa"></div>
+  <div class="mesaOnly"><label for="head">Texto principal</label><select id="headSel"></select><input id="head" style="margin-top:6px"></div>
+  <div class="r2">
+   <div class="mesaOnly"><label for="acc">Color del negocio</label><input id="acc" type="color" value="#c3317d"></div>
+   <div><label for="copies">Copias de cada código</label><input id="copies" type="number" min="1" max="50" value="1"></div>
+  </div>
+  <label class="chk mesaOnly"><input type="checkbox" id="showG" checked> Añadir «Déjanos tu reseña en Google»</label>
+  <label class="chk mesaOnly"><input type="checkbox" id="showPt" checked> Imprimir el nombre del punto</label>
+  <label class="chk"><input type="checkbox" id="cut" checked> Líneas de corte</label>
+  <div><label for="base">Dirección base</label><input id="base" value="https://movida360.eu/r/"></div>
+  <button class="go" id="print">Imprimir hojas</button>
+  <p class="info" id="sum"></p>
+ </aside>
+ <main class="sheets" id="sheets" aria-label="Vista previa de las hojas A4"></main>
+</div>
+<script>
+{
+const SIZES={
+ cod:[{l:'3 × 3 cm',w:30,h:30,g:4},{l:'4 × 4 cm',w:40,h:40,g:5},{l:'5 × 5 cm',w:50,h:50,g:5}],
+ mesa:[{l:'6,2 × 9 cm (9 por hoja)',w:62,h:90,g:3},{l:'8 × 8 cm (6 por hoja)',w:80,h:80,g:6},{l:'9 × 13 cm (4 por hoja)',w:90,h:130,g:6}]
+};
+const HEADS=['¿Qué tal tu experiencia?','Tu opinión nos ayuda a mejorar','¿Te ha gustado? Valóranos','Cuéntanos qué te ha parecido'];
+const NFC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2.5" width="9" height="16" rx="2"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const SCAN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg>';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tipo='mesa';
+$('headSel').innerHTML=HEADS.map(h=>`<option>${esc(h)}</option>`).join('')+'<option value="">Otro texto…</option>';
+$('head').value=HEADS[0];
+function fillSizes(){$('size').innerHTML=SIZES[tipo].map((s,i)=>`<option value="${i}">${s.l}</option>`).join('');}
+function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+ return `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#18202c"/></svg>`;}
+function parse(){return $('codes').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[c,...p]=l.split(';');return{c:c.trim().replace(/[^a-zA-Z0-9-]/g,''),p:p.join(';').trim()}}).filter(x=>x.c);}
+function card(x){
+ const url=$('base').value.trim()+x.c, qr=`<div class="qr">${qrSvg(url)}</div>`;
+ if(tipo==='cod')return `<div class="st cod">${qr}<div class="tx"><span class="stars">★★★★★</span><span>Valóranos</span></div></div>`;
+ const neg=$('neg').value.trim();
+ return `<div class="st mesa">${neg?`<div class="nm">${esc(neg)}</div>`:''}<div class="h">${esc($('head').value)}</div><div class="stars">★★★★★</div>${qr}<div class="how">${NFC}<span>Acerca el móvil</span><span>·</span>${SCAN}<span>o escanea</span></div>${$('showG').checked?'<div class="g">Déjanos tu reseña en Google</div>':''}<div class="bar">${$('showPt').checked&&x.p?esc(x.p):''}</div></div>`;
+}
+function render(){
+ document.querySelectorAll('.mesaOnly').forEach(e=>e.style.display=tipo==='mesa'?'':'none');
+ $('tHint').textContent=tipo==='cod'?'Para pegar encima del QR de un soporte que el negocio ya tiene. Solo QR y un texto mínimo.':'Diseño completo para mesas, recepción, cabinas o espejos, con chip NFC pegado detrás.';
+ const s=SIZES[tipo][+$('size').value||0], gap=s.g;
+ const cols=Math.floor((194+gap)/(s.w+gap)), rows=Math.floor((281+gap)/(s.h+gap)), per=cols*rows;
+ const copies=Math.max(1,Math.min(50,parseInt($('copies').value)||1));
+ const list=parse().flatMap(x=>Array(copies).fill(x));
+ const pages=[];for(let i=0;i<list.length;i+=per)pages.push(list.slice(i,i+per));
+ const sh=$('sheets');
+ sh.style.cssText=`--w:${s.w}mm;--h:${s.h}mm;--gap:${gap}mm;--cols:${cols};--rad:${tipo==='cod'?'2.5mm':'4mm'};--acc:${$('acc').value}`;
+ sh.className='sheets'+($('cut').checked?' cut':'');
+ sh.innerHTML=pages.length?pages.map(p=>`<section class="sheet">${p.map(card).join('')}</section>`).join(''):'<p class="hint">Añade al menos un código.</p>';
+ $('sum').textContent=`${list.length} pegatinas · ${per} por hoja · ${pages.length} ${pages.length===1?'hoja':'hojas'} A4. Imprime al 100 % (sin «ajustar a página») y comprueba un QR con el móvil antes de cortar.`;
+ fit();
+}
+function fit(){const w=$('sheets').clientWidth-48, mm=210*3.7795, k=Math.min(1,w/mm);document.querySelectorAll('.sheet').forEach(e=>{e.style.transform=k<1?`scale(${k})`:'';e.style.marginBottom=k<1?`${-(1-k)*297*3.7795}px`:''});}
+function setTipo(t){tipo=t;$('tCod').setAttribute('aria-pressed',t==='cod');$('tMesa').setAttribute('aria-pressed',t==='mesa');fillSizes();render();}
+$('tCod').addEventListener('click',()=>setTipo('cod'));
+$('tMesa').addEventListener('click',()=>setTipo('mesa'));
+$('headSel').addEventListener('change',e=>{if(e.target.value){$('head').value=e.target.value}else{$('head').value='';$('head').focus()}render()});
+document.addEventListener('input',e=>{if(e.target.id!=='headSel')render()});
+$('size').addEventListener('change',render);
+$('print').addEventListener('click',()=>{try{window.print()}catch(e){}});
+new ResizeObserver(fit).observe($('sheets'));
+const qs=new URLSearchParams(location.search);if(qs.get('tipo')==='cod')tipo='cod';
+fillSizes();setTipo(tipo);
+}
+</script>
+</body>
+</html>

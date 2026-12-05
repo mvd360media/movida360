@@ -1,6 +1,6 @@
 # Herramienta de reseñas QR/NFC de Movida 360: traspaso de sesión
 
-Estado a 5 de diciembre de 2026 (segunda sesión: preguntas respondidas y estructura UX v2). Rama de trabajo: `claude/awesome-fermat-rkj29q` (repo `mvd360media/movida360`).
+Estado a 5 de diciembre de 2026 (tercera sesión: nombre, soportes, calculadora, pegatinas, esquema de base de datos y UX v3). Rama de trabajo: `claude/awesome-fermat-rkj29q` (repo `mvd360media/movida360`).
 
 ## Qué existe ya
 
@@ -40,10 +40,10 @@ Tablas previstas: negocios, usuarios, puntos, visitas, valoraciones, pagos, regi
 ## Preguntas respondidas (5 dic 2026, segunda sesión)
 
 - **Código inexistente:** página propia «Este enlace no está activo» (HTTP 404), con botón a `/herramientas/resenas/`, no a la portada. El código queda en una alerta del admin. Lo mismo para soportes de stock sin asignar.
-- **Modo mostrador con varias personas:** cada móvil es una sesión independiente; no hay conflicto. El problema real es la tableta compartida: con nota alta no debe abrir Google en ella (publicaría con la cuenta del negocio), sino enseñar un QR para el móvil del cliente. No limitar valoraciones por IP (el WiFi del local comparte IP).
+- **Varias personas a la vez:** cada móvil es una sesión independiente; no hay conflicto. La tableta de mostrador se descarta. No limitar las valoraciones por IP, porque el WiFi del local comparte IP.
 - **Avisos al dueño:** cada usuario elige email, notificación push del panel instalado (PWA, gratis) o resumen diario. WhatsApp automático solo con la API de pago de Meta: extra futuro.
 - **«Invitar a Google»:** botón de la bandeja que abre un mensaje pidiendo reseña en Google tras resolver una queja. Renombrado a «Pedir reseña» y solo visible en estado «resuelta». Nunca ligado a una promo.
-- **Nombres propuestos:** Opina360 (recomendado), Toca y Valora, Fideliza360. Sin comprobar en OEPM/EUIPO ni dominios.
+- **Nombres propuestos:** Opina360, Toca y Valora, Fideliza360. El usuario eligió ReseñasMVD360.
 - **Cuota e implantación:** propuesta orientativa sin estudio de competencia (ver respuesta del chat). Materiales por local < 10 € (NTAG213 desde ~0,07 €/u en packs de 100; vinilo 5×5 cm ~0,33 €/u en 100 u). Lo caro es el tiempo de la visita.
 - **Pegatinas baratas:** diseño genérico impreso en tirada + QR únicos impresos en casa en hoja A4 adhesiva, con chip NFC detrás. Requiere «stock de soportes»: códigos pregenerados sin asignar que se vinculan en el alta (añadido a la UX como A6). Bloquear los chips tras grabarlos.
 
@@ -51,11 +51,50 @@ Tablas previstas: negocios, usuarios, puntos, visitas, valoraciones, pagos, regi
 
 `ux/estructura-ux.html`, republicada en el mismo artifact. Añade: pantallas C2c (estricto), C4 (permiso de promo), C5 (tableta), C6 (baja), N3 (promociones), roles dueño/encargado, avisos por usuario, A6 (stock de soportes), ciclo con 5 días de gracia, tabla de plazos de conservación, tablas nuevas (`contactos_promo`, `plantillas`, `envios`, `aceptaciones`) y sección de riesgos.
 
+## Decisiones de la tercera sesión (5 dic 2026)
+
+- **Nombre:** ReseñasMVD360. En URLs, archivos y correo, sin eñe: `resenasmvd360`.
+- **Sin tableta de mostrador.** Se reutilizan los soportes QR que ya tiene el negocio, tapando su QR con una **pegatina solo código**. Además se entregan **pegatinas de diseño** para mesas (5 estrellas, texto corto, QR y NFC detrás) y **tarjetas NFC pequeñas** para el personal.
+- **Implantación:** depende de la cantidad de pegatinas y tarjetas, más la hora de trabajo del usuario. Se calcula con `admin/calculadora-implantacion.html`, publicada como artifact privado: https://claude.ai/artifact/J7Adz1caGGYY8aXr3QHarN
+- **Para cualquier sector:** clínicas, peluquerías, estética, hoteles, comercio, etc. El campo `negocios.sector` carga textos y botones de partida.
+- **Cuotas (sin IVA):** Básico 19 €/mes, Pro 29 €/mes, anual 12 €/mes. **Pendiente:** si el anual vale solo para Básico, y si los precios se publican en la web.
+- **Modo estricto:** no se menciona en la web pública. Se explica en persona y el dueño asume el riesgo (queda en `aceptaciones`).
+
+## Hecho en la tercera sesión
+
+- `app/sql/schema.sql`: 15 tablas, probado en MariaDB 10.11; se puede importar dos veces sin error.
+- `app/config.example.php`: va fuera de `public_html` como `domains/movida360.eu/resenas-config.php`.
+- `app/GUIA-BASE-DE-DATOS.md`: pasos en hPanel.
+- `admin/pegatinas.html`: generador de hojas A4.
+  - Solo código: 3, 4 o 5 cm.
+  - Diseño: 6,2×9 cm (9 por hoja), 8×8 o 9×13 cm, con nombre del negocio, color, texto, nombre del punto y líneas de corte.
+  - QR en SVG nítido; muestras en `admin/muestras/`, QR verificados con un lector.
+  - Sin el logo de Google, solo el texto.
+- `ux/estructura-ux.html` v3, republicada.
+
+## Propuesta de valor (siguiente paso: rehacer `index.html`)
+
+Referencia: review-360.org (hero → 4 pilares → todo lo que incluye → cómo funciona → planes → FAQ → cierre).
+
+**Ojo:** esa web vende justo lo contrario del modo estricto: «sin filtros por puntuación», «sin ocultar opiniones en Google». No hay que copiar esa afirmación.
+
+La v1 de `index.html` dice «Por qué no ocultamos Google a nadie» y tiene una FAQ que lo repite. Hay que quitarlas o neutralizarlas antes de vender el modo estricto, porque contradicen lo que se ofrece en persona.
+
+Estructura propuesta:
+1. **Hero:** «Más reseñas en Google con un toque». Subtítulo: pegatinas y tarjetas NFC/QR, y las quejas llegan a ti en privado.
+2. **4 pilares:** consigue (reseñas), entérate (avisos de notas bajas), recupera (bandeja y respuesta), fideliza (promociones).
+3. **Soportes:** pegatina de mesa, tarjeta NFC y tus soportes de siempre.
+4. **Sectores:** restaurantes, clínicas, peluquerías, estética, hoteles.
+5. **Cómo funciona:** 3 pasos.
+6. **Herramienta gratuita** (la v1) como gancho.
+7. **Planes:** solo si el usuario decide publicar precios.
+8. **FAQ.**
+9. **Cierre:** WhatsApp.
+
 ## Pendiente del usuario
 
-- Elegir nombre.
-- Decidir cuota e importe de implantación.
-- Crear la base de datos en hPanel.
+- Crear la base de datos siguiendo `app/GUIA-BASE-DE-DATOS.md` y avisar con «hecho».
+- Aclarar a qué plan se aplica el anual de 12 €/mes y si se publican los precios.
 - Contrato de encargo del tratamiento (revisión legal recomendada).
 
 ## Avisos ya identificados (decírselos al usuario con claridad)

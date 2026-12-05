@@ -106,11 +106,11 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
 <body>
 <header class="band hero">
   <div class="wrap">
-    <h1>Estructura UX de la herramienta de reseñas</h1>
-    <p class="lead">Versión 2, con tus decisiones del 5 de diciembre: modo flexible o estricto por negocio, promociones con permiso, 5 días de gracia, contactos 12 meses y varios usuarios por negocio. Los cambios respecto a la versión 1 llevan la marca <span class="new" style="margin:0">nuevo</span>.</p>
+    <h1>Estructura UX de ReseñasMVD360</h1>
+    <p class="lead">Versión 3. Para cualquier negocio: restaurantes, clínicas, peluquerías, centros de estética, hoteles, comercios. Incluye modo flexible o estricto, promociones con permiso, 5 días de gracia, contactos 12 meses, varios usuarios, soportes reutilizados y cuotas decididas. Los cambios respecto a la versión 1 llevan la marca <span class="new" style="margin:0">nuevo</span>.</p>
 
     <div class="route" aria-label="Recorrido de un toque">
-      <div class="st" style="--c:var(--soft)"><div class="dot"></div><span class="who">Físico</span><b>Pegatina, tarjeta o QR</b><span class="t">Uno por punto: mostrador, mesa 4, camarera Ana. El chip NFC se bloquea tras grabarlo</span></div>
+      <div class="st" style="--c:var(--soft)"><div class="dot"></div><span class="who">Físico</span><b>Pegatina, tarjeta NFC o su soporte QR</b><span class="t">Uno por punto: mesa 4, cabina 2, recepción, camarera Ana. El chip NFC se bloquea tras grabarlo</span></div>
       <div class="st" style="--c:var(--soft)"><div class="dot"></div><span class="who">Enlace</span><b>movida360.eu/r/k7x2</b><span class="t">Se graba una vez; el destino se cambia desde el panel</span></div>
       <div class="st" style="--c:var(--m)"><div class="dot"></div><span class="who">Cliente final</span><b>Página del negocio</b><span class="t">Valora de 1 a 5 ★ y, si el negocio lo activa, acepta o no recibir una promo</span></div>
       <div class="st" style="--c:var(--hold)"><div class="dot"></div><span class="who">Negocio</span><b>Aviso y bandeja</b><span class="t">Cada usuario elige cómo le llegan los avisos de notas bajas</span></div>
@@ -131,7 +131,7 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
     <div class="rolehead">
       <div>
         <h2>Cliente final: segundos, sin cuenta</h2>
-        <p class="lead">Llega con su propio móvil desde una pegatina, una tarjeta o un QR. Todo se hace con el pulgar y en menos de 30 segundos. Cada escaneo es una sesión independiente: diez personas a la vez no se molestan entre sí.</p>
+        <p class="lead">Llega con su propio móvil desde una pegatina, una tarjeta NFC o el soporte QR que el negocio ya tenía. Todo se hace con el pulgar y en menos de 30 segundos. Cada escaneo es una sesión independiente: diez personas a la vez no se molestan entre sí.</p>
       </div>
       <div class="facts">
         <div class="fact"><b>Sin registro</b>No crea cuenta ni instala nada</div>
@@ -173,12 +173,12 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
           <li><b>Punto pausado:</b> la página del negocio, sin contar ese punto.</li>
           <li><b>Código inexistente</b> <span class="new">nuevo</span>: página propia «Este enlace no está activo», con aviso al cliente de que no es culpa suya y botón a la página de la herramienta («¿Tienes un negocio?»). Tú ves el código en una alerta del admin.</li>
           <li><b>Soporte en stock sin asignar</b> <span class="new">nuevo</span>: la misma página, con «Este soporte aún no está activado».</li>
+          <li><b>Sin tableta en el mostrador:</b> descartado. Siempre se usa el móvil del cliente.</li>
         </ul>
       </div>
       <div class="scr">
-        <span class="code">C5 · Modo mostrador (tableta) <span class="new">nuevo</span></span>
-        <div class="ph"><span class="brand">RESTAURANTE LA PLAZA · MOSTRADOR</span><b style="font-size:14px;text-align:center">¡Gracias! Para publicarla en Google, escanea con tu móvil</b><div class="qr"></div><span class="small" style="text-align:center">Vuelve al inicio en 20 s · Siguiente cliente</span></div>
-        <ul><li>Solo cuando el negocio pone una tableta propia. Uno a la vez; se borra todo al volver al inicio.</li><li>Con nota alta no abre Google en la tableta: publicaría con la cuenta del negocio. Enseña un QR para el móvil del cliente.</li></ul>
+        <span class="code">C5 · Soportes físicos <span class="new">nuevo</span></span>
+        <ul><li><b>Pegatina solo código:</b> QR pequeño para pegar encima del QR de los soportes que el negocio ya tiene.</li><li><b>Pegatina de diseño:</b> 5 estrellas, texto corto, QR y chip NFC detrás. Para mesas, recepción, cabinas, espejos o habitaciones.</li><li><b>Tarjeta NFC pequeña:</b> para camareros, estilistas o recepcionistas, una por persona, para saber quién consigue más valoraciones.</li><li>Se imprimen desde el panel de administración en hojas A4 (ver A6).</li></ul>
       </div>
       <div class="scr">
         <span class="code">C6 · Baja de promociones <span class="new">nuevo</span></span>
@@ -225,8 +225,8 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
       </div>
       <div class="scr">
         <span class="code">N5 · Mi página</span>
-        <div class="dk"><div class="box">Logo · Nombre</div><div class="box">Enlace de reseñas de Google</div><div class="box">Umbral: solo 5 ★ / 4 y 5 ★</div><div class="box">Modo: flexible / estricto <span class="new">nuevo</span></div><div class="box">Textos de C2c y C4, editables</div><div class="box">Botones: tour 360°, carta, Instagram, WiFi</div><div class="btn o">Vista previa</div></div>
-        <p>Pasar a estricto pide aceptar el aviso de riesgo (queda registrado con usuario y fecha). Las promociones no se activan aquí: las activas tú.</p>
+        <div class="dk"><div class="box">Logo · Nombre · Sector</div><div class="box">Enlace de reseñas de Google</div><div class="box">Umbral: solo 5 ★ / 4 y 5 ★</div><div class="box">Modo: flexible / estricto <span class="new">nuevo</span></div><div class="box">Textos de C2c y C4, editables</div><div class="box">Botones según sector: carta, pedir cita, reservar, tour 360°, Instagram, WiFi</div><div class="btn o">Vista previa</div></div>
+        <p>El sector carga textos y botones de partida: restaurante → carta; clínica → pedir cita; peluquería y estética → reservar; hotel → servicios y WiFi. Pasar a estricto pide aceptar el aviso de riesgo (queda registrado con usuario y fecha). Las promociones no se activan aquí: las activas tú.</p>
       </div>
       <div class="scr">
         <span class="code">N6 · Informes</span>
@@ -271,7 +271,7 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
       </div>
       <div class="scr">
         <span class="code">A3 · Alta guiada (en el local)</span>
-        <ul><li>1. Datos del negocio y del dueño.</li><li>2. Enlace de Google, umbral y <b>modo</b>. Si elige estricto, el dueño lee y acepta el aviso en tu tableta.</li><li>3. ¿Promociones? Sí/no, con el contrato de encargo firmado.</li><li>4. Puntos: escanear soportes del stock para asignarlos, o crear puntos para soportes que ya tenía.</li><li>5. Plan, cuota y fecha de primer cobro.</li><li>6. Usuarios: dueño y encargados reciben su enlace.</li></ul>
+        <ul><li>1. Datos del negocio, sector y dueño.</li><li>2. Enlace de Google, umbral y <b>modo</b>. Si elige estricto, el dueño lee y acepta el aviso en tu móvil.</li><li>3. ¿Promociones? Sí/no, con el contrato de encargo firmado.</li><li>4. Puntos: escanear pegatinas y tarjetas del stock para asignarlas; para los soportes QR que ya tenía, pegar encima una pegatina solo código.</li><li>4b. Tarifa de implantación según cantidades (calculadora privada).</li><li>5. Plan, cuota y fecha de primer cobro.</li><li>6. Usuarios: dueño y encargados reciben su enlace.</li></ul>
       </div>
       <div class="scr">
         <span class="code">A4 · Ficha del negocio</span>
@@ -284,11 +284,11 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
       </div>
       <div class="scr">
         <span class="code">A6 · Stock de soportes <span class="new">nuevo</span></span>
-        <ul><li>Generas lotes de códigos sin asignar (p. ej. 100) y descargas una hoja A4 con sus QR para imprimir en adhesivo.</li><li>Grabas cada chip NFC con su código y lo bloqueas.</li><li>En el alta, escaneas el soporte y lo vinculas a un punto.</li><li>Estados: en stock, asignado, retirado.</li></ul>
+        <ul><li>Generas lotes de códigos sin asignar (p. ej. 100) e imprimes hojas A4 en vinilo: <b>solo código</b> (3, 4 o 5 cm) o <b>diseño</b> (6,2×9, 8×8 o 9×13 cm) con nombre del negocio, color, texto y nombre del punto.</li><li>Grabas cada chip NFC con su código y lo bloqueas.</li><li>En el alta, escaneas el soporte y lo vinculas a un punto.</li><li>Estados: en stock, asignado, retirado.</li></ul>
       </div>
       <div class="scr">
         <span class="code">A7 · Ajustes</span>
-        <ul><li>Plantillas base de mensajes y promociones.</li><li>Textos legales, aviso de modo estricto y contrato de encargo (con versión).</li><li>Días de gracia: 5.</li><li>Conservación de contactos de valoraciones: 12 meses.</li><li>Límite diario de emails del hosting.</li><li>Planes y cuotas.</li></ul>
+        <ul><li>Plantillas base de mensajes y promociones.</li><li>Textos legales, aviso de modo estricto y contrato de encargo (con versión).</li><li>Días de gracia: 5.</li><li>Conservación de contactos de valoraciones: 12 meses.</li><li>Límite diario de emails del hosting.</li><li>Planes y cuotas: Básico 19 €, Pro 29 €, anual 12 €/mes.</li></ul>
       </div>
     </div>
   </div>
@@ -362,11 +362,12 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
   <div class="wrap">
     <h2>Riesgos que el diseño asume</h2>
     <div class="warns">
-      <div class="w" style="--c:#e5484d"><b>1. El modo estricto incumple las normas de Google</b><span>Google prohíbe «pedir reseñas de forma selectiva a clientes satisfechos». Si lo detecta puede borrar reseñas de la ficha. Por eso el dueño lo acepta por escrito y queda registrado.</span></div>
+      <div class="w" style="--c:#e5484d"><b>1. El modo estricto incumple las normas de Google</b><span>Google prohíbe «pedir reseñas de forma selectiva a clientes satisfechos». Si lo detecta puede borrar reseñas de la ficha. Por eso el dueño lo acepta por escrito y queda registrado. No aparece en la web pública: se explica en persona.</span></div>
       <div class="w"><b>2. «Hemos recibido tu reseña» puede engañar</b><span>El cliente puede creer que ha publicado una reseña pública. En estricto la pantalla dice «opinión» y nombra al negocio como destinatario.</span></div>
       <div class="w"><b>3. Promoción nunca a cambio de reseña</b><span>Las reseñas incentivadas también están prohibidas. C4 sale con cualquier nota y la promo no menciona Google.</span></div>
       <div class="w"><b>4. WhatsApp no es automático</b><span>Sin la API de pago de Meta solo se abre el chat con el texto escrito: ni imagen adjunta ni envío masivo, y tampoco avisos automáticos por WhatsApp.</span></div>
       <div class="w" style="--c:var(--adm)"><b>5. Datos de los clientes del negocio</b><span>El negocio es responsable y Movida 360 encargado: contrato de encargo antes de activar promociones, casilla sin marcar, prueba del permiso y baja en cada envío.</span></div>
+      <div class="w"><b>6. Logo de Google en las pegatinas</b><span>Los ejemplos del mercado usan la «G» de Google. Las pegatinas propias dicen «Déjanos tu reseña en Google» en texto, sin el logo.</span></div>
     </div>
   </div>
 </section>
@@ -381,8 +382,12 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
       <div class="q done"><b>Contactos</b><span>12 meses; los de promociones, hasta la baja.</span></div>
       <div class="q done"><b>Varios usuarios</b><span>Sí, con roles dueño y encargado.</span></div>
       <div class="q done"><b>Promociones</b><span>Opcionales, las activas tú tras hablarlo con el dueño.</span></div>
-      <div class="q open"><b>Nombre del producto</b><span>Tres propuestas en la respuesta del chat.</span></div>
-      <div class="q open"><b>Cuota e implantación</b><span>Propuesta en el chat. No se publica en ninguna web.</span></div>
+      <div class="q done"><b>Nombre</b><span>ReseñasMVD360 (en direcciones y archivos, sin eñe: resenasmvd360).</span></div>
+      <div class="q done"><b>Sectores</b><span>Cualquier negocio: plantillas por sector.</span></div>
+      <div class="q done"><b>Soportes</b><span>Reutilizar sus QR con pegatina solo código; pegatinas de diseño y tarjetas NFC nuevas. Sin tableta.</span></div>
+      <div class="q done"><b>Cuotas</b><span>Básico 19 €/mes, Pro 29 €/mes, anual 12 €/mes (sin IVA).</span></div>
+      <div class="q done"><b>Implantación</b><span>Según cantidad de pegatinas y tarjetas más tu tiempo (calculadora).</span></div>
+      <div class="q open"><b>Anual de 12 €/mes</b><span>¿Solo Básico, o también Pro? ¿Se publican los precios en la web?</span></div>
       <div class="q open"><b>WhatsApp de pago</b><span>Más adelante, como extra, si los clientes lo piden.</span></div>
     </div>
     <p class="note" style="margin-top:18px">Los nombres de negocios, teléfonos y cifras de las maquetas son de ejemplo.</p>
