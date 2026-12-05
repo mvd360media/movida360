@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Estructura UX Reseñas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,24 +87,40 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
 .q b{display:block}
 .q span{color:var(--soft);font-size:14px}
 .note{font-size:14px;color:var(--soft)}
+</style><style>
+.fork{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:820px){.fork{grid-template-columns:1fr}}
+.tick{display:flex;gap:6px;align-items:flex-start;font-size:11px;color:#556}
+.tick i{flex:none;width:12px;height:12px;border:1.5px solid #9aa5b3;border-radius:3px;margin-top:1px}
+.seg{display:flex;border:1px solid #cfd6df;border-radius:999px;overflow:hidden;font-size:11px;font-weight:800}
+.seg span{flex:1;text-align:center;padding:4px}.seg .on{background:#18202c;color:#fff}
+.qr{width:64px;height:64px;margin:0 auto;background:repeating-conic-gradient(#18202c 0 25%,#fff 0 50%) 0 0/16px 16px;border:4px solid #fff;outline:1px solid #cfd6df}
+.warns{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:16px}
+.w{background:var(--panel);border-radius:14px;padding:14px 16px;border-left:6px solid var(--c,var(--hold))}
+.w b{display:block}.w span{color:var(--soft);font-size:14px;display:block;margin-top:4px}
+.q.done{border-color:#2fb67c66}.q.done b::before{content:"Decidido · ";color:var(--ok)}
+.q.open b::before{content:"Pendiente · ";color:var(--hold)}
+.new{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;color:var(--ok)}
 </style>
-
+</head>
+<body>
 <header class="band hero">
   <div class="wrap">
     <h1>Estructura UX de la herramienta de reseñas</h1>
-    <p class="lead">Tres personas, un mismo enlace corto. El cliente final no entra en ninguna cuenta, el negocio gestiona desde el móvil y tú das de alta, cobras y das soporte. Cada pantalla de abajo es una propuesta para revisar antes de crear la base de datos.</p>
+    <p class="lead">Versión 2, con tus decisiones del 5 de diciembre: modo flexible o estricto por negocio, promociones con permiso, 5 días de gracia, contactos 12 meses y varios usuarios por negocio. Los cambios respecto a la versión 1 llevan la marca <span class="new" style="margin:0">nuevo</span>.</p>
 
     <div class="route" aria-label="Recorrido de un toque">
-      <div class="st" style="--c:var(--soft)"><div class="dot"></div><span class="who">Físico</span><b>Soporte, tarjeta o QR</b><span class="t">Uno por punto: mostrador, mesa 4, camarera Ana</span></div>
-      <div class="st" style="--c:var(--soft)"><div class="dot"></div><span class="who">Enlace</span><b>movida360.eu/r/plaza-m4</b><span class="t">Se graba una vez; el destino se cambia desde el panel</span></div>
-      <div class="st" style="--c:var(--m)"><div class="dot"></div><span class="who">Cliente final</span><b>Página del negocio</b><span class="t">Valora de 1 a 5 ★ y ve tour 360°, carta, Instagram</span></div>
-      <div class="st" style="--c:var(--hold)"><div class="dot"></div><span class="who">Negocio</span><b>Aviso y bandeja</b><span class="t">Las notas bajas le llegan al momento para resolverlas</span></div>
-      <div class="st" style="--c:var(--hold)"><div class="dot"></div><span class="who">Negocio</span><b>Informe mensual</b><span class="t">Escaneos por punto, reseñas y nota media</span></div>
-      <div class="st" style="--c:var(--adm)"><div class="dot"></div><span class="who">Tú</span><b>Admin</b><span class="t">Altas, cobros, suspensiones y soporte</span></div>
+      <div class="st" style="--c:var(--soft)"><div class="dot"></div><span class="who">Físico</span><b>Pegatina, tarjeta o QR</b><span class="t">Uno por punto: mostrador, mesa 4, camarera Ana. El chip NFC se bloquea tras grabarlo</span></div>
+      <div class="st" style="--c:var(--soft)"><div class="dot"></div><span class="who">Enlace</span><b>movida360.eu/r/k7x2</b><span class="t">Se graba una vez; el destino se cambia desde el panel</span></div>
+      <div class="st" style="--c:var(--m)"><div class="dot"></div><span class="who">Cliente final</span><b>Página del negocio</b><span class="t">Valora de 1 a 5 ★ y, si el negocio lo activa, acepta o no recibir una promo</span></div>
+      <div class="st" style="--c:var(--hold)"><div class="dot"></div><span class="who">Negocio</span><b>Aviso y bandeja</b><span class="t">Cada usuario elige cómo le llegan los avisos de notas bajas</span></div>
+      <div class="st" style="--c:var(--hold)"><div class="dot"></div><span class="who">Negocio</span><b>Promociones</b><span class="t">Plantillas y envío a quien dio permiso. Motivo para volver al panel</span></div>
+      <div class="st" style="--c:var(--adm)"><div class="dot"></div><span class="who">Tú</span><b>Admin</b><span class="t">Altas, stock de soportes, cobros, suspensiones y soporte</span></div>
     </div>
     <div class="fork">
-      <div class="fk" style="--c:var(--ok)"><b>Nota igual o superior al umbral</b><span>Gracias, comentario copiado y botón grande a Google.</span></div>
-      <div class="fk" style="--c:var(--hold)"><b>Nota por debajo del umbral</b><span>Pide contacto y avisa al dueño. Google sigue disponible con un enlace discreto.</span></div>
+      <div class="fk" style="--c:var(--ok)"><b>Nota igual o superior al umbral</b><span>Ambos modos: gracias, comentario copiado y botón grande a Google.</span></div>
+      <div class="fk" style="--c:var(--hold)"><b>Nota baja · modo flexible</b><span>Pide contacto, avisa al dueño y deja un enlace discreto a Google.</span></div>
+      <div class="fk" style="--c:#e5484d"><b>Nota baja · modo estricto</b><span>Sin enlace a Google. Pide WhatsApp y/o email y confirma que el negocio la ha recibido.</span></div>
     </div>
   </div>
 </header>
@@ -110,11 +131,12 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
     <div class="rolehead">
       <div>
         <h2>Cliente final: segundos, sin cuenta</h2>
-        <p class="lead">Llega desde un soporte, una tarjeta o un QR con el móvil en la mano. Todo tiene que poder hacerse con el pulgar y en menos de 30 segundos.</p>
+        <p class="lead">Llega con su propio móvil desde una pegatina, una tarjeta o un QR. Todo se hace con el pulgar y en menos de 30 segundos. Cada escaneo es una sesión independiente: diez personas a la vez no se molestan entre sí.</p>
       </div>
       <div class="facts">
         <div class="fact"><b>Sin registro</b>No crea cuenta ni instala nada</div>
-        <div class="fact"><b>Datos mínimos</b>Solo pide contacto si la nota es baja</div>
+        <div class="fact"><b>Contacto opcional</b>Se anima a dejarlo, pero se puede enviar sin él</div>
+        <div class="fact"><b>Promo con permiso</b>Casilla aparte, sin marcar, con cualquier nota</div>
         <div class="fact"><b>Siempre funciona</b>Si el negocio está suspendido, va directo a Google</div>
       </div>
     </div>
@@ -125,23 +147,42 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
         <p>La valoración es lo primero. Los botones extra los elige el negocio y solo aparecen si los rellena.</p>
       </div>
       <div class="scr">
-        <span class="code">C2a · Nota alta</span>
+        <span class="code">C2a · Nota alta (ambos modos)</span>
         <div class="ph"><span class="brand">RESTAURANTE LA PLAZA</span><b style="font-size:15px;text-align:center">¡Muchas gracias!</b><p style="text-align:center;color:#556">Hemos copiado tu comentario. En Google solo tienes que pegarlo.</p><div class="btn g">Publicar mi reseña en Google</div><span class="small" style="text-align:center">Copiar otra vez mi comentario</span></div>
-        <p>Se registra el toque en «Publicar en Google». Google no confirma si la reseña se publicó.</p>
+        <p>Se registra el toque en «Publicar en Google». Google no confirma si la reseña se publicó. Si el negocio tiene promociones, después sale C4.</p>
       </div>
       <div class="scr">
-        <span class="code">C2b · Nota baja</span>
-        <div class="ph"><span class="brand">RESTAURANTE LA PLAZA</span><b style="font-size:15px;text-align:center">Gracias por contárnoslo</b><div class="box">Teléfono o email</div><div class="btn">Enviar</div><span class="small">Usaremos tu contacto solo para responder. Responsable: Restaurante La Plaza. Más información</span><span class="small" style="text-align:center">¿Prefieres opinar en público? Escríbela en Google</span></div>
-        <p>Se guarda en el servidor y el dueño recibe un aviso. El aviso legal enlaza a la política de privacidad.</p>
+        <span class="code">C2b · Nota baja, flexible</span>
+        <div class="ph"><span class="brand">RESTAURANTE LA PLAZA</span><b style="font-size:15px;text-align:center">Gracias por contárnoslo</b><div class="box">WhatsApp o email (opcional)</div><div class="btn">Enviar</div><span class="small">Usaremos tu contacto solo para responder. Responsable: Restaurante La Plaza. Más información</span><span class="small" style="text-align:center">¿Prefieres opinar en público? Escríbela en Google</span></div>
+        <p>Igual que la versión 1. Se guarda en el servidor y el dueño recibe un aviso.</p>
+      </div>
+      <div class="scr">
+        <span class="code">C2c · Nota baja, estricto <span class="new">nuevo</span></span>
+        <div class="ph"><span class="brand">RESTAURANTE LA PLAZA</span><b style="font-size:14px;text-align:center">Sentimos que no haya sido perfecto</b><p style="color:#556;margin:0">Queremos arreglarlo contigo. Déjanos cómo contactarte y te escribimos personalmente.</p><div class="seg"><span class="on">WhatsApp</span><span>Email</span><span>Los dos</span></div><div class="box">600 000 000</div><div class="btn">Enviar a La Plaza</div><span class="small">Solo para responderte. Responsable: Restaurante La Plaza. Más información</span></div>
+        <p>Sin enlace a Google. Pantalla final: «La Plaza ha recibido tu opinión y te contactará». Uso «opinión», no «reseña»: ver aviso 2 abajo.</p>
+      </div>
+      <div class="scr">
+        <span class="code">C4 · Permiso de promoción <span class="new">nuevo</span></span>
+        <div class="ph"><span class="brand">RESTAURANTE LA PLAZA</span><b style="font-size:14px;text-align:center">¿Te guardamos una sorpresa para tu próxima visita?</b><div class="tick"><i></i><span>Sí, quiero recibir promociones de Restaurante La Plaza</span></div><div class="seg"><span class="on">WhatsApp</span><span>Email</span></div><div class="box">Tu WhatsApp</div><div class="btn">Guardar</div><span class="small" style="text-align:center">No, gracias</span><span class="small">Puedes darte de baja en cualquier envío. Más información</span></div>
+        <ul><li>Solo si el negocio tiene promociones activadas.</li><li>Sale con cualquier nota, después de valorar, nunca antes ni a cambio de la reseña.</li><li>Si ya dejó contacto en C2b/C2c, se rellena solo.</li></ul>
       </div>
       <div class="scr">
         <span class="code">C3 · Estados especiales</span>
         <ul>
           <li><b>Negocio suspendido o de baja:</b> el enlace salta directo a su ficha de Google, sin página.</li>
-          <li><b>Punto desactivado:</b> la página del negocio sin datos de ese punto.</li>
-          <li><b>Código inexistente:</b> «Este enlace no existe» y enlace a movida360.eu.</li>
-          <li><b>Modo mostrador:</b> tras dar las gracias vuelve sola al inicio para el siguiente cliente.</li>
+          <li><b>Punto pausado:</b> la página del negocio, sin contar ese punto.</li>
+          <li><b>Código inexistente</b> <span class="new">nuevo</span>: página propia «Este enlace no está activo», con aviso al cliente de que no es culpa suya y botón a la página de la herramienta («¿Tienes un negocio?»). Tú ves el código en una alerta del admin.</li>
+          <li><b>Soporte en stock sin asignar</b> <span class="new">nuevo</span>: la misma página, con «Este soporte aún no está activado».</li>
         </ul>
+      </div>
+      <div class="scr">
+        <span class="code">C5 · Modo mostrador (tableta) <span class="new">nuevo</span></span>
+        <div class="ph"><span class="brand">RESTAURANTE LA PLAZA · MOSTRADOR</span><b style="font-size:14px;text-align:center">¡Gracias! Para publicarla en Google, escanea con tu móvil</b><div class="qr"></div><span class="small" style="text-align:center">Vuelve al inicio en 20 s · Siguiente cliente</span></div>
+        <ul><li>Solo cuando el negocio pone una tableta propia. Uno a la vez; se borra todo al volver al inicio.</li><li>Con nota alta no abre Google en la tableta: publicaría con la cuenta del negocio. Enseña un QR para el móvil del cliente.</li></ul>
+      </div>
+      <div class="scr">
+        <span class="code">C6 · Baja de promociones <span class="new">nuevo</span></span>
+        <ul><li>Enlace en cada email y texto «Responde BAJA» en cada WhatsApp.</li><li>Un toque: «Ya no recibirás promociones de La Plaza». Sin pedir motivo ni iniciar sesión.</li><li>La baja queda registrada con fecha y el contacto sale de la lista al momento.</li></ul>
       </div>
     </div>
   </div>
@@ -153,42 +194,51 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
     <div class="rolehead">
       <div>
         <h2>Negocio: el panel en el móvil</h2>
-        <p class="lead">El dueño entra pocas veces y con prisa. La pantalla de inicio responde a «¿tengo algo pendiente?» y «¿está funcionando?». Todo lo demás está a un toque.</p>
+        <p class="lead">El dueño y sus encargados entran con prisa. Inicio responde a «¿tengo algo pendiente?» y «¿está funcionando?». Las promociones dan el motivo para volver cada semana.</p>
       </div>
       <div class="facts">
-        <div class="fact"><b>Acceso sin contraseña</b>Escribe su email y recibe un enlace de entrada</div>
-        <div class="fact"><b>Avisos</b>Email al momento con cada nota baja</div>
-        <div class="fact"><b>Primero el móvil</b>Menú inferior: Inicio, Bandeja, Puntos, Página, Más</div>
+        <div class="fact"><b>Varios usuarios</b>Dueño y encargados, cada uno con su email <span class="new">nuevo</span></div>
+        <div class="fact"><b>Avisos a elegir</b>Cada usuario: email, notificación en el móvil o ninguno <span class="new">nuevo</span></div>
+        <div class="fact"><b>Primero el móvil</b>Menú inferior: Inicio, Bandeja, Promos, Puntos, Más</div>
       </div>
     </div>
     <div class="screens">
       <div class="scr">
         <span class="code">N1 · Inicio</span>
-        <div class="dk"><span class="brand">LA PLAZA · DICIEMBRE</span><div class="row"><div class="kpi"><b>412</b>escaneos</div><div class="kpi"><b>4,6 ★</b>media</div><div class="kpi"><b>2</b>pendientes</div></div><div class="li"><span>★★☆☆☆ «Tardaron mucho»</span><span class="chip c-hold">Pendiente</span></div><div class="li"><span>★★★☆☆ «Música alta»</span><span class="chip c-hold">Pendiente</span></div><span class="small">Mejor punto: Mesa 4 · 96 escaneos</span></div>
-        <p>Pendientes arriba y resumen del mes. Si no hay nada pendiente, un mensaje de «Todo al día».</p>
+        <div class="dk"><span class="brand">LA PLAZA · DICIEMBRE</span><div class="row"><div class="kpi"><b>412</b>escaneos</div><div class="kpi"><b>4,6 ★</b>media</div><div class="kpi"><b>2</b>pendientes</div></div><div class="li"><span>★★☆☆☆ «Tardaron mucho»</span><span class="chip c-hold">Pendiente</span></div><div class="li"><span>★★★☆☆ «Música alta»</span><span class="chip c-hold">Pendiente</span></div><div class="li"><span>38 clientes aceptan promos</span><span class="chip c-ok">Promos</span></div><span class="small">Mejor punto: Mesa 4 · 96 escaneos</span></div>
+        <p>Pendientes arriba, resumen del mes y tamaño de la lista de promociones. Sin pendientes: «Todo al día».</p>
       </div>
       <div class="scr">
         <span class="code">N2 · Bandeja</span>
-        <div class="dk"><div class="row"><span class="chip c-hold">Pendientes</span><span class="chip c-adm">Contactadas</span><span class="chip c-ok">Resueltas</span></div><b>★★☆☆☆ · hace 2 h · Mesa 4</b><span>«Tardaron mucho en traer los postres»</span><span class="small">Contacto: 600 123 456</span><div class="row"><span class="btn">WhatsApp</span><span class="btn o">Invitar a Google</span></div><div class="row"><span class="btn o">Resuelta</span><span class="btn o">Nota interna</span></div></div>
-        <ul><li>Mensajes ya escritos que se pueden editar antes de enviar.</li><li>Estados: pendiente → contactada → resuelta o archivada.</li></ul>
+        <div class="dk"><div class="row"><span class="chip c-hold">Pendientes</span><span class="chip c-adm">Contactadas</span><span class="chip c-ok">Resueltas</span></div><b>★★☆☆☆ · hace 2 h · Mesa 4</b><span>«Tardaron mucho en traer los postres»</span><span class="small">WhatsApp: 600 000 000 · acepta promos</span><div class="row"><span class="btn">Responder</span><span class="btn o">Pedir reseña</span></div><div class="row"><span class="btn o">Resuelta</span><span class="btn o">Nota interna</span></div><span class="small">Atendida por: Laura (encargada)</span></div>
+        <ul><li>«Responder» abre WhatsApp o email con un texto ya escrito y editable.</li><li>«Pedir reseña» (antes «Invitar a Google»): tras resolver, abre un mensaje que pide opinar en Google, sin nada a cambio. Solo aparece en estado «resuelta».</li><li>Se registra qué usuario atendió cada valoración.</li></ul>
       </div>
       <div class="scr">
-        <span class="code">N3 · Puntos</span>
-        <div class="dk"><div class="li"><span>Mostrador</span><span>188</span></div><div class="li"><span>Mesa 4</span><span>96</span></div><div class="li"><span>Camarera Ana</span><span>71</span></div><div class="li"><span>Tarjeta reparto</span><span>57</span></div><div class="btn">+ Añadir punto</div><span class="small">Cada punto: QR en PNG, grabar NFC, copiar enlace, pausar</span></div>
-        <p>Un código por soporte o persona. Sirve para saber qué funciona y para reutilizar soportes que ya tiene.</p>
+        <span class="code">N3 · Promociones <span class="new">nuevo</span></span>
+        <div class="dk"><span class="brand">PROMOS · 38 CONTACTOS</span><div class="li"><span>Postre gratis próxima visita</span><span class="chip c-ok">Plantilla</span></div><div class="li"><span>Menú de Navidad −10 %</span><span class="chip c-ok">Plantilla</span></div><div class="row"><span class="btn">Enviar promo</span><span class="btn o">+ Plantilla</span></div><span class="small">Email: 31 · WhatsApp: 7 · Bajas este mes: 1</span></div>
+        <ul><li>Plantilla: texto, imagen opcional y caducidad.</li><li><b>Email:</b> envío a todos con un toque, con imagen y enlace de baja, en tandas para respetar el límite diario del hosting.</li><li><b>WhatsApp:</b> lista de «enviar uno a uno»; cada toque abre el chat con el texto puesto. La imagen se adjunta a mano.</li><li>Historial: qué se envió, a cuántos y cuándo.</li></ul>
       </div>
       <div class="scr">
-        <span class="code">N4 · Mi página</span>
-        <div class="dk"><div class="box">Logo · Nombre</div><div class="box">Enlace de reseñas de Google</div><div class="box">Umbral: solo 5 ★ / 4 y 5 ★</div><div class="box">Botones: tour 360°, carta, Instagram, WhatsApp, WiFi</div><div class="btn o">Vista previa</div></div>
-        <p>Lo que ve el cliente, editable con vista previa. El tour 360° es un enlace de Google Maps o Street View.</p>
+        <span class="code">N4 · Puntos</span>
+        <div class="dk"><div class="li"><span>Mostrador</span><span>188</span></div><div class="li"><span>Mesa 4</span><span>96</span></div><div class="li"><span>Camarera Ana</span><span>71</span></div><div class="li"><span>Tarjeta reparto</span><span>57</span></div><div class="btn">+ Añadir punto</div><span class="small">Cada punto: QR en PNG, copiar enlace, pausar</span></div>
+        <p>Un código por soporte o persona. El encargado puede pausar; solo el dueño borra.</p>
       </div>
       <div class="scr">
-        <span class="code">N5 · Informes</span>
-        <ul><li>Mes actual y meses anteriores: escaneos, valoraciones, nota media, toques a Google y notas bajas resueltas.</li><li>Comparativa por punto.</li><li>Email automático el día 1 con el resumen del mes.</li><li>Descarga en CSV.</li></ul>
+        <span class="code">N5 · Mi página</span>
+        <div class="dk"><div class="box">Logo · Nombre</div><div class="box">Enlace de reseñas de Google</div><div class="box">Umbral: solo 5 ★ / 4 y 5 ★</div><div class="box">Modo: flexible / estricto <span class="new">nuevo</span></div><div class="box">Textos de C2c y C4, editables</div><div class="box">Botones: tour 360°, carta, Instagram, WiFi</div><div class="btn o">Vista previa</div></div>
+        <p>Pasar a estricto pide aceptar el aviso de riesgo (queda registrado con usuario y fecha). Las promociones no se activan aquí: las activas tú.</p>
       </div>
       <div class="scr">
-        <span class="code">N6 · Más (cuenta)</span>
-        <ul><li>Plan y estado: prueba, activo, pago pendiente.</li><li>A quién avisar: emails que reciben las notas bajas.</li><li>Datos de facturación.</li><li>Ayuda: WhatsApp de Movida 360.</li><li>Darse de baja, con la explicación de qué pasa con sus soportes.</li></ul>
+        <span class="code">N6 · Informes</span>
+        <ul><li>Por mes: escaneos, valoraciones, nota media, toques a Google, notas bajas resueltas, altas y bajas en promociones.</li><li>Comparativa por punto y por usuario que atiende.</li><li>Email el día 1 con el resumen del mes.</li><li>Descarga en CSV.</li></ul>
+      </div>
+      <div class="scr">
+        <span class="code">N7 · Más (cuenta)</span>
+        <ul><li><b>Usuarios</b> <span class="new">nuevo</span>: invitar por email, rol dueño o encargado, quitar acceso.</li><li><b>Mis avisos</b> <span class="new">nuevo</span>: email al momento, notificación en el móvil (instalando el panel en la pantalla de inicio) o resumen diario.</li><li>Plan y estado: prueba, activo, pago pendiente.</li><li>Datos de facturación y contrato de encargo del tratamiento.</li><li>Ayuda: WhatsApp de Movida 360.</li><li>Darse de baja, con qué pasa con sus soportes y sus contactos.</li></ul>
+      </div>
+      <div class="scr">
+        <span class="code">Roles <span class="new">nuevo</span></span>
+        <ul><li><b>Dueño:</b> todo, incluidos usuarios, modo, plan y baja.</li><li><b>Encargado:</b> bandeja, promociones, puntos (sin borrar) e informes.</li><li>Sin límite de usuarios; cada uno entra con su propio enlace por email.</li></ul>
       </div>
     </div>
   </div>
@@ -200,42 +250,45 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
     <div class="rolehead">
       <div>
         <h2>Administrador (tú): escritorio y control</h2>
-        <p class="lead">Tu panel sirve para tres cosas: dar de alta un negocio en el propio local en 10 minutos, saber quién debe y quién está a punto de irse, y poder ver lo mismo que ve el cliente cuando te pide ayuda.</p>
+        <p class="lead">Alta en el local en 10 minutos con soportes que ya llevas en la furgoneta, saber quién debe y quién está a punto de irse, y ver lo mismo que el cliente cuando pide ayuda.</p>
       </div>
       <div class="facts">
-        <div class="fact"><b>Cobro manual al inicio</b>Marcas «pagado» cada mes; Stripe más adelante</div>
-        <div class="fact"><b>Alertas de baja</b>Negocios sin escaneos en 14 días</div>
-        <div class="fact"><b>Entrar como el negocio</b>Ver su panel para dar soporte, queda registrado</div>
+        <div class="fact"><b>Cobro manual al inicio</b>Marcas «pagado»; suspensión automática al 6.º día</div>
+        <div class="fact"><b>Stock de soportes</b>Pegatinas ya impresas con código, se asignan en el alta <span class="new">nuevo</span></div>
+        <div class="fact"><b>Entrar como el negocio</b>Para soporte, queda registrado</div>
       </div>
     </div>
     <div class="screens">
       <div class="scr">
         <span class="code">A1 · Resumen</span>
-        <div class="dk"><span class="brand">MOVIDA 360 · ADMIN</span><div class="row"><div class="kpi"><b>23</b>activos</div><div class="kpi"><b>4</b>en prueba</div><div class="kpi"><b>2</b>impago</div></div><div class="li"><span>Bar Ruzafa: sin escaneos 16 días</span><span class="chip c-red">Riesgo</span></div><div class="li"><span>Clínica Sur: 3 notas sin atender</span><span class="chip c-hold">Aviso</span></div><div class="li"><span>Prueba de Café Mar acaba en 3 días</span><span class="chip c-adm">Cobro</span></div></div>
-        <p>Cuotas activas al mes, alertas y tareas de hoy. Las cifras de la maqueta son de ejemplo.</p>
+        <div class="dk"><span class="brand">MOVIDA 360 · ADMIN</span><div class="row"><div class="kpi"><b>23</b>activos</div><div class="kpi"><b>4</b>en prueba</div><div class="kpi"><b>2</b>impago</div></div><div class="li"><span>Bar Ruzafa: impago día 4 de 5</span><span class="chip c-red">Suspende</span></div><div class="li"><span>Clínica Sur: 3 notas sin atender</span><span class="chip c-hold">Aviso</span></div><div class="li"><span>Código r/zz91 escaneado: no existe</span><span class="chip c-adm">Revisar</span></div></div>
+        <p>Cuotas activas, alertas y tareas de hoy. Cifras de ejemplo.</p>
       </div>
       <div class="scr">
         <span class="code">A2 · Negocios</span>
-        <div class="dk"><div class="box">Buscar negocio…</div><div class="li"><span>La Plaza</span><span class="chip c-ok">Activo</span></div><div class="li"><span>Café Mar</span><span class="chip c-adm">Prueba</span></div><div class="li"><span>Bar Ruzafa</span><span class="chip c-hold">Impago</span></div><div class="li"><span>Gym Torrent</span><span class="chip c-red">Suspendido</span></div><div class="btn">+ Nuevo negocio</div></div>
-        <p>Filtros por estado, población y fecha de alta.</p>
+        <div class="dk"><div class="box">Buscar negocio…</div><div class="li"><span>La Plaza</span><span class="chip c-ok">Activo · estricto</span></div><div class="li"><span>Café Mar</span><span class="chip c-adm">Prueba</span></div><div class="li"><span>Bar Ruzafa</span><span class="chip c-hold">Impago</span></div><div class="li"><span>Gym Torrent</span><span class="chip c-red">Suspendido</span></div><div class="btn">+ Nuevo negocio</div></div>
+        <p>Filtros por estado, modo, promociones activas, población y fecha de alta.</p>
       </div>
       <div class="scr">
         <span class="code">A3 · Alta guiada (en el local)</span>
-        <ul><li>1. Datos del negocio y del contacto.</li><li>2. Enlace de Google y umbral.</li><li>3. Puntos: soportes nuevos y soportes que ya tenía.</li><li>4. Grabar NFC y descargar QR de cada punto.</li><li>5. Plan, cuota y fecha de primer cobro.</li><li>6. Enviar el enlace de acceso al dueño.</li></ul>
-        <p>En el paso 3, una nota recuerda comprobar con NFC Tools si el soporte antiguo se puede regrabar.</p>
+        <ul><li>1. Datos del negocio y del dueño.</li><li>2. Enlace de Google, umbral y <b>modo</b>. Si elige estricto, el dueño lee y acepta el aviso en tu tableta.</li><li>3. ¿Promociones? Sí/no, con el contrato de encargo firmado.</li><li>4. Puntos: escanear soportes del stock para asignarlos, o crear puntos para soportes que ya tenía.</li><li>5. Plan, cuota y fecha de primer cobro.</li><li>6. Usuarios: dueño y encargados reciben su enlace.</li></ul>
       </div>
       <div class="scr">
         <span class="code">A4 · Ficha del negocio</span>
-        <ul><li>Datos, plan, cuota, historial de pagos y notas.</li><li>Sus puntos y estadísticas.</li><li>Botones: entrar como el negocio, reenviar acceso, suspender, reactivar, dar de baja.</li><li>Registro de cambios: quién cambió qué y cuándo.</li></ul>
+        <ul><li>Datos, plan, cuota, modo, promociones, pagos y notas.</li><li>Puntos, usuarios y estadísticas.</li><li>Aceptaciones registradas: aviso de modo estricto y contrato de encargo.</li><li>Botones: entrar como el negocio, reenviar acceso, suspender, reactivar, dar de baja.</li><li>Registro de cambios.</li></ul>
       </div>
       <div class="scr">
         <span class="code">A5 · Cobros del mes</span>
-        <div class="dk"><div class="li"><span>La Plaza</span><span class="chip c-ok">Pagado</span></div><div class="li"><span>Bar Ruzafa</span><span class="chip c-hold">Pendiente 8 días</span></div><div class="li"><span>Café Mar</span><span class="chip c-adm">Prueba</span></div><div class="row"><span class="btn o">Marcar pagado</span><span class="btn o">Recordatorio</span></div></div>
-        <p>La factura la sigues haciendo con tu programa de siempre; aquí solo se controla el estado.</p>
+        <div class="dk"><div class="li"><span>La Plaza</span><span class="chip c-ok">Pagado</span></div><div class="li"><span>Bar Ruzafa</span><span class="chip c-hold">Día 4 de 5</span></div><div class="li"><span>Café Mar</span><span class="chip c-adm">Prueba</span></div><div class="row"><span class="btn o">Marcar pagado</span><span class="btn o">Recordatorio</span></div></div>
+        <p>La factura sigue saliendo de tu programa. Días 1, 3 y 5: aviso automático al dueño. Día 6: suspendido.</p>
       </div>
       <div class="scr">
-        <span class="code">A6 · Ajustes</span>
-        <ul><li>Plantillas de mensajes (WhatsApp y email).</li><li>Texto legal y política de privacidad.</li><li>Días de gracia por impago.</li><li>Planes y cuotas.</li></ul>
+        <span class="code">A6 · Stock de soportes <span class="new">nuevo</span></span>
+        <ul><li>Generas lotes de códigos sin asignar (p. ej. 100) y descargas una hoja A4 con sus QR para imprimir en adhesivo.</li><li>Grabas cada chip NFC con su código y lo bloqueas.</li><li>En el alta, escaneas el soporte y lo vinculas a un punto.</li><li>Estados: en stock, asignado, retirado.</li></ul>
+      </div>
+      <div class="scr">
+        <span class="code">A7 · Ajustes</span>
+        <ul><li>Plantillas base de mensajes y promociones.</li><li>Textos legales, aviso de modo estricto y contrato de encargo (con versión).</li><li>Días de gracia: 5.</li><li>Conservación de contactos de valoraciones: 12 meses.</li><li>Límite diario de emails del hosting.</li><li>Planes y cuotas.</li></ul>
       </div>
     </div>
   </div>
@@ -248,10 +301,10 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
     <p class="lead">El soporte físico nunca deja de funcionar: lo único que se apaga al dejar de pagar es el panel.</p>
     <div class="life">
       <div class="lf" style="--c:var(--adm)"><b>Prueba</b><span>Primer mes incluido con la implantación. Todo activo.</span></div>
-      <div class="lf" style="--c:var(--ok)"><b>Activo</b><span>Paga su cuota. Panel, avisos e informes.</span></div>
-      <div class="lf" style="--c:var(--hold)"><b>Impago</b><span>Días de gracia con aviso en su panel y recordatorio tuyo. Todo sigue funcionando.</span></div>
-      <div class="lf" style="--c:#e5484d"><b>Suspendido</b><span>Los enlaces van directos a su ficha de Google. Sin panel ni bandeja. Se reactiva al pagar.</span></div>
-      <div class="lf" style="--c:var(--soft)"><b>Baja</b><span>Se borran las valoraciones con contacto. Los enlaces siguen yendo a su Google un tiempo.</span></div>
+      <div class="lf" style="--c:var(--ok)"><b>Activo</b><span>Paga su cuota. Panel, avisos, promociones e informes.</span></div>
+      <div class="lf" style="--c:var(--hold)"><b>Impago · 5 días</b><span>Aviso en el panel y recordatorios los días 1, 3 y 5. Todo sigue funcionando.</span></div>
+      <div class="lf" style="--c:#e5484d"><b>Suspendido · día 6</b><span>Enlaces directos a su Google. Sin panel, bandeja ni promos. Los datos se conservan. Se reactiva al pagar.</span></div>
+      <div class="lf" style="--c:var(--soft)"><b>Baja</b><span>Se le entrega en CSV su lista de promociones y se borran sus contactos en 30 días. Los enlaces siguen yendo a su Google.</span></div>
     </div>
   </div>
 </section>
@@ -264,10 +317,21 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
       <div class="scroll"><table>
         <thead><tr><th>Dirección</th><th>Quién</th><th>Qué</th></tr></thead>
         <tbody>
-          <tr><td><code>movida360.eu/r/plaza-m4</code></td><td>Cliente final</td><td>Página del negocio desde un punto</td></tr>
+          <tr><td><code>movida360.eu/r/k7x2</code></td><td>Cliente final</td><td>Página del negocio desde un punto</td></tr>
+          <tr><td><code>movida360.eu/r/baja/…</code></td><td>Cliente final</td><td>Baja de promociones con un toque</td></tr>
           <tr><td><code>movida360.eu/app/</code></td><td>Negocio</td><td>Acceso por email y panel</td></tr>
           <tr><td><code>movida360.eu/app/admin/</code></td><td>Tú</td><td>Administración</td></tr>
-          <tr><td><code>movida360.eu/herramientas/resenas/</code></td><td>Público</td><td>Página de la herramienta gratuita, que capta clientes</td></tr>
+          <tr><td><code>movida360.eu/herramientas/resenas/</code></td><td>Público</td><td>Herramienta gratuita que capta clientes; destino del botón de códigos inexistentes</td></tr>
+        </tbody>
+      </table></div>
+      <h2 style="margin-top:28px">Cuánto se guarda cada dato</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Dato</th><th>Plazo</th></tr></thead>
+        <tbody>
+          <tr><td>Contacto de una valoración</td><td>12 meses; después se borra el contacto y queda la nota anónima</td></tr>
+          <tr><td>Contacto con permiso de promos</td><td>Hasta que se dé de baja o el negocio se vaya</td></tr>
+          <tr><td>Prueba del permiso y de la baja</td><td>Mientras dure el permiso y un margen legal después</td></tr>
+          <tr><td>Escaneos</td><td>Sin datos personales; se agregan por mes</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -276,30 +340,53 @@ td code{color:#f0a6cb;overflow-wrap:anywhere}
       <div class="scroll"><table>
         <thead><tr><th>Tabla</th><th>Contenido</th></tr></thead>
         <tbody>
-          <tr><td><code>negocios</code></td><td>Datos, página, umbral, plan, estado</td></tr>
-          <tr><td><code>usuarios</code></td><td>Emails con acceso a cada negocio y tu cuenta de admin</td></tr>
-          <tr><td><code>puntos</code></td><td>Código corto, nombre, activo o pausado</td></tr>
+          <tr><td><code>negocios</code></td><td>Datos, página, umbral, modo, promos activas, plan, estado, aceptación del aviso de estricto</td></tr>
+          <tr><td><code>usuarios</code></td><td>Email, negocio, rol, preferencia de avisos; tu cuenta de admin</td></tr>
+          <tr><td><code>puntos</code></td><td>Código corto, negocio (vacío si está en stock), nombre, estado</td></tr>
           <tr><td><code>visitas</code></td><td>Escaneo por punto y fecha, sin datos personales</td></tr>
-          <tr><td><code>valoraciones</code></td><td>Estrellas, comentario, contacto, estado, notas</td></tr>
+          <tr><td><code>valoraciones</code></td><td>Estrellas, comentario, contacto, estado, quién atendió, notas</td></tr>
+          <tr><td><code>contactos_promo</code></td><td>Contacto, medio, texto aceptado, fecha, punto de origen, fecha de baja</td></tr>
+          <tr><td><code>plantillas</code></td><td>Texto, imagen, caducidad</td></tr>
+          <tr><td><code>envios</code></td><td>Plantilla, medio, destinatarios, fecha, usuario</td></tr>
           <tr><td><code>pagos</code></td><td>Mes, importe, estado</td></tr>
-          <tr><td><code>registro</code></td><td>Cambios y accesos de soporte</td></tr>
+          <tr><td><code>aceptaciones</code></td><td>Aviso de estricto y contrato de encargo: versión, usuario, fecha</td></tr>
+          <tr><td><code>registro</code></td><td>Cambios, accesos de soporte y códigos inexistentes escaneados</td></tr>
         </tbody>
       </table></div>
     </div>
   </div>
 </section>
 
-<!-- ============ DECISIONES -->
+<!-- ============ AVISOS -->
 <section class="band" style="background:var(--band)">
   <div class="wrap">
-    <h2>Decisiones que necesito de ti</h2>
-    <div class="facts" style="margin-top:16px">
-      <div class="q"><b>Nombre del producto</b><span>Para el panel, los emails y los carteles.</span></div>
-      <div class="q"><b>Días de gracia por impago</b><span>Propuesta: 10 días antes de suspender.</span></div>
-      <div class="q"><b>Tiempo que se guardan los contactos</b><span>Propuesta: 12 meses y después se borran.</span></div>
-      <div class="q"><b>Varios usuarios por negocio</b><span>Propuesta: sí, hasta 3 emails (dueño y encargados).</span></div>
-      <div class="q"><b>Cuota y qué incluye la implantación</b><span>No se publica en ninguna web hasta que lo decidas.</span></div>
+    <h2>Riesgos que el diseño asume</h2>
+    <div class="warns">
+      <div class="w" style="--c:#e5484d"><b>1. El modo estricto incumple las normas de Google</b><span>Google prohíbe «pedir reseñas de forma selectiva a clientes satisfechos». Si lo detecta puede borrar reseñas de la ficha. Por eso el dueño lo acepta por escrito y queda registrado.</span></div>
+      <div class="w"><b>2. «Hemos recibido tu reseña» puede engañar</b><span>El cliente puede creer que ha publicado una reseña pública. En estricto la pantalla dice «opinión» y nombra al negocio como destinatario.</span></div>
+      <div class="w"><b>3. Promoción nunca a cambio de reseña</b><span>Las reseñas incentivadas también están prohibidas. C4 sale con cualquier nota y la promo no menciona Google.</span></div>
+      <div class="w"><b>4. WhatsApp no es automático</b><span>Sin la API de pago de Meta solo se abre el chat con el texto escrito: ni imagen adjunta ni envío masivo, y tampoco avisos automáticos por WhatsApp.</span></div>
+      <div class="w" style="--c:var(--adm)"><b>5. Datos de los clientes del negocio</b><span>El negocio es responsable y Movida 360 encargado: contrato de encargo antes de activar promociones, casilla sin marcar, prueba del permiso y baja en cada envío.</span></div>
     </div>
-    <p class="note" style="margin-top:18px">Los nombres de negocios y las cifras de las maquetas son de ejemplo.</p>
   </div>
 </section>
+
+<!-- ============ DECISIONES -->
+<section class="band">
+  <div class="wrap">
+    <h2>Decisiones</h2>
+    <div class="facts" style="margin-top:16px">
+      <div class="q done"><b>Modo por negocio</b><span>Flexible o estricto, elegido en el alta, con umbral 5 ★ o 4–5 ★.</span></div>
+      <div class="q done"><b>Días de gracia</b><span>5. Suspensión automática el día 6.</span></div>
+      <div class="q done"><b>Contactos</b><span>12 meses; los de promociones, hasta la baja.</span></div>
+      <div class="q done"><b>Varios usuarios</b><span>Sí, con roles dueño y encargado.</span></div>
+      <div class="q done"><b>Promociones</b><span>Opcionales, las activas tú tras hablarlo con el dueño.</span></div>
+      <div class="q open"><b>Nombre del producto</b><span>Tres propuestas en la respuesta del chat.</span></div>
+      <div class="q open"><b>Cuota e implantación</b><span>Propuesta en el chat. No se publica en ninguna web.</span></div>
+      <div class="q open"><b>WhatsApp de pago</b><span>Más adelante, como extra, si los clientes lo piden.</span></div>
+    </div>
+    <p class="note" style="margin-top:18px">Los nombres de negocios, teléfonos y cifras de las maquetas son de ejemplo.</p>
+  </div>
+</section>
+</body>
+</html>
