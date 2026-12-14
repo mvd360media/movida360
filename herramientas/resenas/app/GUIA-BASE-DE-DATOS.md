@@ -1,4 +1,4 @@
-# Crear la base de datos de ReseñasMVD360 en Hostinger
+# Crear la base de datos de EscudoReseñas en Hostinger
 
 Tiempo: unos 10 minutos. No hace falta tocar WordPress: es una base de datos aparte de la de la web.
 

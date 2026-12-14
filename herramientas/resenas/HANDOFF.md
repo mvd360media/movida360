@@ -118,9 +118,16 @@ Estructura propuesta:
 - **Landing:** nueva sección «¿Ya tienes una placa de reseñas?» (`#tu-placa`), con ilustración propia antes/después y 3 ventajas, y FAQ actualizada. Sin fotos de banco: la búsqueda automática quedó bloqueada o limitada, y las fotos de esas placas suelen llevar marcas de terceros. Lo ideal es usar una foto real del primer cliente.
 - **Generador de pegatinas:** nuevo tamaño «a medida de la placa del cliente» en mm.
 
+## Decisiones del 14 dic 2026
+
+- **Nombre: EscudoReseñas.** Sin eñe en direcciones y archivos: `escudoresenas`. Ya aplicado en la landing, la UX, los archivos de administración y el SQL.
+- **Cuotas:** Básico 19 €/mes o 190 €/año; Pro 29 €/mes o 290 €/año (2 meses gratis). Sin IVA. El WhatsApp masivo va como bono aparte.
+  - Si la tabla `ajustes` ya estaba importada con `cuota_anual_mes`, actualizarla desde el panel de administración cuando exista, o con un UPDATE.
+- **Pegatina solo código:** tamaños estándar de 2,5 · 3 · 3,5 · 4 · 4,5 · 5 · 6 cm, más uno a medida. El QR de 2,5 cm se lee bien (verificado con un lector).
+- **Publicación:** la API de WordPress no puede subir HTML. El usuario sube `index.html` a `public_html/herramientas/resenas/` con el Administrador de archivos; antes, esa ruta daba 404.
+
 ## Pendiente del usuario
 
-- Confirmar el Pro anual a 19 €/mes y el nombre definitivo.
 - Dar el visto bueno a la página para subirla a `public_html/herramientas/resenas/`.
 - Contrato de encargo del tratamiento (revisión legal recomendada).
 

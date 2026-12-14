@@ -1,5 +1,5 @@
 <?php
-// ReseñasMVD360 · configuración
+// EscudoReseñas · configuración
 // 1. Copia este archivo como  config.php  FUERA de public_html:
 //    domains/movida360.eu/resenas-config.php
 // 2. Rellena los huecos en el Administrador de archivos de hPanel.

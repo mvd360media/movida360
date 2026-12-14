@@ -165,8 +165,8 @@ function calc(){
   ['Redondeo',eur(tot-bruto)],
   ['Tu ganancia por hora',horas?eur(ben/horas):'—']
  ].map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('')+`<li class="strong"><span>Total sin IVA</span><span>${eur(tot)}</span></li>`;
- const b=19,p=29,a=12;
- $('yr').innerHTML=`Primer año con implantación: <b>${eur0(tot+b*(cfg.mes1?11:12))}</b> en Básico (19 €/mes), <b>${eur0(tot+p*(cfg.mes1?11:12))}</b> en Pro (29 €/mes) o <b>${eur0(tot+a*12)}</b> con pago anual (12 €/mes).`;
+ const b=19,p=29,ab=190,ap=290;
+ $('yr').innerHTML=`Primer año con implantación, pagando mes a mes: <b>${eur0(tot+b*(cfg.mes1?11:12))}</b> en Básico (19 €/mes) y <b>${eur0(tot+p*(cfg.mes1?11:12))}</b> en Pro (29 €/mes); o con pago anual <b>${eur0(tot+ab)}</b> en Básico (190 €/año) y <b>${eur0(tot+ap)}</b> en Pro (290 €/año).`;
  const cli=$('cli').value.trim();
  last=`Presupuesto de implantación${cli?' · '+cli:''}\n`+(det.length?det.map(x=>'- '+x).join('\n')+'\n':'')+`- Alta, configuración y formación del personal\n${cfg.mes1?'- Primer mes de servicio incluido\n':''}Total: ${eur(tot)} + IVA (${eur(tot+iva)})`;
 }

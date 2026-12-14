@@ -1,4 +1,4 @@
--- ReseñasMVD360 · esquema de base de datos (MySQL 8 / MariaDB 10.6+, Hostinger)
+-- EscudoReseñas · esquema de base de datos (MySQL 8 / MariaDB 10.6+, Hostinger)
 -- Importar en phpMyAdmin con la base de datos `u..._resenas` seleccionada.
 -- Se puede importar varias veces: solo crea lo que no existe.
 
@@ -238,5 +238,6 @@ INSERT IGNORE INTO ajustes (clave, valor) VALUES
   ('meses_conservar_contactos', '12'),
   ('cuota_basico_mensual', '19'),
   ('cuota_pro_mensual', '29'),
-  ('cuota_anual_mes', '12'),
+  ('cuota_basico_anual', '190'),
+  ('cuota_pro_anual', '290'),
   ('limite_emails_dia', '300');
