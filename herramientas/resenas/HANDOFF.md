@@ -104,6 +104,20 @@ Estructura propuesta:
   - **Aún no subida a Hostinger.**
 - **Nombre en inglés (ReviewMVD360):** desaconsejado porque se parece demasiado a «Review 360», el competidor. Se mantiene ReseñasMVD360 hasta que el usuario decida.
 
+## Quinta sesión (14 dic 2026): precio, nombre y placas existentes
+
+- **Coste de las promociones** (precios de terceros, sin confirmar en sus páginas oficiales):
+  - **Email:** el PHP `mail()` de Hostinger solo permite 100 al día, y un buzón Business entre 1.000 y 3.000 al día. Para envíos masivos conviene Amazon SES (0,10 $ por cada 1.000 emails) o Brevo (gratis hasta 300 al día; de pago desde 9 $/mes). Coste por cliente Pro: céntimos al mes.
+  - **WhatsApp automático (API de Meta):** unos 0,0585 € por mensaje de marketing en España, más alta y verificación de cada negocio en Meta. Con 200 contactos y 2 promos al mes salen unos 23 €/mes por cliente: más que la cuota Pro. **No puede ir incluido;** solo como bono de pago aparte. El WhatsApp de uno en uno (`wa.me`) sigue siendo gratis.
+- **Nombre «Solo5Estrellas»:** desaconsejado.
+  - Traduce Just5Stars, marca registrada de una empresa de Valencia que vende placas al mismo cliente.
+  - Ya existe un competidor llamado Tus5Estrellas.
+  - «Solo 5 estrellas» suena a filtrar reseñas, que es lo que prohíbe Google.
+  - Se propusieron alternativas en el chat.
+- **Just5Stars:** expositor de 10,5×14,5 cm y placa, ambos con NFC y QR, 19,90–24,90 € en Amazon, «pago único, sin suscripciones». No consta cómo se configura su chip, así que hay que comprobarlo en el local.
+- **Landing:** nueva sección «¿Ya tienes una placa de reseñas?» (`#tu-placa`), con ilustración propia antes/después y 3 ventajas, y FAQ actualizada. Sin fotos de banco: la búsqueda automática quedó bloqueada o limitada, y las fotos de esas placas suelen llevar marcas de terceros. Lo ideal es usar una foto real del primer cliente.
+- **Generador de pegatinas:** nuevo tamaño «a medida de la placa del cliente» en mm.
+
 ## Pendiente del usuario
 
 - Confirmar el Pro anual a 19 €/mes y el nombre definitivo.

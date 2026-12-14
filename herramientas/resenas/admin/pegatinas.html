@@ -74,6 +74,7 @@ textarea{min-height:120px;font-family:ui-monospace,monospace;font-size:14px}
   </div>
   <p class="hint" id="tHint"></p>
   <div><label for="size">Tamaño</label><select id="size"></select></div>
+  <div id="mmBox" hidden><label for="mm">Lado del QR de su placa en mm (mide el cuadrado y suma 4 mm de margen)</label><input id="mm" type="number" min="20" max="90" value="38"></div>
   <div><label for="codes">Códigos, uno por línea (opcional: código;nombre del punto)</label>
    <textarea id="codes" spellcheck="false">k7x2;Mesa 1
 p3mq;Mesa 2
@@ -100,7 +101,7 @@ h9vs;Mesa 6</textarea>
 <script>
 {
 const SIZES={
- cod:[{l:'3 × 3 cm',w:30,h:30,g:4},{l:'4 × 4 cm',w:40,h:40,g:5},{l:'5 × 5 cm',w:50,h:50,g:5}],
+ cod:[{l:'3 × 3 cm',w:30,h:30,g:4},{l:'4 × 4 cm',w:40,h:40,g:5},{l:'5 × 5 cm',w:50,h:50,g:5},{l:'A medida de la placa del cliente…',c:1,g:4}],
  mesa:[{l:'6,2 × 9 cm (9 por hoja)',w:62,h:90,g:3},{l:'8 × 8 cm (6 por hoja)',w:80,h:80,g:6},{l:'9 × 13 cm (4 por hoja)',w:90,h:130,g:6}]
 };
 const HEADS=['¿Qué tal tu experiencia?','Tu opinión nos ayuda a mejorar','¿Te ha gustado? Valóranos','Cuéntanos qué te ha parecido'];
@@ -125,7 +126,7 @@ function card(x){
 function render(){
  document.querySelectorAll('.mesaOnly').forEach(e=>e.style.display=tipo==='mesa'?'':'none');
  $('tHint').textContent=tipo==='cod'?'Para pegar encima del QR de un soporte que el negocio ya tiene. Solo QR y un texto mínimo.':'Diseño completo para mesas, recepción, cabinas o espejos, con chip NFC pegado detrás.';
- const s=SIZES[tipo][+$('size').value||0], gap=s.g;
+ let s=SIZES[tipo][+$('size').value||0]; $('mmBox').hidden=!s.c; if(s.c){const v=Math.max(20,Math.min(90,parseInt($('mm').value)||38));s={w:v,h:v,g:s.g}} const gap=s.g;
  const cols=Math.floor((194+gap)/(s.w+gap)), rows=Math.floor((281+gap)/(s.h+gap)), per=cols*rows;
  const copies=Math.max(1,Math.min(50,parseInt($('copies').value)||1));
  const list=parse().flatMap(x=>Array(copies).fill(x));
