@@ -1,0 +1,6 @@
+# EscudoReseñas · enlaces cortos /r/{codigo}
+Options -Indexes
+RewriteEngine On
+RewriteBase /r/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([A-Za-z0-9-]{2,12})/?$ index.php?c=$1 [L,QSA]

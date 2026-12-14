@@ -148,6 +148,10 @@ $('size').addEventListener('change',render);
 $('print').addEventListener('click',()=>{try{window.print()}catch(e){}});
 new ResizeObserver(fit).observe($('sheets'));
 const qs=new URLSearchParams(location.search);if(qs.get('tipo')==='cod')tipo='cod';
+if(qs.get('codes'))$('codes').value=qs.get('codes').split('|').join('\n');
+if(qs.has('neg'))$('neg').value=qs.get('neg');
+if(/^#[0-9a-fA-F]{6}$/.test(qs.get('acc')||''))$('acc').value=qs.get('acc');
+if(/^https:\/\/[^\s]+\/r\/$/.test(qs.get('base')||''))$('base').value=qs.get('base');
 fillSizes();setTipo(tipo);
 }
 </script>

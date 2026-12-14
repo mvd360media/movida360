@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EscudoReseñas: más reseñas en Google con placas NFC y QR | Movida 360</title>
+<meta name="description" content="Pegatinas y tarjetas NFC + QR para conseguir más reseñas en Google, escudo ante quejas con avisos al instante y promociones para que tus clientes vuelvan. Planes desde 19 € al mes.">
+<meta name="robots" content="index,follow" id="robots">
+<link rel="canonical" href="https://movida360.eu/herramientas/resenas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EscudoReseñas: más reseñas en Google con un toque">
+<meta property="og:description" content="QR descargable, enlace para tarjetas NFC y bandeja de valoraciones para negocios locales. Herramienta de Movida 360.">
+<meta property="og:url" content="https://movida360.eu/herramientas/resenas/">
+<meta name="theme-color" content="#18202c">
+<script>
+  // Modo cliente (llega desde el QR o la tarjeta NFC): se decide antes de pintar para evitar parpadeos
+  if (/[?&]g=/.test(location.search)) document.documentElement.classList.add('is-client');
+</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { m: '#c3317d', m2: '#a8286a', ink: '#18202c', ink2: '#1c2735', card: '#243244', line: '#2f3e52', soft: '#c9d2de', star: '#f5b301', paper: '#f6f7f9', mute: '#5b6676' } } } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<style>
+  .is-client .owner { display: none !important; }
+  html:not(.is-client) .client-only { display: none !important; }
+  .star-btn svg { transition: transform .12s ease; }
+  .star-btn:hover svg, .star-btn:focus-visible svg { transform: scale(1.12); }
+  .star-btn:focus-visible { outline: 3px solid #c3317d; outline-offset: 3px; border-radius: 10px; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] summary .chev { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Generador de QR y NFC para reseñas de Google","url":"https://movida360.eu/herramientas/resenas/","applicationCategory":"BusinessApplication","operatingSystem":"Cualquiera con navegador","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"LocalBusiness","name":"Movida 360","url":"https://movida360.eu/","telephone":"+34603603668"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pasa cuando un cliente no ha quedado contento?", "acceptedAnswer": {"@type": "Answer", "text": "Su valoración te llega a ti al momento y en privado, con su WhatsApp o email si decide dejarlo, para que puedas hablar con él y solucionarlo antes de que su experiencia acabe en una reseña pública. Desde tu configuración decides cómo se comporta la página con las valoraciones bajas."}}, {"@type": "Question", "name": "¿Qué incluye la implantación y cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Incluye la configuración de tu página y tu panel, las pegatinas de diseño con tu código, las tarjetas NFC grabadas y bloqueadas, las pegatinas para reutilizar tus soportes con QR y la formación a tu equipo. El precio depende de la cantidad de pegatinas y tarjetas que necesites; te lo calculamos sin compromiso."}}, {"@type": "Question", "name": "Ya tengo una placa o expositor de reseñas con QR y NFC. ¿Me sirve?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Ponemos encima de su QR una pegatina con tu nuevo código, del tamaño exacto de tu placa, y comprobamos su chip NFC: si se puede regrabar, lo apuntamos a tu nuevo enlace. Así aprovechas el soporte que ya pagaste."}}, {"@type": "Question", "name": "¿Sirve para mi tipo de negocio?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: restaurantes, clínicas, peluquerías, centros de estética, hoteles, comercios, gimnasios, talleres y cualquier negocio con ficha en Google. La página se adapta a tu sector con tus colores, tu logo y tus botones."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre el plan Básico y el Pro?", "acceptedAnswer": {"@type": "Answer", "text": "El Básico incluye la página de valoración, los soportes enlazados, el escudo ante quejas, la bandeja de seguimiento, los informes y varios usuarios. El Pro añade la fidelización: promociones para la próxima visita a los clientes que te dan permiso, con plantillas y envío por email y WhatsApp."}}, {"@type": "Question", "name": "¿Mis clientes tienen que instalar algo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Acercan el móvil a la pegatina o tarjeta NFC, o escanean el QR con la cámara. Funciona en iPhone y Android."}}, {"@type": "Question", "name": "¿Cómo consigo el enlace para que me dejen reseñas en Google?", "acceptedAnswer": {"@type": "Answer", "text": "Entra en tu Perfil de Empresa de Google con tu cuenta, pulsa «Pedir reseñas» o «Compartir formulario de reseñas» y copia el enlace. Suele empezar por g.page/r/ o por search.google.com/local/writereview. Si contratas la implantación, lo hacemos nosotros."}}, {"@type": "Question", "name": "¿El generador gratuito tiene algún coste?", "acceptedAnswer": {"@type": "Answer", "text": "No. Puedes crear tu QR y tu enlace NFC gratis en esta página. Las valoraciones bajas te llegan a tu email, que confirmas al crear el QR; no las guardamos en ningún servidor. El panel, los avisos, los informes y las promociones son parte de los planes."}}]}
+</script>
+<script>window.FAQ_DATA=[["¿Qué pasa cuando un cliente no ha quedado contento?", "Su valoración te llega a ti al momento y en privado, con su WhatsApp o email si decide dejarlo, para que puedas hablar con él y solucionarlo antes de que su experiencia acabe en una reseña pública. Desde tu configuración decides cómo se comporta la página con las valoraciones bajas."], ["¿Qué incluye la implantación y cuánto cuesta?", "Incluye la configuración de tu página y tu panel, las pegatinas de diseño con tu código, las tarjetas NFC grabadas y bloqueadas, las pegatinas para reutilizar tus soportes con QR y la formación a tu equipo. El precio depende de la cantidad de pegatinas y tarjetas que necesites; te lo calculamos sin compromiso."], ["Ya tengo una placa o expositor de reseñas con QR y NFC. ¿Me sirve?", "Sí. Ponemos encima de su QR una pegatina con tu nuevo código, del tamaño exacto de tu placa, y comprobamos su chip NFC: si se puede regrabar, lo apuntamos a tu nuevo enlace. Así aprovechas el soporte que ya pagaste."], ["¿Sirve para mi tipo de negocio?", "Sí: restaurantes, clínicas, peluquerías, centros de estética, hoteles, comercios, gimnasios, talleres y cualquier negocio con ficha en Google. La página se adapta a tu sector con tus colores, tu logo y tus botones."], ["¿Qué diferencia hay entre el plan Básico y el Pro?", "El Básico incluye la página de valoración, los soportes enlazados, el escudo ante quejas, la bandeja de seguimiento, los informes y varios usuarios. El Pro añade la fidelización: promociones para la próxima visita a los clientes que te dan permiso, con plantillas y envío por email y WhatsApp."], ["¿Mis clientes tienen que instalar algo?", "No. Acercan el móvil a la pegatina o tarjeta NFC, o escanean el QR con la cámara. Funciona en iPhone y Android."], ["¿Cómo consigo el enlace para que me dejen reseñas en Google?", "Entra en tu Perfil de Empresa de Google con tu cuenta, pulsa «Pedir reseñas» o «Compartir formulario de reseñas» y copia el enlace. Suele empezar por g.page/r/ o por search.google.com/local/writereview. Si contratas la implantación, lo hacemos nosotros."], ["¿El generador gratuito tiene algún coste?", "No. Puedes crear tu QR y tu enlace NFC gratis en esta página. Las valoraciones bajas te llegan a tu email, que confirmas al crear el QR; no las guardamos en ningún servidor. El panel, los avisos, los informes y las promociones son parte de los planes."]];</script>
+</head>
+<body class="bg-ink text-white antialiased">
+
+<!-- ====================================================== MODO CLIENTE (QR / NFC) -->
+<main id="client" class="client-only min-h-screen flex flex-col items-center justify-center px-4 py-10 bg-gradient-to-b from-ink2 to-ink">
+  <div id="clientWidget" class="w-full max-w-md"></div>
+  <p class="mt-8 text-xs text-soft/70">Herramienta de <a class="underline hover:text-white" href="https://movida360.eu/" rel="noopener">Movida 360</a></p>
+</main>
+
+<!-- ====================================================== MODO DUEÑO -->
+<header class="owner border-b border-slate-200 bg-white/95 sticky top-0 z-20 backdrop-blur text-ink">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+    <a href="#inicio" class="font-extrabold tracking-tight text-lg leading-none">Escudo<span class="text-m">Reseñas</span><span class="block text-[11px] font-semibold text-mute tracking-normal">por Movida 360</span></a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-mute">
+      <a href="#que-incluye" class="hover:text-ink">Qué incluye</a>
+      <a href="#tu-placa" class="hover:text-ink">Tu placa</a>
+      <a href="#escudo" class="hover:text-ink">Escudo ante quejas</a>
+      <a href="#precios" class="hover:text-ink">Precios</a>
+      <a href="#herramienta" class="hover:text-ink">Prueba gratis</a>
+      <a href="#faq" class="hover:text-ink">Preguntas</a>
+    </nav>
+    <a href="#precios" class="text-sm font-bold bg-m hover:bg-m2 text-white px-4 py-2.5 rounded-full">Ver planes</a>
+  </div>
+</header>
+
+<main class="owner">
+<div class="bg-paper text-ink">
+  <!-- HERO -->
+  <section id="inicio" class="max-w-6xl mx-auto px-4 pt-12 pb-16 grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-3 py-1 text-xs font-bold text-m">★★★★★ Pegatinas y tarjetas NFC + QR</p>
+      <h1 class="mt-4 text-4xl sm:text-5xl font-extrabold leading-[1.05] tracking-tight" style="text-wrap:balance">Más reseñas en Google con un toque. Y las quejas, primero para ti.</h1>
+      <p class="mt-4 text-lg text-mute max-w-xl">Tus clientes acercan el móvil a una pegatina o una tarjeta, valoran en segundos y los contentos publican en Google. Quien no ha quedado contento te escribe a ti, en privado, para que lo soluciones antes de que escale.</p>
+      <ul class="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
+        <li class="bg-white border border-slate-200 rounded-full px-3 py-1.5">Sin apps para tu cliente</li>
+        <li class="bg-white border border-slate-200 rounded-full px-3 py-1.5">Avisos al instante</li>
+        <li class="bg-white border border-slate-200 rounded-full px-3 py-1.5">Panel en tu móvil</li>
+        <li class="bg-white border border-slate-200 rounded-full px-3 py-1.5">Para cualquier negocio</li>
+      </ul>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#precios" class="bg-m hover:bg-m2 text-white font-bold rounded-full px-6 py-3.5">Ver planes y precios</a>
+        <a href="#herramienta" class="bg-white border border-slate-300 hover:border-ink font-bold rounded-full px-6 py-3.5">Probar gratis el generador</a>
+      </div>
+    </div>
+    <!-- Ilustración: móvil con la valoración + pegatina de mesa -->
+    <div class="relative mx-auto w-full max-w-[420px] h-[460px]" aria-hidden="true">
+      <div class="absolute right-2 top-0 w-[230px] h-[440px] rounded-[38px] bg-ink p-3 shadow-[0_30px_60px_-25px_rgba(24,32,44,.6)]">
+        <div class="h-full rounded-[28px] bg-white px-4 py-6 flex flex-col items-center text-center gap-3">
+          <span class="text-[10px] font-extrabold text-m tracking-wide">PELUQUERÍA ALBA</span>
+          <b class="text-[17px] leading-tight">¿Qué tal tu experiencia?</b>
+          <span class="text-star text-[26px] tracking-[3px]">★★★★★</span>
+          <span class="w-full rounded-lg border border-slate-200 text-left text-[11px] text-mute px-2 py-2">«Me encanta el corte, repetiré»</span>
+          <span class="w-full rounded-full bg-[#2fb67c] text-white text-[12px] font-extrabold py-2">Publicar en Google</span>
+          <div class="mt-auto grid grid-cols-2 gap-2 w-full text-[11px] font-bold"><span class="border border-slate-200 rounded-full py-1.5">Reservar cita</span><span class="border border-slate-200 rounded-full py-1.5">Instagram</span></div>
+        </div>
+      </div>
+      <div class="absolute left-0 bottom-0 w-[170px] rotate-[-6deg] rounded-2xl bg-white border border-slate-200 shadow-[0_20px_40px_-20px_rgba(24,32,44,.5)] overflow-hidden text-center">
+        <div class="px-3 pt-4 pb-3 flex flex-col items-center gap-1.5">
+          <b class="text-[13px] leading-tight">¿Te ha gustado?<br>Valóranos</b>
+          <span class="text-star text-[17px] tracking-[2px]">★★★★★</span>
+          <span class="w-[78px] h-[78px] grid grid-cols-6 gap-[2px] p-1 bg-white border border-slate-200 rounded"><i class="bg-ink col-span-2 row-span-2 rounded-sm"></i><i></i><i class="bg-ink"></i><i class="bg-ink col-span-2 row-span-2 rounded-sm"></i><i class="bg-ink"></i><i></i><i class="bg-ink"></i><i></i><i class="bg-ink"></i><i></i><i class="bg-ink"></i><i class="bg-ink"></i><i></i><i class="bg-ink col-span-2 row-span-2 rounded-sm"></i><i class="bg-ink"></i><i></i><i class="bg-ink"></i><i class="bg-ink"></i><i></i><i></i><i class="bg-ink"></i></span>
+          <span class="text-[10px] font-bold text-mute">Acerca el móvil o escanea</span>
+        </div>
+        <div class="bg-m text-white text-[10px] font-extrabold py-1">Mesa 4</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 PILARES -->
+  <section id="que-incluye" class="bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-center" style="text-wrap:balance">Todo lo que necesitas para cuidar tu reputación</h2>
+      <p class="mt-3 text-mute text-center max-w-2xl mx-auto">Cuatro pilares, un solo panel. Lo instalamos nosotros y tú lo gestionas desde el móvil.</p>
+      <div class="mt-10 grid md:grid-cols-2 gap-5" id="pilares"></div>
+    </div>
+  </section>
+
+  <!-- ESCUDO -->
+  <section id="escudo" class="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-[.95fr_1.05fr] gap-10 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 text-sm font-extrabold text-m"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.9 7.5 9 4.3-1.1 7.5-4.6 7.5-9V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.6"/></svg>Escudo ante quejas</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight" style="text-wrap:balance">Resuelve en privado antes de que se convierta en una reseña</h2>
+      <p class="mt-3 text-mute text-lg">Una mala experiencia contada a tiempo se puede arreglar. Contada en Google, se queda ahí. El escudo hace que las valoraciones bajas te lleguen a ti primero.</p>
+      <ul class="mt-6 space-y-3" id="escudoList"></ul>
+    </div>
+    <ol class="relative grid gap-4" aria-label="Qué pasa con una valoración baja">
+      <li class="bg-white border border-slate-200 rounded-2xl p-5 flex gap-4 items-start"><span class="shrink-0 w-9 h-9 rounded-full bg-[#e5484d]/10 text-[#d1343a] font-extrabold grid place-items-center">1</span><div><b>Un cliente valora con 2 estrellas</b><p class="text-sm text-mute mt-0.5">«Tuve que esperar 40 minutos». La página le pide cómo contactarle, con un mensaje amable.</p></div></li>
+      <li class="bg-white border border-slate-200 rounded-2xl p-5 flex gap-4 items-start"><span class="shrink-0 w-9 h-9 rounded-full bg-[#e8a33a]/15 text-[#b9781a] font-extrabold grid place-items-center">2</span><div><b>Te llega el aviso al momento</b><p class="text-sm text-mute mt-0.5">En tu email o como notificación en el móvil, a ti y a tus encargados.</p></div></li>
+      <li class="bg-white border border-slate-200 rounded-2xl p-5 flex gap-4 items-start"><span class="shrink-0 w-9 h-9 rounded-full bg-m/10 text-m font-extrabold grid place-items-center">3</span><div><b>Le escribes con un toque</b><p class="text-sm text-mute mt-0.5">WhatsApp o email con una respuesta ya preparada que puedes retocar.</p></div></li>
+      <li class="bg-white border border-slate-200 rounded-2xl p-5 flex gap-4 items-start"><span class="shrink-0 w-9 h-9 rounded-full bg-[#2fb67c]/15 text-[#1f8a5c] font-extrabold grid place-items-center">✓</span><div><b>Problema resuelto, cliente recuperado</b><p class="text-sm text-mute mt-0.5">La marcas como resuelta y, si quieres, le invitas a contar su experiencia en Google.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- REUTILIZA TU PLACA -->
+  <section id="tu-placa" class="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-[1fr_1fr] gap-10 items-center">
+    <div class="relative h-[340px] sm:h-[420px]" aria-hidden="true">
+      <!-- Placa "antes" -->
+      <figure class="absolute left-0 top-6 w-[44%] max-w-[200px]">
+        <div class="rounded-[18px] bg-white border border-slate-200 shadow-[0_20px_40px_-24px_rgba(24,32,44,.55)] px-4 pt-5 pb-4 flex flex-col items-center gap-2 text-center">
+          <span class="text-star text-lg tracking-[2px]">★★★★★</span>
+          <b class="text-[13px] leading-tight">¡Valóranos!</b>
+          <span class="w-[86px] h-[86px] bg-[repeating-conic-gradient(#18202c_0_25%,#fff_0_50%)] bg-[length:14px_14px] border-4 border-white outline outline-1 outline-slate-200"></span>
+          <span class="text-[10px] font-bold text-mute">Acerca el móvil o escanea</span>
+        </div>
+        <div class="mx-auto w-[70%] h-3 bg-slate-300 rounded-b-xl"></div>
+        <figcaption class="mt-3 text-center text-sm font-bold text-mute">Tu placa de hoy<br><span class="font-semibold">lleva directo a Google</span></figcaption>
+      </figure>
+      <!-- flecha -->
+      <svg class="absolute left-[44%] top-[34%] w-[12%] text-m" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h50M42 3l11 9-11 9"/></svg>
+      <!-- Placa "después" -->
+      <figure class="absolute right-0 top-0 w-[48%] max-w-[220px]">
+        <div class="relative rounded-[18px] bg-white border border-slate-200 shadow-[0_26px_50px_-24px_rgba(24,32,44,.6)] px-4 pt-5 pb-4 flex flex-col items-center gap-2 text-center">
+          <span class="text-star text-lg tracking-[2px]">★★★★★</span>
+          <b class="text-[13px] leading-tight">¡Valóranos!</b>
+          <span class="relative w-[96px] h-[96px] rounded-md bg-white ring-4 ring-m shadow-lg grid place-items-center rotate-[-3deg]">
+            <span class="w-[76px] h-[76px] bg-[repeating-conic-gradient(#18202c_0_25%,#fff_0_50%)] bg-[length:9.5px_9.5px]"></span>
+            <span class="absolute -top-3 -right-4 bg-m text-white text-[10px] font-extrabold rounded-full px-2 py-0.5 rotate-[6deg] whitespace-nowrap">Pegatina nueva</span>
+          </span>
+          <span class="text-[10px] font-bold text-mute">Acerca el móvil o escanea</span>
+        </div>
+        <div class="mx-auto w-[70%] h-3 bg-slate-300 rounded-b-xl"></div>
+        <figcaption class="mt-3 text-center text-sm font-bold text-ink">La misma placa<br><span class="font-semibold text-m">ahora pasa por tu panel</span></figcaption>
+      </figure>
+    </div>
+    <div>
+      <p class="text-sm font-extrabold text-m">¿Ya tienes una placa de reseñas?</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight" style="text-wrap:balance">No la tires: con una pegatina, toma el control</h2>
+      <p class="mt-3 text-mute text-lg">Las placas y expositores con QR que ya tienes en el mostrador mandan al cliente directo a Google, y tú no te enteras de nada. Ponemos encima de su QR una pegatina con tu nuevo código y esa misma placa empieza a trabajar para ti.</p>
+      <ul class="mt-6 space-y-4" id="placaList"></ul>
+      <p class="mt-5 text-sm text-mute">Revisamos también el chip NFC de tu placa: si se puede regrabar, lo apuntamos a tu nuevo enlace.</p>
+    </div>
+  </section>
+
+  <!-- SOPORTES -->
+  <section class="bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-center">Los soportes, a tu medida</h2>
+      <p class="mt-3 text-mute text-center max-w-2xl mx-auto">Pides las pegatinas y tarjetas que necesitas. Cada una lleva su propio código, así sabes qué mesa, cabina o persona consigue más valoraciones.</p>
+      <div class="mt-10 grid md:grid-cols-3 gap-5">
+        <div class="rounded-2xl border border-slate-200 p-6 bg-paper"><div class="h-28 grid place-items-center"><div class="w-20 rounded-xl bg-white border border-slate-200 shadow text-center overflow-hidden"><div class="pt-2 text-star text-xs">★★★★★</div><div class="mx-auto my-1.5 w-10 h-10 bg-[repeating-conic-gradient(#18202c_0_25%,#fff_0_50%)] bg-[length:10px_10px]"></div><div class="bg-m h-2"></div></div></div><h3 class="mt-3 font-extrabold text-lg">Pegatinas de diseño</h3><p class="mt-1 text-sm text-mute">Con 5 estrellas, un texto corto, QR y chip NFC detrás. Para mesas, recepción, cabinas, espejos o habitaciones.</p></div>
+        <div class="rounded-2xl border border-slate-200 p-6 bg-paper"><div class="h-28 grid place-items-center"><div class="w-28 h-16 rounded-lg bg-ink text-white flex items-center justify-between px-3 shadow"><span class="text-[10px] font-extrabold leading-tight text-left">Valora a<br>Laura</span><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="2.5" width="9" height="16" rx="2"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></div></div><h3 class="mt-3 font-extrabold text-lg">Tarjetas NFC para tu equipo</h3><p class="mt-1 text-sm text-mute">Pequeñas, para camareros, estilistas o recepción. El cliente acerca el móvil y valora en el momento.</p></div>
+        <div class="rounded-2xl border border-slate-200 p-6 bg-paper"><div class="h-28 grid place-items-center"><div class="relative w-20 h-24 rounded-t-xl bg-slate-300 shadow-inner grid place-items-center"><div class="w-12 h-12 bg-white border border-slate-200 rounded grid place-items-center"><div class="w-9 h-9 bg-[repeating-conic-gradient(#18202c_0_25%,#fff_0_50%)] bg-[length:9px_9px]"></div></div><span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-m text-white text-[9px] font-extrabold rounded-full px-2 py-0.5 whitespace-nowrap">Tu soporte</span></div></div><h3 class="mt-3 font-extrabold text-lg">Tus soportes de siempre</h3><p class="mt-1 text-sm text-mute">¿Ya tienes un expositor con QR? Le ponemos encima una pegatina con tu nuevo código y lo aprovechas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORES -->
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-center">Para cualquier negocio que viva de su reputación</h2>
+    <p class="mt-3 text-mute text-center max-w-2xl mx-auto">La página que ve tu cliente se adapta a tu sector, con tus colores, tu logo y los botones que te interesan.</p>
+    <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3" id="sectores"></div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-center">Funcionando en tres pasos</h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-5">
+        <div class="rounded-2xl border border-slate-200 p-6"><span class="w-10 h-10 rounded-full bg-m text-white font-extrabold grid place-items-center">1</span><h3 class="mt-4 font-extrabold text-lg">Lo dejamos instalado</h3><p class="mt-1 text-sm text-mute">Configuramos tu página, grabamos y bloqueamos las tarjetas, colocamos las pegatinas y enseñamos a tu equipo.</p></div>
+        <div class="rounded-2xl border border-slate-200 p-6"><span class="w-10 h-10 rounded-full bg-m text-white font-extrabold grid place-items-center">2</span><h3 class="mt-4 font-extrabold text-lg">Tus clientes valoran</h3><p class="mt-1 text-sm text-mute">Con su móvil, sin descargar nada. Los contentos van a Google con su comentario ya copiado.</p></div>
+        <div class="rounded-2xl border border-slate-200 p-6"><span class="w-10 h-10 rounded-full bg-m text-white font-extrabold grid place-items-center">3</span><h3 class="mt-4 font-extrabold text-lg">Tú lo controlas</h3><p class="mt-1 text-sm text-mute">Avisos, bandeja de seguimiento, promociones e informe mensual, todo desde tu móvil.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIOS -->
+  <section id="precios" class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-center">Elige tu plan</h2>
+    <p class="mt-3 text-mute text-center">Precios sin IVA.</p>
+    <div class="mt-6 flex justify-center">
+      <div class="inline-flex bg-white border border-slate-200 rounded-full p-1" role="group" aria-label="Forma de pago">
+        <button type="button" data-per="mes" class="per px-5 py-2.5 rounded-full text-sm font-extrabold">Mensual</button>
+        <button type="button" data-per="anual" class="per px-5 py-2.5 rounded-full text-sm font-extrabold">Anual <span class="text-[#1f8a5c]">2 meses gratis</span></button>
+      </div>
+    </div>
+    <div class="mt-8 grid md:grid-cols-3 gap-5 items-stretch">
+      <div class="rounded-3xl bg-white border border-slate-200 p-7 flex flex-col">
+        <h3 class="text-xl font-extrabold">Básico</h3>
+        <p class="text-sm text-mute mt-1">Más reseñas y el escudo ante quejas.</p>
+        <p class="mt-5"><span class="text-5xl font-extrabold tracking-tight price" data-mes="19" data-anual="190">19</span><span class="text-xl font-extrabold"> €</span><span class="text-mute font-semibold unit"> /mes</span></p>
+        <p class="text-sm text-mute h-5 billed" data-anual="Equivale a 15,83 €/mes · 2 meses gratis"></p>
+        <ul class="mt-5 space-y-2.5 text-sm flex-1 feat" data-f="Página de valoración con tu logo, colores y botones|Pegatinas y tarjetas NFC/QR enlazadas a tu panel|Escudo ante quejas con avisos al instante|Bandeja de seguimiento con respuestas preparadas|Informe mensual por punto y por persona|Varios usuarios: dueño y encargados"></ul>
+        <a href="#contacto" class="mt-7 text-center bg-ink hover:bg-ink2 text-white font-bold rounded-full px-6 py-3.5">Quiero el Básico</a>
+      </div>
+      <div class="rounded-3xl bg-ink text-white p-7 flex flex-col relative ring-4 ring-m/30">
+        <span class="absolute -top-3 left-7 bg-m text-white text-xs font-extrabold rounded-full px-3 py-1">Recomendado</span>
+        <h3 class="text-xl font-extrabold">Pro</h3>
+        <p class="text-sm text-soft mt-1">Todo el Básico y, además, fidelización.</p>
+        <p class="mt-5"><span class="text-5xl font-extrabold tracking-tight price" data-mes="29" data-anual="290">29</span><span class="text-xl font-extrabold"> €</span><span class="text-soft font-semibold unit"> /mes</span></p>
+        <p class="text-sm text-soft h-5 billed" data-anual="Equivale a 24,17 €/mes · 2 meses gratis"></p>
+        <ul class="mt-5 space-y-2.5 text-sm flex-1 feat" data-f="Todo lo del plan Básico|Promociones para la próxima visita, con permiso del cliente|Tu base de clientes, siempre a mano|Plantillas para enviar promos con un toque|Envío por email a toda tu lista y por WhatsApp uno a uno|Baja automática para quien no quiera recibir más"></ul>
+        <a href="#contacto" class="mt-7 text-center bg-m hover:bg-m2 text-white font-bold rounded-full px-6 py-3.5">Quiero el Pro</a>
+      </div>
+      <div class="rounded-3xl bg-white border border-dashed border-slate-300 p-7 flex flex-col">
+        <h3 class="text-xl font-extrabold">Implantación</h3>
+        <p class="text-sm text-mute mt-1">Un único pago al empezar.</p>
+        <p class="mt-5 text-3xl font-extrabold tracking-tight leading-tight">Según tus soportes</p>
+        <p class="text-sm text-mute mt-2">El precio depende de la cantidad de pegatinas y tarjetas NFC que necesites. Te lo calculamos sin compromiso.</p>
+        <ul class="mt-5 space-y-2.5 text-sm flex-1 feat" data-f="Configuración de tu página y de tu panel|Pegatinas de diseño con tu código|Tarjetas NFC grabadas y bloqueadas|Pegatinas para reutilizar tus soportes con QR|Formación a tu equipo"></ul>
+        <a href="#contacto" class="mt-7 text-center bg-white border border-slate-300 hover:border-ink font-bold rounded-full px-6 py-3.5">Pedir presupuesto</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <!-- Cabecera corta: la herramienta tiene que verse sin desplazarse -->
+  <section id="herramienta" class="max-w-6xl mx-auto px-4 pt-14 pb-12 scroll-mt-16">
+    <p class="text-m text-sm font-extrabold">Prueba gratis</p>
+    <h2 class="mt-1 text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">Crea tu QR y tu enlace NFC en un minuto</h2>
+    <p class="mt-3 text-soft max-w-3xl">Rellena los datos de tu negocio, descarga tu QR o graba tu tarjeta NFC y mira cómo lo verá tu cliente. Cuando quieras el panel, los avisos y las promociones, elige un plan.</p>
+
+    <div class="mt-7 grid lg:grid-cols-[1.05fr_1fr] gap-6">
+      <!-- Configuración -->
+      <form id="cfgForm" class="bg-card border border-line rounded-2xl p-5 sm:p-6 space-y-5" novalidate>
+        <div class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-m grid place-items-center text-sm font-bold">1</span><h2 class="text-lg font-bold">Datos de tu negocio</h2></div>
+
+        <label class="block">
+          <span class="text-sm font-semibold">Nombre del negocio *</span>
+          <input id="fName" maxlength="80" required class="mt-1 w-full rounded-xl bg-ink2 border border-line px-3 py-2.5 focus:border-m focus:outline-none" placeholder="Ej.: Restaurante La Plaza">
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-semibold">Enlace para dejar reseñas en Google *</span>
+          <input id="fGoogle" type="url" inputmode="url" required class="mt-1 w-full rounded-xl bg-ink2 border border-line px-3 py-2.5 focus:border-m focus:outline-none" placeholder="https://g.page/r/.../review">
+          <span id="gHelp" class="block mt-1 text-xs text-soft">Lo encuentras en tu Perfil de Empresa de Google → «Pedir reseñas». <a href="#faq" class="underline">¿Cómo?</a></span>
+        </label>
+
+        <fieldset>
+          <legend class="text-sm font-semibold">¿A partir de qué nota destacamos Google?</legend>
+          <div class="mt-2 grid sm:grid-cols-2 gap-2">
+            <label class="flex gap-3 items-start rounded-xl border border-line bg-ink2 p-3 cursor-pointer has-[:checked]:border-m">
+              <input type="radio" name="thr" value="5" class="mt-1 accent-[#c3317d]" checked>
+              <span><b>Solo 5 ★</b><span class="block text-xs text-soft">De 1 a 4 ★ se prioriza el contacto contigo.</span></span>
+            </label>
+            <label class="flex gap-3 items-start rounded-xl border border-line bg-ink2 p-3 cursor-pointer has-[:checked]:border-m">
+              <input type="radio" name="thr" value="4" class="mt-1 accent-[#c3317d]">
+              <span><b>4 y 5 ★</b><span class="block text-xs text-soft">De 1 a 3 ★ se prioriza el contacto contigo.</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label class="block">
+            <span class="text-sm font-semibold">Tu email *</span>
+            <span class="mt-1 flex gap-2">
+              <input id="fEmail" type="email" inputmode="email" autocomplete="email" class="min-w-0 flex-1 rounded-xl bg-ink2 border border-line px-3 py-2.5 focus:border-m focus:outline-none" placeholder="hola@tunegocio.es">
+              <button id="verifyBtn" type="button" class="shrink-0 bg-m hover:bg-m2 disabled:opacity-40 font-semibold rounded-xl px-4 text-sm">Confirmar</button>
+            </span>
+          </label>
+          <p id="verifyMsg" class="mt-1 text-xs text-soft" role="status" aria-live="polite">Aquí te llegan, en privado, las valoraciones bajas de tus clientes. Te enviamos un email para confirmarlo; después se genera tu QR.</p>
+        </div>
+
+        <div>
+          <span class="text-sm font-semibold">Logo (opcional)</span>
+          <div class="mt-1 flex items-center gap-3">
+            <img id="logoPrev" alt="" class="hidden w-14 h-14 rounded-xl object-contain bg-white p-1">
+            <label class="cursor-pointer text-sm font-semibold border border-line rounded-full px-4 py-2 hover:border-m">Elegir imagen<input id="fLogo" type="file" accept="image/*" class="sr-only"></label>
+            <button type="button" id="logoDel" class="hidden text-sm text-soft underline">Quitar</button>
+          </div>
+          <p class="mt-1 text-xs text-soft">Se guarda solo en este navegador. Aparece en el centro del QR.</p>
+        </div>
+
+        <p id="cfgMsg" class="text-sm min-h-[1.25rem]" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- QR y NFC -->
+      <div class="bg-card border border-line rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
+        <div class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-m grid place-items-center text-sm font-bold">2</span><h2 class="text-lg font-bold">Tu QR y tu tarjeta NFC</h2></div>
+        <div class="rounded-xl bg-ink2 border border-line p-4 grid place-items-center min-h-[260px]">
+          <canvas id="qrCard" class="hidden" aria-hidden="true"></canvas>
+          <img id="qrPrev" alt="Vista previa del cartel con tu QR" class="hidden w-full max-w-[300px] h-auto rounded-lg shadow-lg">
+          <p id="qrEmpty" class="text-soft text-sm text-center px-4">Rellena el nombre, el enlace de Google y confirma tu email para ver tu QR.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="dlCard" type="button" disabled class="bg-m hover:bg-m2 disabled:opacity-40 disabled:cursor-not-allowed font-semibold rounded-full px-4 py-2.5 text-sm">Descargar cartel (PNG)</button>
+          <button id="dlQr" type="button" disabled class="border border-line hover:border-m disabled:opacity-40 disabled:cursor-not-allowed font-semibold rounded-full px-4 py-2.5 text-sm">Solo el código (PNG)</button>
+        </div>
+
+        <div>
+          <span class="text-sm font-semibold">Enlace para el QR y las tarjetas NFC</span>
+          <div class="mt-1 flex gap-2">
+            <input id="linkOut" readonly class="min-w-0 flex-1 rounded-xl bg-ink2 border border-line px-3 py-2 text-xs text-soft" value="">
+            <button id="copyLink" type="button" disabled class="shrink-0 border border-line hover:border-m disabled:opacity-40 rounded-xl px-3 text-sm font-semibold">Copiar</button>
+          </div>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <button id="nfcWrite" type="button" disabled class="hidden border border-line hover:border-m disabled:opacity-40 rounded-full px-4 py-2 text-sm font-semibold">Grabar tarjeta NFC</button>
+            <a id="kioskLink" href="#" target="_blank" rel="noopener" class="hidden pointer-events-none opacity-40 border border-line hover:border-m rounded-full px-4 py-2 text-sm font-semibold">Abrir modo mostrador ↗</a>
+          </div>
+          <p id="nfcMsg" class="mt-2 text-xs text-soft" role="status" aria-live="polite">Para grabar tarjetas NFC usa una app gratuita de grabación NFC: escribe un registro de tipo URL y pega este enlace.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista del cliente -->
+    <div class="mt-6 bg-card border border-line rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-m grid place-items-center text-sm font-bold">3</span><h2 class="text-lg font-bold">Así lo verá tu cliente</h2></div>
+        <button id="resetPreview" type="button" class="text-sm text-soft underline">Reiniciar prueba</button>
+      </div>
+      <p class="mt-1 text-sm text-soft">Pruébalo: las valoraciones de prueba bajas se guardan en tu bandeja para que veas cómo funciona.</p>
+      <div class="mt-4 rounded-2xl bg-ink2 border border-line p-4 sm:p-8 grid place-items-center">
+        <div id="previewWidget" class="w-full max-w-md"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bandeja -->
+  <section id="bandeja" class="bg-ink2 border-y border-line/70">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-m text-xs font-bold tracking-[.2em] uppercase">Panel del dueño</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold">Bandeja de valoraciones</h2>
+          <p class="mt-1 text-sm text-soft">Las valoraciones de tus pruebas. Se guardan solo en este navegador.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="loadDemo" type="button" class="border border-line hover:border-m rounded-full px-4 py-2 text-sm font-semibold">Cargar ejemplos (4 ★ y 3 ★)</button>
+          <button id="exportCsv" type="button" class="border border-line hover:border-m rounded-full px-4 py-2 text-sm font-semibold">Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3" id="stats"></div>
+
+      <div class="mt-6 flex flex-wrap gap-2" role="tablist" id="filters">
+        <button data-f="pendiente" class="filter px-4 py-1.5 rounded-full text-sm font-semibold border border-line">Pendientes</button>
+        <button data-f="invitada" class="filter px-4 py-1.5 rounded-full text-sm font-semibold border border-line">Invitadas a Google</button>
+        <button data-f="archivada" class="filter px-4 py-1.5 rounded-full text-sm font-semibold border border-line">Archivadas</button>
+        <button data-f="todas" class="filter px-4 py-1.5 rounded-full text-sm font-semibold border border-line">Todas</button>
+      </div>
+      <div id="inbox" class="mt-4 grid md:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+<div class="bg-paper text-ink">
+  <!-- FAQ -->
+  <section id="faq" class="max-w-3xl mx-auto px-4 py-16">
+    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-center">Preguntas frecuentes</h2>
+    <div class="mt-8 space-y-3" id="faqList"></div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="px-4 pb-16">
+    <div class="max-w-6xl mx-auto rounded-3xl bg-ink text-white px-6 py-12 sm:px-12 grid md:grid-cols-[1.3fr_1fr] gap-8 items-center">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="text-wrap:balance">¿Empezamos a cuidar tu reputación?</h2>
+        <p class="mt-3 text-soft max-w-xl">Cuéntanos qué negocio tienes y cuántas mesas, cabinas o personas en el equipo. Te decimos qué soportes necesitas y cuánto cuesta la implantación.</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <a href="https://wa.me/34603603668?text=Hola%2C%20me%20interesa%20EscudoRese%C3%B1as%20para%20mi%20negocio" rel="noopener" class="text-center bg-[#25d366] hover:bg-[#1fb857] text-ink font-extrabold rounded-full px-6 py-4">Escríbenos por WhatsApp · 603 603 668</a>
+        <a href="https://movida360.eu/contacto/" class="text-center border border-white/60 hover:border-m font-bold rounded-full px-6 py-3.5">Formulario de contacto</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOVIDA 360 -->
+  <section id="movida" class="bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-14">
+      <h2 class="text-2xl font-extrabold text-center">Más de Movida 360 para tu negocio</h2>
+      <p class="mt-2 text-mute text-center max-w-2xl mx-auto">Somos una agencia de Valencia especializada en que los negocios locales se vean y se elijan en Google.</p>
+      <div class="mt-8 grid md:grid-cols-2 gap-4">
+        <a href="https://movida360.eu/tours-virtuales/" class="rounded-2xl border border-slate-200 p-6 hover:border-m"><h3 class="text-lg font-extrabold">Tours virtuales 360°</h3><p class="mt-1 text-sm text-mute">Muestra tu local por dentro en Google Maps y Street View. Fotógrafos Google Street View Trusted desde 2020.</p><span class="mt-3 inline-block font-bold text-m">Ver tours virtuales →</span></a>
+        <a href="https://movida360.eu/marketing-digital/" class="rounded-2xl border border-slate-200 p-6 hover:border-m"><h3 class="text-lg font-extrabold">Marketing digital</h3><p class="mt-1 text-sm text-mute">Diseño web, SEO local para aparecer en Google Maps, redes sociales y fotografía.</p><span class="mt-3 inline-block font-bold text-m">Ver marketing digital →</span></a>
+      </div>
+      <p class="mt-6 text-center text-sm"><a href="https://movida360.eu/marketing-digital/seo-local-valencia/" class="text-mute underline hover:text-ink">Cómo influyen las reseñas en el SEO local →</a></p>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-sm text-mute flex flex-wrap justify-between gap-3">
+      <span>© EscudoReseñas es un servicio de Movida 360 · Torrent (Valencia) · info@movida360.eu</span>
+      <span class="flex gap-4"><a href="https://movida360.eu/" class="hover:text-ink">Inicio</a><a href="https://movida360.eu/tours-virtuales/" class="hover:text-ink">Tours 360°</a><a href="https://movida360.eu/marketing-digital/" class="hover:text-ink">Marketing</a></span>
+    </div>
+  </footer>
+</div>
+</main>
+
+
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-white text-ink text-sm font-semibold rounded-full px-5 py-2.5 shadow-xl" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var safe = function (fn) { try { return fn(); } catch (e) { console.error(e); } };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var BASE_URL = 'https://movida360.eu/herramientas/resenas/';
+  var API = '/app/api/gratis.php?accion=valoracion', API_VERIFY = '/app/api/gratis.php?accion=verificar';
+
+  /* ================================================================ CAPA DE DATOS
+     Hoy: localStorage. Mañana: Supabase o Firebase con la MISMA interfaz
+     (list, add, update, remove), así el resto del código no cambia.
+
+     Ejemplo para Supabase (tabla "resenas" con columnas id, business, rating,
+     comment, contact, status, source, created_at; política de inserción pública
+     y de lectura solo para el dueño autenticado):
+
+       const sb = supabase.createClient(URL_PROYECTO, CLAVE_PUBLICA_ANON);
+       const SupabaseStore = {
+         async list(business) { const { data } = await sb.from('resenas').select('*').eq('business', business).order('created_at', { ascending: false }); return data || []; },
+         async add(r)         { await sb.from('resenas').insert(r); return r; },
+         async update(id, p)  { await sb.from('resenas').update(p).eq('id', id); },
+         async remove(id)     { await sb.from('resenas').delete().eq('id', id); }
+       };
+
+     Con eso, las valoraciones hechas desde el móvil del cliente también
+     llegarían a la bandeja (hoy llegan por WhatsApp o email). */
+  var LocalStore = {
+    key: 'm360_resenas_v1',
+    read: function () { try { return JSON.parse(localStorage.getItem(this.key)) || []; } catch (e) { return []; } },
+    write: function (a) { try { localStorage.setItem(this.key, JSON.stringify(a)); return true; } catch (e) { return false; } },
+    list: function (business) { var a = this.read(); return Promise.resolve(business ? a.filter(function (r) { return r.business === business; }) : a); },
+    add: function (r) { var a = this.read(); a.unshift(r); return Promise.resolve(this.write(a) ? r : null); },
+    update: function (id, patch) { var a = this.read().map(function (r) { return r.id === id ? Object.assign({}, r, patch) : r; }); return Promise.resolve(this.write(a)); },
+    remove: function (id) { return Promise.resolve(this.write(this.read().filter(function (r) { return r.id !== id; }))); }
+  };
+  var Store = LocalStore;
+
+  var CfgStore = {
+    key: 'm360_resenas_cfg_v1',
+    get: function () { try { return JSON.parse(localStorage.getItem(this.key)) || {}; } catch (e) { return {}; } },
+    set: function (c) { try { localStorage.setItem(this.key, JSON.stringify(c)); return true; } catch (e) { return false; } }
+  };
+
+  /* ================================================================ VALIDACIÓN */
+  // Solo se aceptan enlaces de Google: evita que alguien use esta página para redirigir a webs falsas
+  function safeGoogle(u) {
+    try {
+      var x = new URL(String(u).trim());
+      if (x.protocol !== 'https:') return null;
+      var h = x.hostname.toLowerCase();
+      if (/(^|\.)google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(h) || h === 'g.page' || h === 'maps.app.goo.gl' || h === 'goo.gl' || h === 'g.co') return x.href;
+    } catch (e) {}
+    return null;
+  }
+  var cleanWa = function (v) { var d = String(v || '').replace(/\D/g, ''); if (/^[6789]\d{8}$/.test(d)) d = '34' + d; return /^\d{8,15}$/.test(d) ? d : ''; };
+  var cleanEmail = function (v) { v = String(v || '').trim(); return /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v) ? v : ''; };
+  var cleanName = function (v) { return String(v || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 80); };
+  var uid = function () { return (Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); };
+
+  /* ================================================================ UTILIDADES */
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.add('hidden'); }, 2600);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); return ok;
+  }
+  function contactKind(c) {
+    c = String(c || '').trim();
+    if (cleanEmail(c)) return { type: 'email', value: cleanEmail(c) };
+    var w = cleanWa(c); if (w) return { type: 'wa', value: w };
+    return null;
+  }
+  var waUrl = function (num, text) { return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text); };
+  var mailUrl = function (to, subject, body) { return 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); };
+  var starsTxt = function (n) { return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); };
+  var STAR_SVG = '<svg viewBox="0 0 24 24" class="w-11 h-11 sm:w-12 sm:h-12" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+
+  /* ================================================================ WIDGET DEL CLIENTE
+     cfg: { id, n, g, t, w, e, logo }   opts: { save: bool, source: 'mostrador'|'prueba' } */
+  function mountWidget(root, cfg, opts) {
+    var state = { rating: 0, comment: '' };
+    var card = function (inner) { return '<div class="bg-white text-ink rounded-3xl shadow-2xl p-6 sm:p-8 text-center">' + inner + '</div>'; };
+    var head = function () {
+      return (cfg.logo ? '<img src="' + esc(cfg.logo) + '" alt="' + esc(cfg.n) + '" class="mx-auto mb-3 h-16 max-w-[180px] object-contain">' : '') +
+        '<p class="text-xs font-bold tracking-[.18em] uppercase text-m">' + esc(cfg.n || 'Tu negocio') + '</p>';
+    };
+    var btnMain = 'inline-flex items-center justify-center w-full rounded-full bg-m hover:bg-m2 text-white font-bold px-6 py-3.5 disabled:opacity-40 disabled:cursor-not-allowed';
+    var btnAlt = 'inline-flex items-center justify-center w-full rounded-full border-2 border-ink/15 hover:border-m text-ink font-bold px-6 py-3';
+
+    function step1() {
+      root.innerHTML = card(head() +
+        '<h2 class="mt-2 text-2xl font-extrabold leading-snug">¿Qué tal ha sido tu experiencia?</h2>' +
+        '<div class="mt-5 flex justify-center gap-1" role="radiogroup" aria-label="Valoración de 1 a 5 estrellas">' +
+        [1, 2, 3, 4, 5].map(function (i) { return '<button type="button" role="radio" aria-checked="false" aria-label="' + i + (i === 1 ? ' estrella' : ' estrellas') + '" data-s="' + i + '" class="star-btn text-slate-300 p-0.5">' + STAR_SVG + '</button>'; }).join('') +
+        '</div><p class="js-label mt-2 h-5 text-sm text-slate-500"></p>' +
+        '<label class="block mt-4 text-left"><span class="text-sm font-semibold">Cuéntanos más <span class="font-normal text-slate-500">(opcional)</span></span>' +
+        '<textarea class="js-comment mt-1 w-full rounded-2xl border border-slate-300 px-4 py-3 text-base focus:border-m focus:outline-none" rows="3" maxlength="1000" placeholder="¿Qué es lo que más te ha gustado?"></textarea></label>' +
+        '<button type="button" class="js-send mt-4 ' + btnMain + '" disabled>Enviar valoración</button>');
+      var labels = ['', 'Muy mal', 'Mejorable', 'Normal', 'Muy bien', '¡Excelente!'];
+      var btns = root.querySelectorAll('.star-btn');
+      var paint = function (n) { btns.forEach(function (b) { var on = +b.dataset.s <= n; b.classList.toggle('text-star', on); b.classList.toggle('text-slate-300', !on); }); };
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.rating = +b.dataset.s; paint(state.rating);
+          btns.forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
+          root.querySelector('.js-label').textContent = labels[state.rating];
+          root.querySelector('.js-send').disabled = false;
+          root.querySelector('.js-comment').placeholder = state.rating >= cfg.t ? '¿Qué es lo que más te ha gustado?' : '¿Qué podemos mejorar?';
+        });
+        b.addEventListener('mouseenter', function () { paint(+b.dataset.s); });
+        b.addEventListener('mouseleave', function () { paint(state.rating); });
+        b.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var n = Math.min(5, Math.max(1, (state.rating || 0) + (e.key === 'ArrowRight' ? 1 : -1))); btns[n - 1].click(); btns[n - 1].focus(); }
+        });
+      });
+      root.querySelector('.js-send').addEventListener('click', function () {
+        state.comment = root.querySelector('.js-comment').value.trim().slice(0, 1000);
+        if (state.rating >= cfg.t) high(); else low();
+      });
+    }
+
+    function high() {
+      var hasC = !!state.comment;
+      if (opts.save) Store.add({ id: uid(), business: cfg.id, rating: state.rating, comment: state.comment, contact: '', status: 'google', source: opts.source, createdAt: new Date().toISOString() });
+      var go = function () { if (hasC) copyText(state.comment); };
+      root.innerHTML = card(head() +
+        '<div class="mt-3 text-5xl" aria-hidden="true">🎉</div>' +
+        '<h2 class="mt-2 text-2xl font-extrabold">¡Muchas gracias!</h2>' +
+        '<p class="mt-2 text-slate-600">' + (hasC ? 'Hemos copiado tu comentario. En Google solo tienes que <b>pegarlo</b> y elegir las estrellas: te llevará un minuto.' : '¿Nos ayudas contándolo en Google? Te llevará un minuto y a nosotros nos ayuda muchísimo.') + '</p>' +
+        '<a href="' + esc(cfg.g) + '" target="_blank" rel="noopener" class="js-google mt-5 ' + btnMain + '">Publicar mi reseña en Google</a>' +
+        (hasC ? '<button type="button" class="js-copy mt-2 text-sm text-slate-500 underline">Copiar otra vez mi comentario</button>' : ''));
+      go();
+      root.querySelector('.js-google').addEventListener('click', go);
+      var c = root.querySelector('.js-copy'); if (c) c.addEventListener('click', function () { go(); toast('Comentario copiado'); });
+    }
+
+    function low() {
+      var remote = !opts.save && cfg.e && cfg.k;
+      root.innerHTML = card(head() +
+        '<h2 class="mt-2 text-2xl font-extrabold">Gracias por contárnoslo</h2>' +
+        '<p class="mt-2 text-slate-600">Sentimos que no haya sido perfecto. ' + (opts.save || remote ? 'Tu opinión le llega <b>solo al responsable</b> de ' + esc(cfg.n) + ' para solucionarlo.' : 'Puedes comentarlo directamente con el equipo de ' + esc(cfg.n) + '.') + '</p>' +
+        (opts.save || remote ?
+          (state.comment ? '' : '<textarea class="js-com mt-4 w-full rounded-2xl border border-slate-300 px-4 py-3 text-base focus:border-m focus:outline-none" rows="3" maxlength="1000" placeholder="¿Qué podemos mejorar?"></textarea>') +
+          '<label class="block mt-3 text-left"><span class="text-sm font-semibold">Tu teléfono o email <span class="font-normal text-slate-500">(opcional, para que te respondan)</span></span>' +
+          '<input class="js-contact mt-1 w-full rounded-2xl border border-slate-300 px-4 py-3 text-base focus:border-m focus:outline-none" autocomplete="email" placeholder="600 000 000 o tu@email.com"></label>' +
+          '<p class="js-err mt-1 min-h-[1.25rem] text-left text-sm text-red-600" role="alert"></p>' +
+          '<button type="button" class="js-save mt-1 ' + btnMain + '">Enviar</button>' +
+          '<p class="mt-3 text-xs text-slate-500">Si dejas tu contacto, lo usarán solo para responder a esta opinión. Responsable: ' + esc(cfg.n) + '.</p>' : '') +
+        '<p class="mt-4 text-sm text-slate-500">¿Prefieres dejar tu opinión en público? <a href="' + esc(cfg.g) + '" target="_blank" rel="noopener" class="underline">Escríbela en Google</a></p>');
+      var done = function (contact) {
+        root.innerHTML = card(head() + '<div class="mt-3 text-5xl" aria-hidden="true">🤝</div><h2 class="mt-2 text-2xl font-extrabold">Gracias por tu opinión</h2><p class="mt-2 text-slate-600">' + esc(cfg.n) + ' ya la tiene' + (contact ? ' y te contactará pronto' : '') + '.</p>' +
+          (opts.save ? '<button type="button" class="js-again mt-5 ' + btnAlt + '">Nueva valoración</button>' : ''));
+        var a = root.querySelector('.js-again'); if (a) a.addEventListener('click', function () { state = { rating: 0, comment: '' }; step1(); });
+      };
+      var s = root.querySelector('.js-save');
+      if (s) s.addEventListener('click', function () {
+        var ce = root.querySelector('.js-com'); if (ce) state.comment = ce.value.trim().slice(0, 1000);
+        var c = root.querySelector('.js-contact').value.trim(), err = root.querySelector('.js-err');
+        if (c && !contactKind(c)) { err.textContent = 'Revisa el teléfono o el email.'; return; }
+        if (!c && !state.comment) { err.textContent = 'Escribe qué ha pasado o déjanos tu contacto.'; return; }
+        err.textContent = '';
+        if (opts.save) {
+          Store.add({ id: uid(), business: cfg.id, rating: state.rating, comment: state.comment, contact: c, status: 'pendiente', source: opts.source, createdAt: new Date().toISOString() })
+            .then(function (ok) { if (!ok) toast('No se ha podido guardar en este navegador'); done(c); if (opts.onSaved) opts.onSaved(); });
+          return;
+        }
+        s.disabled = true; s.textContent = 'Enviando…';
+        fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ e: cfg.e, k: cfg.k, n: cfg.n, s: state.rating, c: state.comment, contacto: c }) })
+          .then(function (r) { return r.json(); })
+          .then(function (r) { if (r && r.ok) done(c); else throw new Error((r && r.error) || ''); })
+          .catch(function (e) { err.textContent = (e && e.message) || 'No se ha podido enviar. Inténtalo de nuevo.'; s.disabled = false; s.textContent = 'Enviar'; });
+      });
+    }
+
+    if (opts.save && cfg.n && opts.source === 'mostrador') {
+      // En el mostrador, tras dar las gracias vuelve solo al inicio para el siguiente cliente
+      root.addEventListener('click', function (e) {
+        if (e.target.closest('.js-google')) setTimeout(function () { state = { rating: 0, comment: '' }; step1(); }, 15000);
+      });
+    }
+    step1();
+    return { reset: function () { state = { rating: 0, comment: '' }; step1(); } };
+  }
+
+  /* ================================================================ ENLACES */
+  function buildLink(cfg, kiosk) {
+    var base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : BASE_URL;
+    var q = new URLSearchParams();
+    q.set('n', cfg.n); q.set('g', cfg.g); q.set('t', String(cfg.t));
+    if (cfg.e && cfg.k) { q.set('e', cfg.e); q.set('k', cfg.k); }
+    q.set('b', cfg.id);
+    if (kiosk) q.set('k', '1');
+    return base + '?' + q.toString();
+  }
+
+  /* ================================================================ MODO CLIENTE */
+  function startClient() {
+    var robots = $('robots'); if (robots) robots.setAttribute('content', 'noindex,follow');
+    var q = new URLSearchParams(location.search);
+    var g = safeGoogle(q.get('g'));
+    var root = $('clientWidget');
+    if (!g) {
+      root.innerHTML = '<div class="bg-white text-ink rounded-3xl p-8 text-center"><h1 class="text-xl font-extrabold">Este enlace no es válido</h1><p class="mt-2 text-slate-600">Pide al negocio que revise su código QR o su tarjeta.</p></div>';
+      return;
+    }
+    var kiosk = q.get('k') === '1';
+    var saved = CfgStore.get();
+    var cfg = { id: String(q.get('b') || '').slice(0, 40), n: cleanName(q.get('n')) || 'nuestro negocio', g: g, t: q.get('t') === '4' ? 4 : 5, e: cleanEmail(q.get('e')), k: String(q.get('k') || '').replace(/[^a-f0-9]/g, '').slice(0, 24) };
+    if (kiosk && saved.id && saved.id === cfg.id && saved.logo) cfg.logo = saved.logo;
+    document.title = 'Valora tu experiencia en ' + cfg.n;
+    mountWidget(root, cfg, { save: kiosk, source: 'mostrador' });
+  }
+
+  /* ================================================================ MODO DUEÑO */
+  function startOwner() {
+    var cfg = Object.assign({ id: uid(), n: '', g: '', t: 5, e: '', k: '', ve: '', logo: '' }, CfgStore.get());
+    // Vuelta desde el email de confirmación
+    (function () {
+      var u = new URLSearchParams(location.search);
+      if (u.get('verificado') === '1' && cleanEmail(u.get('ve')) && /^[a-f0-9]{24}$/.test(u.get('vk') || '')) {
+        cfg.e = cfg.ve = cleanEmail(u.get('ve')); cfg.k = u.get('vk'); CfgStore.set(cfg);
+        setTimeout(function () { toast('Email confirmado ✓ Ya tienes tu QR'); }, 300);
+      } else if (u.get('verificado') === '0') setTimeout(function () { toast('El enlace de confirmación no es válido o ya se usó'); }, 300);
+      if (u.get('verificado')) history.replaceState(null, '', location.pathname + '#herramienta');
+    })();
+    if (!cfg.id) cfg.id = uid();
+    var preview = null, qrReady = false, lastLink = '';
+
+    // Rellenar formulario
+    $('fName').value = cfg.n; $('fGoogle').value = cfg.g; $('fEmail').value = cfg.e;
+    document.querySelectorAll('input[name=thr]').forEach(function (r) { r.checked = +r.value === +cfg.t; });
+    showLogo();
+
+    function verified() { return !!(cfg.e && cfg.k && cfg.ve === cfg.e); }
+    function valid() { return !!(cleanName(cfg.n) && safeGoogle(cfg.g) && verified()); }
+    function paintVerify() {
+      var m = $('verifyMsg'), b = $('verifyBtn');
+      if (verified()) { m.className = 'mt-1 text-xs text-emerald-300'; m.textContent = '✓ Email confirmado: las valoraciones bajas te llegarán aquí.'; b.classList.add('hidden'); }
+      else { b.classList.remove('hidden'); if (!m.dataset.sent) { m.className = 'mt-1 text-xs text-soft'; m.textContent = 'Aquí te llegan, en privado, las valoraciones bajas de tus clientes. Te enviamos un email para confirmarlo; después se genera tu QR.'; } }
+    }
+    $('verifyBtn').addEventListener('click', function () {
+      var em = cleanEmail($('fEmail').value), m = $('verifyMsg'), b = $('verifyBtn');
+      if (!em) { m.className = 'mt-1 text-xs text-red-300'; m.textContent = 'Escribe un email válido.'; return; }
+      b.disabled = true; b.textContent = 'Enviando…';
+      fetch(API_VERIFY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, negocio: cleanName($('fName').value) }) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r || !r.ok) throw new Error((r && r.error) || '');
+          m.dataset.sent = '1'; m.className = 'mt-1 text-xs text-amber-300';
+          m.textContent = 'Te hemos enviado un email a ' + em + '. Pulsa «Confirmar mi email» y volverás aquí con tu QR listo. Mira también en spam.';
+        })
+        .catch(function (e) { m.className = 'mt-1 text-xs text-red-300'; m.textContent = (e && e.message) || 'No se ha podido enviar. Inténtalo más tarde.'; })
+        .then(function () { b.disabled = false; b.textContent = 'Reenviar'; });
+    });
+
+    function readForm() {
+      cfg.n = cleanName($('fName').value);
+      cfg.g = $('fGoogle').value.trim();
+      cfg.t = +(document.querySelector('input[name=thr]:checked') || { value: 5 }).value;
+      cfg.e = cleanEmail($('fEmail').value);
+      CfgStore.set(cfg); paintVerify();
+      var msg = $('cfgMsg'), gOk = safeGoogle(cfg.g);
+      $('fGoogle').classList.toggle('border-red-500', !!cfg.g && !gOk);
+      if (cfg.g && !gOk) { msg.className = 'text-sm min-h-[1.25rem] text-red-300'; msg.textContent = 'El enlace tiene que ser de Google (g.page, google.com, maps.app.goo.gl…).'; }
+      else if ($('fEmail').value.trim() && !cfg.e) { msg.className = 'text-sm min-h-[1.25rem] text-red-300'; msg.textContent = 'Revisa el email.'; }
+      else if (cleanName(cfg.n) && gOk && !verified()) { msg.className = 'text-sm min-h-[1.25rem] text-amber-300'; msg.textContent = 'Confirma tu email para generar el QR.'; }
+      else if (valid()) { msg.className = 'text-sm min-h-[1.25rem] text-emerald-300'; msg.textContent = '✓ Guardado en este navegador.'; }
+      else msg.textContent = '';
+    }
+
+    var timer;
+    function refresh() { clearTimeout(timer); timer = setTimeout(function () { safe(readForm); safe(updateOutputs); }, 180); }
+    $('cfgForm').addEventListener('input', refresh);
+    $('cfgForm').addEventListener('change', refresh);
+    $('cfgForm').addEventListener('focusout', refresh);
+    $('cfgForm').addEventListener('paste', function () { setTimeout(refresh, 50); });
+    // Algunos navegadores autorrellenan sin avisar: se comprueba el formulario cada segundo
+    var formSig = '';
+    setInterval(function () { var sg = [$('fName').value, $('fGoogle').value, $('fEmail').value].join('|'); if (sg !== formSig) { formSig = sg; refresh(); } }, 1000);
+    $('cfgForm').addEventListener('submit', function (e) { e.preventDefault(); });
+
+    // Logo: se reduce a 256 px para que quepa en el navegador
+    $('fLogo').addEventListener('change', function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      if (!/^image\//.test(f.type)) { toast('Elige una imagen'); return; }
+      var rd = new FileReader();
+      rd.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var s = Math.min(1, 256 / Math.max(im.width, im.height));
+          var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * s)); c.height = Math.max(1, Math.round(im.height * s));
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          cfg.logo = c.toDataURL('image/png');
+          if (!CfgStore.set(cfg)) toast('El logo es demasiado grande para guardarlo');
+          showLogo(); updateOutputs();
+        };
+        im.onerror = function () { toast('No se ha podido leer la imagen'); };
+        im.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+      this.value = '';
+    });
+    $('logoDel').addEventListener('click', function () { cfg.logo = ''; CfgStore.set(cfg); showLogo(); updateOutputs(); });
+    function showLogo() {
+      $('logoPrev').classList.toggle('hidden', !cfg.logo); $('logoDel').classList.toggle('hidden', !cfg.logo);
+      if (cfg.logo) $('logoPrev').src = cfg.logo; else $('logoPrev').removeAttribute('src');
+    }
+
+    // QR
+    function makeQr(text, size) {
+      return new Promise(function (resolve, reject) {
+        if (!window.QRCode) return reject(new Error('qr'));
+        var holder = document.createElement('div');
+        new window.QRCode(holder, { text: text, width: size, height: size, colorDark: '#18202c', colorLight: '#ffffff', correctLevel: window.QRCode.CorrectLevel.H });
+        var cv = holder.querySelector('canvas');
+        if (cv) return resolve(cv);
+        var img = holder.querySelector('img');
+        if (img) { img.onload = function () { var c = document.createElement('canvas'); c.width = c.height = size; c.getContext('2d').drawImage(img, 0, 0, size, size); resolve(c); }; return; }
+        reject(new Error('qr'));
+      });
+    }
+    function loadImg(src) { return new Promise(function (res) { if (!src) return res(null); var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; }); }
+    function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    function fitFont(ctx, text, weight, max, min, width) { var s = max; do { ctx.font = weight + ' ' + s + 'px system-ui, -apple-system, Segoe UI, Roboto, sans-serif'; s -= 2; } while (ctx.measureText(text).width > width && s > min); }
+
+    function drawLogoOnQr(ctx, logo, x, y, qrSize) {
+      if (!logo) return;
+      var box = qrSize * 0.22, pad = box * 0.12;
+      var bx = x + (qrSize - box) / 2, by = y + (qrSize - box) / 2;
+      ctx.fillStyle = '#ffffff'; roundRect(ctx, bx, by, box, box, box * 0.18); ctx.fill();
+      var s = Math.min((box - pad * 2) / logo.width, (box - pad * 2) / logo.height);
+      var w = logo.width * s, h = logo.height * s;
+      ctx.drawImage(logo, bx + (box - w) / 2, by + (box - h) / 2, w, h);
+    }
+
+    function renderCard(link) {
+      return Promise.all([makeQr(link, 1000), loadImg(cfg.logo)]).then(function (r) {
+        var qr = r[0], logo = r[1];
+        var W = 1240, H = 1754; // A5/A4 en vertical
+        var c = $('qrCard'); c.width = W; c.height = H;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#18202c'; ctx.fillRect(0, 0, W, 330);
+        ctx.fillStyle = '#c3317d'; ctx.fillRect(0, 330, W, 14);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff';
+        fitFont(ctx, cfg.n, '800', 88, 40, W - 140); ctx.fillText(cfg.n, W / 2, 160);
+        ctx.fillStyle = '#f5b301'; ctx.font = '64px system-ui, sans-serif'; ctx.fillText('★★★★★', W / 2, 262);
+        ctx.fillStyle = '#18202c'; fitFont(ctx, '¿Qué tal tu experiencia?', '800', 72, 40, W - 140); ctx.fillText('¿Qué tal tu experiencia?', W / 2, 470);
+        ctx.fillStyle = '#4a5568'; ctx.font = '500 44px system-ui, sans-serif'; ctx.fillText('Escanea el código con la cámara del móvil', W / 2, 545);
+        var qs = 860, qx = (W - qs) / 2, qy = 600;
+        ctx.imageSmoothingEnabled = false; ctx.drawImage(qr, qx, qy, qs, qs); ctx.imageSmoothingEnabled = true;
+        drawLogoOnQr(ctx, logo, qx, qy, qs);
+        ctx.fillStyle = '#18202c'; ctx.font = '700 46px system-ui, sans-serif'; ctx.fillText('Tu opinión nos ayuda a mejorar', W / 2, 1570);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '500 26px system-ui, sans-serif'; ctx.fillText('QR creado con movida360.eu', W / 2, 1690);
+        return { qr: qr, logo: logo };
+      });
+    }
+
+    var parts = null;
+    function updateOutputs() {
+      var ok = valid();
+      $('qrEmpty').classList.toggle('hidden', ok); $('qrPrev').classList.toggle('hidden', !ok);
+      ['dlCard', 'dlQr', 'copyLink', 'nfcWrite'].forEach(function (id) { $(id).disabled = !ok; });
+      var k = $('kioskLink'); k.classList.toggle('pointer-events-none', !ok); k.classList.toggle('opacity-40', !ok);
+      var pcfg = Object.assign({}, cfg, { g: safeGoogle(cfg.g) || 'https://www.google.com/' });
+      paintVerify();
+      if (preview) preview.update(pcfg);
+      if (!ok) { $('linkOut').value = ''; qrReady = false; return; }
+      lastLink = buildLink(cfg, false);
+      $('linkOut').value = lastLink;
+      k.href = buildLink(cfg, true);
+      renderCard(lastLink).then(function (p) {
+        parts = p; qrReady = true;
+        try { $('qrPrev').src = $('qrCard').toDataURL('image/png'); } catch (e) { console.error(e); }
+        $('qrEmpty').classList.add('hidden'); $('qrPrev').classList.remove('hidden');
+      }, function () {
+        $('qrEmpty').textContent = 'No se ha podido cargar el generador de QR. Revisa tu conexión y recarga la página.';
+        $('qrEmpty').classList.remove('hidden'); $('qrPrev').classList.add('hidden');
+      });
+    }
+
+    function slug(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'negocio'; }
+    function download(canvas, name) {
+      var a = document.createElement('a'); a.download = name; a.href = canvas.toDataURL('image/png');
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    $('dlCard').addEventListener('click', function () { if (qrReady) { download($('qrCard'), 'cartel-resenas-' + slug(cfg.n) + '.png'); toast('Cartel descargado ✓'); } });
+    $('dlQr').addEventListener('click', function () {
+      if (!qrReady || !parts) return;
+      var s = 1000, m = 80, c = document.createElement('canvas'); c.width = c.height = s + m * 2;
+      var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.imageSmoothingEnabled = false; ctx.drawImage(parts.qr, m, m, s, s); ctx.imageSmoothingEnabled = true;
+      drawLogoOnQr(ctx, parts.logo, m, m, s);
+      download(c, 'qr-resenas-' + slug(cfg.n) + '.png'); toast('Código QR descargado ✓');
+    });
+    $('copyLink').addEventListener('click', function () { copyText(lastLink).then(function (ok) { toast(ok ? 'Enlace copiado ✓' : 'Cópialo manualmente'); }); });
+
+    // NFC: grabación directa solo en Android con Chrome; en el resto, instrucciones
+    if ('NDEFReader' in window) {
+      $('nfcWrite').classList.remove('hidden');
+      $('nfcMsg').textContent = 'Pulsa «Grabar tarjeta NFC» y acerca la tarjeta a la parte trasera del móvil.';
+      $('nfcWrite').addEventListener('click', function () {
+        safe(function () {
+          var nd = new window.NDEFReader();
+          $('nfcMsg').textContent = 'Acerca la tarjeta NFC al móvil…';
+          nd.write({ records: [{ recordType: 'url', data: lastLink }] })
+            .then(function () { $('nfcMsg').textContent = '✓ Tarjeta grabada. Pruébala acercándola a otro móvil.'; toast('Tarjeta NFC grabada ✓'); })
+            .catch(function (e) { $('nfcMsg').textContent = e && e.name === 'NotAllowedError' ? 'Necesitamos permiso para usar el NFC del móvil.' : 'No se ha podido grabar. Comprueba que el NFC está activado y vuelve a intentarlo.'; });
+        });
+      });
+    }
+
+    // Vista previa (guarda las valoraciones de prueba en la bandeja)
+    var pRoot = $('previewWidget');
+    preview = {
+      w: null,
+      sig: '',
+      update: function (c) {
+        // Solo se reinicia la prueba si cambia algo que el cliente ve
+        var sig = JSON.stringify([c.n, c.g, c.t, c.logo]);
+        if (this.w && sig === this.sig) return;
+        this.sig = sig; this.w = mountWidget(pRoot, c, { save: true, source: 'prueba', onSaved: renderInbox });
+      }
+    };
+    $('resetPreview').addEventListener('click', function () { if (preview.w) preview.w.reset(); });
+
+    /* ---------------------------------------------- Bandeja */
+    var filter = 'pendiente';
+    var LABEL = { pendiente: ['Pendiente', 'bg-amber-400/15 text-amber-300'], invitada: ['Invitada a Google', 'bg-sky-400/15 text-sky-300'], archivada: ['Archivada', 'bg-slate-400/15 text-slate-300'], google: ['Enviada a Google', 'bg-emerald-400/15 text-emerald-300'] };
+    document.querySelectorAll('.filter').forEach(function (b) { b.addEventListener('click', function () { filter = b.dataset.f; renderInbox(); }); });
+
+    function renderInbox() {
+      Store.list().then(function (all) {
+        var retained = all.filter(function (r) { return r.status !== 'google'; });
+        var stats = [
+          ['Valoraciones', all.length],
+          ['Enviadas a Google', all.filter(function (r) { return r.status === 'google'; }).length],
+          ['Pendientes', all.filter(function (r) { return r.status === 'pendiente'; }).length],
+          ['Nota media', all.length ? (all.reduce(function (s, r) { return s + r.rating; }, 0) / all.length).toFixed(1) + ' ★' : '—']
+        ];
+        $('stats').innerHTML = stats.map(function (s) { return '<div class="bg-card border border-line rounded-2xl p-4"><p class="text-2xl font-extrabold">' + s[1] + '</p><p class="text-xs text-soft">' + s[0] + '</p></div>'; }).join('');
+        document.querySelectorAll('.filter').forEach(function (b) { var on = b.dataset.f === filter; b.classList.toggle('bg-m', on); b.classList.toggle('border-m', on); });
+        var list = filter === 'todas' ? all : retained.filter(function (r) { return r.status === filter; });
+        if (!list.length) {
+          $('inbox').innerHTML = '<div class="md:col-span-2 rounded-2xl border border-dashed border-line p-8 text-center text-soft text-sm">' +
+            (all.length ? 'No hay valoraciones en esta vista.' : 'Aún no hay valoraciones. Prueba la vista del cliente con una nota baja o carga los ejemplos.') + '</div>';
+          return;
+        }
+        $('inbox').innerHTML = list.map(function (r) {
+          var k = contactKind(r.contact), lb = LABEL[r.status] || LABEL.pendiente;
+          var d = new Date(r.createdAt);
+          var canAct = r.status !== 'google';
+          return '<article class="bg-card border border-line rounded-2xl p-5 flex flex-col gap-3" data-id="' + esc(r.id) + '">' +
+            '<div class="flex items-start justify-between gap-3"><div><p class="text-star text-xl tracking-wider" aria-label="' + r.rating + ' de 5 estrellas">' + starsTxt(r.rating) + '</p>' +
+            '<p class="text-xs text-soft">' + esc(d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })) + ' · ' + esc(d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })) + ' · ' + esc(r.source || '') + '</p></div>' +
+            '<span class="shrink-0 text-xs font-semibold rounded-full px-2.5 py-1 ' + lb[1] + '">' + lb[0] + '</span></div>' +
+            '<p class="text-sm ' + (r.comment ? '' : 'text-soft italic') + '">' + (r.comment ? '«' + esc(r.comment) + '»' : 'Sin comentario') + '</p>' +
+            (r.contact ? '<p class="text-sm text-soft">Contacto: <b class="text-white">' + esc(r.contact) + '</b></p>' : '') +
+            (canAct ? '<div class="flex flex-wrap gap-2 pt-1">' +
+              (k ? '<button data-a="contact" class="act bg-m hover:bg-m2 rounded-full px-3.5 py-1.5 text-xs font-bold">' + (k.type === 'wa' ? 'Contactar por WhatsApp' : 'Contactar por email') + '</button>' : '') +
+              (k ? '<button data-a="invite" class="act border border-line hover:border-m rounded-full px-3.5 py-1.5 text-xs font-bold">Invitar a Google</button>' : '') +
+              (r.status === 'archivada' ? '<button data-a="restore" class="act border border-line hover:border-m rounded-full px-3.5 py-1.5 text-xs font-bold">Recuperar</button>'
+                : '<button data-a="archive" class="act border border-line hover:border-m rounded-full px-3.5 py-1.5 text-xs font-bold">Archivar</button>') +
+              '<button data-a="delete" class="act text-soft hover:text-white underline px-1 text-xs">Eliminar</button></div>' : '') +
+            '</article>';
+        }).join('');
+      });
+    }
+
+    $('inbox').addEventListener('click', function (e) {
+      var b = e.target.closest('.act'); if (!b) return;
+      var id = b.closest('article').dataset.id;
+      Store.list().then(function (all) {
+        var r = all.find(function (x) { return x.id === id; }); if (!r) return;
+        var k = contactKind(r.contact), a = b.dataset.a, g = safeGoogle(cfg.g);
+        var name = cfg.n || 'nuestro negocio';
+        if (a === 'contact' && k) {
+          var t = 'Hola, te escribimos de ' + name + '. Gracias por tu valoración. Sentimos que tu experiencia no fuera la que esperabas y nos gustaría saber qué pasó para solucionarlo. ¿Podemos hablar?';
+          if (k.type === 'wa') window.open(waUrl(k.value, t), '_blank', 'noopener'); else location.href = mailUrl(k.value, 'Tu valoración de ' + name, t);
+        } else if (a === 'invite' && k) {
+          if (!g) { toast('Primero añade tu enlace de reseñas de Google arriba'); return; }
+          var t2 = 'Hola, te escribimos de ' + name + '. Gracias de nuevo por tu opinión y por darnos la oportunidad de mejorar. Si te apetece, puedes compartir tu experiencia en Google aquí: ' + g;
+          if (k.type === 'wa') window.open(waUrl(k.value, t2), '_blank', 'noopener'); else location.href = mailUrl(k.value, 'Tu opinión sobre ' + name, t2);
+          Store.update(id, { status: 'invitada' }).then(renderInbox);
+        } else if (a === 'archive') Store.update(id, { status: 'archivada' }).then(renderInbox);
+        else if (a === 'restore') Store.update(id, { status: 'pendiente' }).then(renderInbox);
+        else if (a === 'delete') { if (confirm('¿Eliminar esta valoración? No se puede deshacer.')) Store.remove(id).then(renderInbox); }
+      });
+    });
+
+    $('loadDemo').addEventListener('click', function () {
+      var now = Date.now();
+      Promise.all([
+        Store.add({ id: uid(), business: cfg.id, rating: 4, comment: 'Todo muy rico y el trato genial, pero tardaron un poco en traer los postres.', contact: '600 123 456', status: 'pendiente', source: 'ejemplo', createdAt: new Date(now - 3600e3).toISOString() }),
+        Store.add({ id: uid(), business: cfg.id, rating: 3, comment: 'El servicio fue correcto, aunque la música estaba demasiado alta para hablar.', contact: 'cliente.ejemplo@email.com', status: 'pendiente', source: 'ejemplo', createdAt: new Date(now - 7200e3).toISOString() })
+      ]).then(function () { filter = 'pendiente'; renderInbox(); toast('Ejemplos cargados'); });
+    });
+
+    $('exportCsv').addEventListener('click', function () {
+      Store.list().then(function (all) {
+        if (!all.length) { toast('No hay valoraciones que exportar'); return; }
+        var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+        var rows = [['fecha', 'estrellas', 'comentario', 'contacto', 'estado', 'origen']].concat(all.map(function (r) { return [r.createdAt, r.rating, r.comment, r.contact, r.status, r.source]; }));
+        var blob = new Blob(['﻿' + rows.map(function (r) { return r.map(q).join(';'); }).join('\n')], { type: 'text/csv;charset=utf-8' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'valoraciones-' + slug(cfg.n || 'negocio') + '.csv';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+    });
+
+    window.addEventListener('storage', function (e) { if (e.key === LocalStore.key) renderInbox(); }); // el modo mostrador abierto en otra pestaña
+
+    readForm(); renderInbox();
+    // El generador de QR se carga con "defer": esperamos a que esté listo
+    var tries = 0;
+    (function waitQr() { if (window.QRCode || tries++ > 50) updateOutputs(); else setTimeout(waitQr, 100); })();
+  }
+
+  var start = function () { safe(document.documentElement.classList.contains('is-client') ? startClient : startOwner); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<script>
+/* Contenido de la página comercial: pilares, escudo, sectores, precios y FAQ */
+(function () {
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var tick = '<svg class="w-5 h-5 shrink-0 text-[#2fb67c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg>';
+  var ico = {
+    star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/>',
+    shield: '<path d="M12 3 4.5 6v6c0 4.4 3.2 7.9 7.5 9 4.3-1.1 7.5-4.6 7.5-9V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.6"/>',
+    gift: '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3.5 8 4.5 9.5 8 12 8Zm0 0s1.5-4.5 4-3.5S14.5 8 12 8Z"/>',
+    chart: '<path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/>'
+  };
+  var pilares = [
+    { i: 'star', k: 'Consigue', t: 'Más reseñas, sin perseguir a nadie', s: 'El momento de pedir la reseña es cuando el cliente está contento y delante de ti.', f: ['Pegatinas y tarjetas NFC + QR en cada mesa, cabina o persona', 'Tu cliente valora con su móvil en segundos, sin instalar nada', 'Su comentario se copia solo para pegarlo en Google', 'Página con tu logo y botones: carta, reservas, cita, tour 360°'] },
+    { i: 'shield', k: 'Protege', t: 'Escudo ante quejas y situaciones delicadas', s: 'Resuelve el problema en privado antes de que escale.', f: ['Las valoraciones bajas llegan a ti, en privado', 'El cliente deja su WhatsApp o email para que le contactes', 'Avisos al instante a ti y a tus encargados', 'Tú configuras qué ve el cliente según su nota'] },
+    { i: 'gift', k: 'Fideliza', t: 'Que vuelvan', s: 'Plan Pro. Convierte cada valoración en una próxima visita.', f: ['El cliente acepta recibir una promoción, sea cual sea su nota', 'Tu base de clientes con permiso, siempre a mano', 'Plantillas para enviar promos con un toque', 'Email a toda tu lista y WhatsApp uno a uno'] },
+    { i: 'chart', k: 'Mide', t: 'Sabes qué funciona', s: 'Datos claros, sin hojas de cálculo.', f: ['Escaneos y valoraciones por mesa, punto y persona', 'Nota media y quejas resueltas cada mes', 'Informe mensual en tu email', 'Varios usuarios: dueño y encargados'] }
+  ];
+  document.getElementById('pilares').innerHTML = pilares.map(function (p) {
+    return '<article class="rounded-3xl border border-slate-200 bg-paper p-7"><div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-white border border-slate-200 grid place-items-center text-m"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ico[p.i] + '</svg></span><span class="text-sm font-extrabold text-m">' + esc(p.k) + '</span></div><h3 class="mt-4 text-xl font-extrabold">' + esc(p.t) + '</h3><p class="mt-1 text-mute">' + esc(p.s) + '</p><ul class="mt-4 space-y-2.5">' + p.f.map(function (x) { return '<li class="flex gap-2.5 text-[15px]">' + tick + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul></article>';
+  }).join('');
+
+  var escudo = ['Las valoraciones bajas te llegan a ti primero, en privado', 'Mensaje amable que invita al cliente a dejar su contacto', 'Avisos por email o notificación en el móvil', 'Respuestas preparadas para WhatsApp o email', 'Seguimiento de cada caso: pendiente, contactado, resuelto', 'Tú decides cómo se comporta la página con cada nota'];
+  document.getElementById('escudoList').innerHTML = escudo.map(function (x) { return '<li class="flex gap-2.5">' + tick + '<span>' + esc(x) + '</span></li>'; }).join('');
+
+  var placa = [['Control de tus reseñas', 'Cada valoración pasa por tu panel: sabes quién valora, cuándo y desde qué placa, y los contentos siguen yendo a Google.'], ['Contacto personalizado con el cliente', 'Si alguien no ha quedado contento, te deja su WhatsApp o email y le escribes tú, en privado.'], ['Clientes para tus promociones', 'Si el cliente lo acepta, guardas su contacto para enviarle una promoción en su próxima visita.']];
+  document.getElementById('placaList').innerHTML = placa.map(function (x) { return '<li class="flex gap-3">' + tick + '<span><b class="block">' + esc(x[0]) + '</b><span class="text-mute">' + esc(x[1]) + '</span></span></li>'; }).join('');
+
+  var sectores = [['Restaurantes y bares', 'Carta, reservas, WiFi'], ['Clínicas', 'Pedir cita, especialidades'], ['Peluquerías', 'Reservar cita, Instagram'], ['Centros de estética', 'Reservar, tratamientos'], ['Hoteles', 'Servicios, WiFi, tour 360°'], ['Comercios', 'Tienda online, horario'], ['Gimnasios', 'Horarios, clases'], ['Talleres', 'Pedir cita, presupuesto']];
+  document.getElementById('sectores').innerHTML = sectores.map(function (s) { return '<div class="rounded-2xl bg-white border border-slate-200 p-4"><b class="block">' + esc(s[0]) + '</b><span class="text-sm text-mute">' + esc(s[1]) + '</span></div>'; }).join('');
+
+  document.querySelectorAll('.feat').forEach(function (ul) {
+    var dark = ul.closest('.bg-ink');
+    ul.innerHTML = ul.dataset.f.split('|').map(function (x) { return '<li class="flex gap-2.5">' + tick + '<span' + (dark ? '' : '') + '>' + esc(x) + '</span></li>'; }).join('');
+  });
+  function setPer(per) {
+    document.querySelectorAll('.per').forEach(function (b) { var on = b.dataset.per === per; b.setAttribute('aria-pressed', on); b.className = 'per px-5 py-2.5 rounded-full text-sm font-extrabold ' + (on ? 'bg-ink text-white' : 'text-ink'); });
+    document.querySelectorAll('.price').forEach(function (p) { p.textContent = p.dataset[per === 'anual' ? 'anual' : 'mes']; });
+    document.querySelectorAll('.billed').forEach(function (p) { p.textContent = per === 'anual' ? p.dataset.anual : 'Pago mensual'; });
+    document.querySelectorAll('.unit').forEach(function (u) { u.textContent = per === 'anual' ? ' /año' : ' /mes'; });
+  }
+  document.querySelectorAll('.per').forEach(function (b) { b.addEventListener('click', function () { setPer(b.dataset.per); }); });
+  setPer('mes');
+
+  var faq = window.FAQ_DATA || [];
+  document.getElementById('faqList').innerHTML = faq.map(function (q) {
+    return '<details class="bg-white border border-slate-200 rounded-2xl p-5"><summary class="cursor-pointer font-bold flex justify-between gap-4">' + esc(q[0]) + '<span class="chev transition text-m">⌄</span></summary><p class="mt-3 text-mute">' + esc(q[1]) + '</p></details>';
+  }).join('');
+})();
+</script>
+
+</body>
+</html>

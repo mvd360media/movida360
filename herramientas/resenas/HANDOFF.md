@@ -126,6 +126,23 @@ Estructura propuesta:
 - **Pegatina solo código:** tamaños estándar de 2,5 · 3 · 3,5 · 4 · 4,5 · 5 · 6 cm, más uno a medida. El QR de 2,5 cm se lee bien (verificado con un lector).
 - **Publicación:** la API de WordPress no puede subir HTML. El usuario sube `index.html` a `public_html/herramientas/resenas/` con el Administrador de archivos; antes, esa ruta daba 404.
 
+## Sexta sesión (14 dic 2026): servidor PHP (MVP premium) y prueba gratis por email
+
+Código en `servidor/public_html/` (refleja `public_html/` del hosting) y zip `servidor/escudoresenas-servidor.zip`. Instrucciones de subida: `servidor/SUBIR.md`.
+
+- `app/inc/lib.php`: config (busca `resenas-config.php` hacia arriba), PDO, `migrar()` (tabla `gratuitos`, ajustes 190/290), email con `mail()`, sesión, CSRF, acceso por enlace mágico (30 min, un uso).
+- `app/index.php`: entrada por email + panel del negocio (bandeja, estados, notas, promos CSV). `app/entrar.php`, `app/salir.php`.
+- `app/admin/index.php`: KPIs, alertas, lista de negocios, «Ver su panel» (modo soporte).
+- `app/admin/negocio.php`: alta/edición (sector, Google, umbral, modo; estricto exige aceptación registrada en `aceptaciones`; promos exigen encargo del tratamiento), botones, plan/estado, puntos (crear N códigos, asignar de stock, pausar/retirar), usuarios (enviar acceso), pagos.
+- `app/admin/pegatinas.html`: acepta `?tipo=&codes=cod;nombre|…&neg=&acc=`.
+- `r/index.php`: página del cliente. Código inexistente → 404 y registro; stock → «sin activar»; pausado/suspendido/baja → redirige a Google. Alta → copia comentario y va a Google (registra `fue_a_google`). Baja → comentario + contacto opcional + casilla de promos (separada, sin marcar) → email a los usuarios del negocio. Flexible deja enlace discreto a Google; estricto no.
+- `r/baja.php?t=`: baja de promociones.
+- `app/api/gratis.php`: prueba gratis. El dueño confirma su email (lead en `gratuitos`); el enlace lleva `e` + `k` (HMAC). Las valoraciones bajas se reenvían por email desde el servidor (no se guardan). Límites: 6 verificaciones/h e 8 envíos/h por IP, 30 avisos/día por email.
+- `index.html`: el QR solo se genera con email confirmado; vista previa como `<img>` y refresco robusto (autorrelleno); eliminado WhatsApp como canal de quejas; oculto el modo mostrador.
+- Probado en local (PHP 8.3 + MariaDB + Playwright): login admin, alta, puntos, usuario, valoración baja con aviso, alta a Google, 404, bandeja en modo soporte, confirmación y envío de la prueba gratis.
+
+Pendiente: subir el zip; crear buzón `email_desde`; probar en real; avisos `diario`/push; envío de promos (Pro); cron de impagos (gracia 5 días) y borrado a 12 meses; contrato de encargo del tratamiento.
+
 ## Pendiente del usuario
 
 - Dar el visto bueno a la página para subirla a `public_html/herramientas/resenas/`.
