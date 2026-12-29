@@ -212,7 +212,7 @@ const TOURS_FAQ = [
 	['¿Tenéis ejemplos de mi sector?', 'Sí. Más arriba tienes <a href="#tours-reales">tours reales publicados en Google Maps</a>, y en cada página de sector hay más: ' + SECTORS.map(([t, u]) => `<a href="${u}">${t}</a>`).join(', ') + '. ¿No ves el tuyo? Pregúntanos y te enseñamos el más parecido.'],
 	['¿El tour se puede insertar en mi web?', 'Sí. Además de publicarlo en Google Maps, te damos el enlace y el código para ponerlo en tu web y compartirlo en redes.'],
 	['¿Tengo que pagar por adelantado?', 'No. Es un pago único, sin cuotas mensuales, y lo haces cuando el tour ya está publicado en tu perfil de Google. ¿Qué arriesgas viéndolo antes de pagar?'],
-	['¿Cuánto cuesta un tour virtual?', 'Depende del tamaño del espacio y de lo que incluya. Tras la visita te enviamos una propuesta cerrada, sin sorpresas.'],
+	['¿Cuánto cuesta un tour virtual?', 'Desde 200 €, pago único. El precio final depende de lo grande que sea tu local y de lo que incluya; tras la visita te enviamos una propuesta cerrada. Y no pagas nada hasta que está publicado.'],
 	['¿Tengo que cerrar el negocio durante la sesión?', 'No. ¿Qué día entra menos gente o cuál es tu día de cierre? Ese suele ser el bueno: grabamos antes de abrir o con el local vacío, para que se vea despejado.'],
 	['Con las fotos normales ya me basta, ¿no?', '¿Tus fotos enseñan cómo es el local de punta a punta, o solo el rincón más bonito? Tu cliente quiere ver lo que no le enseñas. Con el tour se mueve por dentro a su aire, y las fotos normales también te las damos.'],
 	['¿Trabajáis fuera de Valencia?', 'Sí. Estamos en Valencia, pero hacemos tours virtuales 360° en toda España.'],
@@ -238,7 +238,7 @@ const tours = {
 			columns(EMBEDS.map((src, i) => [embed(src, `Ejemplo de tour virtual 360 en Google Maps ${i + 1}`)])),
 			p('¿Quieres ver uno de tu sector? ' + SECTORS.map(([t, u]) => `<a href="${u}">${t}</a>`).join(' · '), { align: 'center' }),
 		], { anchor: 'tours-reales' }),
-		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['Al publicar', 'Pagas cuando tu tour está online'], ['Pago único', 'Sin cuotas mensuales'], ['30 días', 'Revisión de resultados incluida']]),
+		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['Al publicar', 'Pagas cuando tu tour está online'], ['Desde 200 €', 'Pago único, sin cuotas mensuales'], ['30 días', 'Revisión de resultados incluida']]),
 		section(C.dark, [
 			...sectionHead('Cuándo tiene sentido', 'Normalmente nos llamas en uno de estos momentos'),
 			...grid([
