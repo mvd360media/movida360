@@ -1,6 +1,6 @@
 # Tanda 2 · 7 páginas de tours · ANTES / DESPUÉS
 
-Estado: **borradores sin publicar** (páginas nuevas 1884–1890). Las 7 páginas en vivo no se han tocado, y ninguna tenía ediciones tuyas posteriores a mi última versión.
+Estado: **PUBLICADO el 29/12/2026**, tras la aprobación del usuario. Antes de publicar se comprobó que ninguna página tenía ediciones manuales posteriores. Los borradores 1884–1890 siguen en WordPress como borradores.
 
 Antes, en la misma petición, quedó **publicado** el precio «Desde 200 €» en /tours-virtuales/, en la tarjeta de cifras y en la FAQ «¿Cuánto cuesta un tour virtual?».
 
