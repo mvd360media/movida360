@@ -14,7 +14,7 @@ Google compara estos datos entre directorios. Si cambia una coma, resta. Usa exa
 | Teléfono | +34 603 603 668 |
 | Correo | info@movida360.eu |
 | Web | https://movida360.eu/ |
-| Horario | **NO CONSTA**: pásamelo y lo añado. Debe ser el mismo que en tu ficha de Google. |
+| Horario | **Abierto las 24 horas para recibir solicitudes** (web y formulario). **Atención y soporte de 9:00 a 17:00.** Si el directorio solo deja un horario, pon 9:00–17:00 y añade en la descripción «Solicitudes 24 h por la web». Debe coincidir con tu ficha de Google. |
 
 **Categorías**, por este orden si el directorio deja elegir varias:
 1. Agencia de marketing en redes sociales / Agencia de social media

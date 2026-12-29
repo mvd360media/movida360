@@ -483,9 +483,9 @@ const FAQ_REDES = [
 	['¿Gestionáis también campañas de publicidad en Instagram y Facebook?', 'Sí, creamos y optimizamos campañas en Meta para conseguir más alcance, mensajes y clientes.'],
 	['¿Cuándo se notan los resultados en redes sociales?', 'Las redes son un trabajo constante: en los primeros meses se ve la mejora en contenido y alcance, y los resultados en clientes llegan con la continuidad y, si se necesita, con publicidad.'],
 	['Ya publico yo, ¿para qué necesito a alguien?', '¿Cuántas semanas seguidas has conseguido publicar sin saltarte ninguna? Si te sale bien, sigue. Si publicas cuando te acuerdas, nosotros te quitamos eso de encima: hacemos el contenido en tu negocio en una sesión y lo repartimos en el mes.'],
-	['¿Cómo funciona el reel gratis?', 'Nos escribes, pensamos contigo la idea, venimos a tu negocio a grabarlo con cámara, lo editamos y lo publicamos en tu cuenta. Si te gusta cómo trabajamos, te preparamos una propuesta personalizada con estrategia de contenido. ¿Y si no te convence? No te comprometes a nada.'],
+	['¿Cómo funciona el reel gratis?', 'Nos escribes, pensamos contigo la idea, venimos a tu negocio a grabarlo con cámara, lo editamos y lo publicamos en tu cuenta. Si te gusta cómo trabajamos, te preparamos una propuesta personalizada con estrategia de contenido. ¿Y si no te convence? No te comprometes a nada y el reel se queda publicado en tu perfil. Es uno por negocio, para negocios de Valencia y alrededores.'],
 	['¿Por qué no publicáis las métricas de vuestros clientes?', 'Porque son suyas. ¿Te gustaría que una agencia enseñara tus números a cualquiera? Lo que sí hacemos es enviarte resultados de cuentas de tu sector cuando nos los pides.'],
-	['¿Hacéis apertura de perfiles como servicio suelto?', 'Sí. Creamos y configuramos los perfiles de tu negocio en Instagram, Facebook, TikTok o LinkedIn para que empieces con todo bien puesto, aunque después los gestiones tú.'],
+	['¿Hacéis apertura de perfiles como servicio suelto?', 'Sí. Creamos y configuramos los perfiles de tu negocio en Instagram, Facebook, TikTok o LinkedIn, con las primeras publicaciones y las historias destacadas, para que empieces con todo bien puesto aunque después los gestiones tú.'],
 	['¿Trabajáis en marca blanca para otras agencias?', 'Sí. Hacemos la gestión y el contenido de los clientes de tu agencia con tu marca, sin contacto directo con ellos salvo que tú lo quieras.'],
 	['¿Trabajáis con negocios fuera de Valencia?', 'Sí. Estamos en Valencia y trabajamos con negocios de l’Horta Nord, l’Horta Sud y el resto de España.'],
 ];
@@ -513,8 +513,9 @@ const redes = {
 				[L.eyebrow('Prueba antes de contratar', 'left'), h(2, 'Te grabamos un reel gratis, antes de hablar de precios'),
 					muted('Es la forma más rápida de que veas cómo trabajamos sin firmar nada. Pensamos la idea contigo, venimos a tu negocio a grabarlo con cámara (no con un móvil), lo editamos y lo publicamos en tu cuenta.'),
 					muted('Si te gusta, te preparamos una propuesta personalizada con estrategia de contenido para tus redes. Si no, no pasa nada: el reel ya está publicado en tu perfil.'),
+					muted('Un reel gratis por negocio, para negocios de Valencia y alrededores.', { style: { typography: { fontSize: '14px' } } }),
 					L.buttons([['Quiero mi reel gratis', CONTACT]])],
-				[h(3, 'Qué incluye el reel gratis', A3), list(['La idea del reel, pensada para tu negocio', 'Grabación en tu local con cámara y luz', 'Edición con música, ritmo y textos', 'Publicación en tu cuenta de Instagram', 'Una propuesta de estrategia si quieres seguir'])],
+				[h(3, 'Qué incluye el reel gratis', A3), list(['La idea del reel, pensada para tu negocio', 'Grabación en tu local con cámara y luz', 'Edición con música, ritmo y textos', 'Publicación en tu cuenta de Instagram', 'Una propuesta de estrategia si quieres seguir', 'Uno por negocio, en Valencia y alrededores'])],
 			], '40px'),
 		], { anchor: 'reel-gratis' }),
 		moments([
@@ -551,7 +552,7 @@ const redes = {
 		section(C.dark, [
 			...sectionHead('Servicios sueltos', 'No hace falta contratarlo todo', 'Si solo necesitas una parte, también la hacemos por separado.'),
 			...grid([
-				card([h(3, 'Apertura de perfiles en redes sociales', A3), muted('¿Todavía no tienes Instagram, Facebook o TikTok de tu negocio, o los tienes a medias? Te creamos y configuramos los perfiles: nombre, biografía, foto, enlaces, categoría y contacto, listos para empezar a publicar.'), link('Qué hay que configurar al abrir un perfil', '/apertura-perfiles-redes-sociales-negocio/')]),
+				card([h(3, 'Apertura de perfiles en redes sociales', A3), muted('¿Todavía no tienes Instagram, Facebook o TikTok de tu negocio, o los tienes a medias? Te creamos y configuramos los perfiles (nombre, biografía, foto, enlaces, categoría y contacto) y te dejamos hechas las primeras publicaciones y las historias destacadas.'), link('Qué hay que configurar al abrir un perfil', '/apertura-perfiles-redes-sociales-negocio/')]),
 				card([h(3, 'Community manager en marca blanca', A3), muted('¿Eres una agencia y te falta manos o producción? Trabajamos para tus clientes con tu marca: tu cliente habla contigo y nosotros hacemos el contenido y la gestión.'), link('Cómo trabajamos en marca blanca', '/community-manager-marca-blanca/')]),
 				card([h(3, 'Publicidad en redes sociales', A3), muted('Campañas en Instagram y Facebook para conseguir mensajes, reservas o visitas a tu web, revisadas contigo.')]),
 				card([h(3, 'Contenido suelto: reels y fotos', A3), muted('Una sesión en tu negocio para tener reels y fotos de tu marca y publicarlos tú.'), link('Ver fotografía de producto', '/marketing-digital/fotografia-producto-valencia/')]),

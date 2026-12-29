@@ -19,7 +19,7 @@ const cta = (title, text, label = 'Quiero mi reel gratis', url = REEL) => [
 ];
 const faqSchema = (items) => '<!-- wp:html -->\n<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }) + '</script>\n<!-- /wp:html -->';
 const faqBlocks = (items) => [H2('Preguntas frecuentes'), ...items.flatMap(([q, a]) => [H3(q), P(a)])];
-const REEL_TXT = '¿Quieres ver cómo trabajamos antes de hablar de dinero? Te grabamos un reel gratis: pensamos la idea, lo grabamos en tu negocio con cámara, lo editamos y lo publicamos en tu cuenta. Si te gusta, te preparamos una propuesta con estrategia de contenido.';
+const REEL_TXT = '¿Quieres ver cómo trabajamos antes de hablar de dinero? Te grabamos un reel gratis: pensamos la idea, lo grabamos en tu negocio con cámara, lo editamos y lo publicamos en tu cuenta. Si te gusta, te preparamos una propuesta con estrategia de contenido. Uno por negocio, para negocios de Valencia y alrededores.';
 
 const POSTS = [];
 
@@ -143,7 +143,7 @@ POSTS.push({
 	excerpt: 'Abrir el Instagram de tu negocio lleva cinco minutos. Dejarlo bien configurado para que te encuentren y te escriban, un poco más. Esta es la lista.',
 	faq: [
 		['¿Tengo que abrir el perfil de mi negocio en todas las redes?', 'No. Abre solo las redes donde está tu cliente y que puedas mantener. Un perfil abandonado da peor imagen que no tenerlo.'],
-		['¿Hacéis la apertura de perfiles como servicio suelto?', 'Sí. Creamos y configuramos los perfiles de tu negocio aunque después los gestiones tú.'],
+		['¿Hacéis la apertura de perfiles como servicio suelto?', 'Sí. Creamos y configuramos los perfiles de tu negocio, con las primeras publicaciones y las historias destacadas, aunque después los gestiones tú.'],
 	],
 	blocks: () => [
 		P('Abrir el Instagram de tu negocio lleva cinco minutos. Dejarlo bien configurado, para que te encuentren, entiendan qué haces y te escriban, lleva algo más. Esta es la lista que seguimos cuando hacemos una apertura de perfiles en redes sociales para un negocio de Valencia.'),
@@ -158,10 +158,10 @@ POSTS.push({
 		H2('No te olvides de Google'),
 		P('Tu ficha de Google es, muchas veces, lo primero que ve un cliente, antes que tus redes. Asegúrate de que el nombre, el horario y las fotos coinciden con lo que pones en Instagram. Si tienes dudas con la ficha, mira nuestra guía para <a href="/aparecer-google-maps-negocio-valencia/">aparecer en Google Maps con tu negocio en Valencia</a>.'),
 		H2('Si prefieres que lo hagamos nosotros'),
-		P('Hacemos la apertura de perfiles en redes sociales como servicio suelto: creamos y configuramos tus perfiles y te los dejamos listos para publicar, aunque después los gestiones tú. Y si quieres ver cómo quedaría tu contenido, te grabamos un reel gratis.'),
+		P('Hacemos la apertura de perfiles en redes sociales como servicio suelto: creamos y configuramos tus perfiles, te dejamos hechas las primeras publicaciones y las historias destacadas, y te los entregamos listos aunque después los gestiones tú. Y si quieres ver cómo quedaría tu contenido, te grabamos un reel gratis.'),
 		...faqBlocks([
 			['¿Tengo que abrir el perfil de mi negocio en todas las redes?', 'No. Abre solo las redes donde está tu cliente y que puedas mantener. Un perfil abandonado da peor imagen que no tenerlo.'],
-			['¿Hacéis la apertura de perfiles como servicio suelto?', 'Sí. Creamos y configuramos los perfiles de tu negocio aunque después los gestiones tú.'],
+			['¿Hacéis la apertura de perfiles como servicio suelto?', 'Sí. Creamos y configuramos los perfiles de tu negocio, con las primeras publicaciones y las historias destacadas, aunque después los gestiones tú.'],
 		]),
 		...cta('¿Te abrimos y configuramos los perfiles?', 'Cuéntanos qué redes quieres y te lo dejamos listo. ' + REEL_TXT, 'Pedir apertura de perfiles', '/contacto/'),
 	],
@@ -172,7 +172,7 @@ POSTS.push({
 	slug: 'community-manager-marca-blanca',
 	title: 'Community manager en marca blanca para agencias: cómo trabajamos',
 	seo: { title: 'Community Manager en Marca Blanca para Agencias', desc: 'Community manager y social media en marca blanca para agencias: gestionamos y producimos contenido para tus clientes con tu marca, desde Valencia.', kw: 'community manager marca blanca' },
-	featured: M['redes-sociales-plumero-show-instagram.webp'].id,
+	featured: 1948,
 	excerpt: 'Si tu agencia tiene más clientes que manos, o le falta producción de foto y vídeo, podemos trabajar para tus clientes con tu marca.',
 	faq: [
 		['¿Vuestro nombre aparece ante mi cliente?', 'No, salvo que tú lo quieras. Trabajamos con tu marca y tú mantienes la relación con tu cliente.'],
@@ -192,7 +192,7 @@ POSTS.push({
 			['¿Vuestro nombre aparece ante mi cliente?', 'No, salvo que tú lo quieras. Trabajamos con tu marca y tú mantienes la relación con tu cliente.'],
 			['¿Podéis grabar contenido para clientes de mi agencia?', 'Sí, en Valencia y alrededores vamos al negocio de tu cliente a grabar fotos y vídeos para sus redes.'],
 		]),
-		...cta('¿Hablamos de tu agencia?', 'Cuéntanos cuántos clientes llevas y qué te falta, y te proponemos cómo encajar. Más sobre nuestro servicio en <a href="' + REDES + '">gestión de redes sociales en Valencia</a>.', 'Escribirnos', '/contacto/'),
+		...cta('¿Hablamos de tu agencia?', 'Cuéntanos cuántos clientes llevas y qué te falta, y te proponemos cómo encajar. Más sobre nuestro servicio en <a href="' + REDES + '">gestión de redes sociales en Valencia</a>.', 'Hablar de mi agencia', '/contacto/'),
 	],
 });
 
@@ -292,9 +292,43 @@ POSTS.push({
 	],
 });
 
+const { C } = L;
+const BYID = {}; Object.values(M).forEach((v) => { if (v && v.id) BYID[v.id] = v.large || v.url; });
+BYID[1948] = 'https://movida360.eu/wp-content/uploads/2026/12/community-manager-marca-blanca-agencias-valencia.webp';
+const IMGS = require('./blog_images.json');
+Object.values(IMGS).forEach(([id, url]) => { BYID[id] = url; });
+POSTS.forEach((pt) => { if (IMGS[pt.slug]) pt.featured = IMGS[pt.slug][0]; });
+const narrow = (bg, inner, top, bottom) => B('core/group', { align: 'full', backgroundColor: bg, layout: { type: 'constrained', contentSize: '820px' },
+	style: { spacing: { padding: { top, bottom, left: '20px', right: '20px' } } } }, inner);
+const wrap = (pt) => [
+	narrow(C.dark2, [
+		L.eyebrow('Blog · Guía para negocios de Valencia', 'left'),
+		h(1, pt.title, { style: { typography: { fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', lineHeight: '1.15' } } }),
+		p(pt.excerpt, { style: { typography: { fontSize: '1.15rem' }, color: { text: '#e6ebf2' } } }),
+		p('<a href="/blog/">← Todas las guías</a>', { style: { typography: { fontSize: '14px' } } }),
+	], '150px', '40px'),
+	narrow(C.dark, [L.img(pt.featured, BYID[pt.featured], pt.title, '16/9'), ...pt.blocks()], '50px', '80px'),
+];
 const out = POSTS.map((pt) => ({
 	slug: pt.slug, title: pt.title, seo: pt.seo, featured: pt.featured, excerpt: pt.excerpt,
-	content: render(pt.blocks()) + '\n\n' + faqSchema(pt.faq),
+	content: render(wrap(pt)) + '\n\n' + faqSchema(pt.faq),
 }));
+const blogPage = render([
+	narrow(C.dark2, [
+		L.eyebrow('Blog', 'left'),
+		h(1, 'Guías de marketing local para negocios de Valencia', { style: { typography: { fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: '1.15' } } }),
+		p('Redes sociales, Google Maps y contenido: qué hacer, qué preguntar y qué evitar antes de contratar a nadie.', { style: { typography: { fontSize: '1.15rem' }, color: { text: '#e6ebf2' } } }),
+	], '150px', '40px'),
+	L.section(C.dark, [
+		...L.grid(POSTS.map((pt) => L.card([
+			L.img(pt.featured, BYID[pt.featured], pt.title, '16/10'),
+			h(3, '<a href="/' + pt.slug + '/">' + pt.title + '</a>', { style: { typography: { fontSize: '1.25rem' } } }),
+			L.muted(pt.excerpt),
+			L.link('Leer la guía', '/' + pt.slug + '/'),
+		])), 2),
+	], { pad: '50px' }),
+	L.ctaBand('¿Prefieres que lo hagamos nosotros?', 'Te grabamos un reel gratis en tu negocio para que veas cómo trabajamos. Uno por negocio, en Valencia y alrededores.', [['Quiero mi reel gratis', REEL], ['Revisar mi ficha de Google', '/contacto/']]),
+]);
+require('fs').writeFileSync(__dirname + '/blog_page.html', blogPage);
 require('fs').writeFileSync(__dirname + '/blog.json', JSON.stringify(out, null, 1));
 out.forEach((pt) => console.log(pt.slug, pt.content.length, pt.seo.title.length, pt.seo.desc.length));

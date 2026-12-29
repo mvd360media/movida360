@@ -1,6 +1,10 @@
 # Redes sociales (cambios 1 y 2) + blog · ANTES / DESPUÉS
 
-Estado: **borradores sin publicar**. La página en vivo /marketing-digital/redes-sociales-valencia/ no se ha tocado. El borrador está en https://movida360.eu/?page_id=1911&preview=true.
+Estado: **PUBLICADO el 29/12/2026** (redes, /blog/ y las 8 guías), con la aprobación del usuario y estos datos que confirmó:
+- Reel gratis: uno por negocio, solo en Valencia y alrededores; si no contratan, el reel se queda publicado.
+- La apertura de perfiles incluye las primeras publicaciones y las historias destacadas.
+- Portadas del blog: fotos libres de Unsplash y Pexels en lugar de capturas de Instagram. La de marca blanca es un apretón de manos (Pexels).
+- Entradas con autor «movida360.eu» y diseño a ancho completo, como el resto de la web.
 
 ## /marketing-digital/redes-sociales-valencia/
 
