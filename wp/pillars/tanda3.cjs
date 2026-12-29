@@ -332,15 +332,17 @@ const fotografia = {
 			eyebrowText: 'Marketing digital · Fotografía',
 			h1: 'Fotografía de producto y gastronómica en Valencia: fotos que hacen que se pida',
 			intro: 'Subes a la carta o a la tienda la foto de un plato o un producto hecha con el móvil, bajo la luz del techo, y nadie lo pide. No es el producto: es la foto. Vamos a tu negocio con la iluminación y hacemos fotos para tu web, tu tienda online, tu carta y tus redes.',
-			ctas: [['Pedir presupuesto', CONTACT], FICHA],
+			ctas: [['Pedir presupuesto', CONTACT], ['Ver ejemplos', '#ejemplos', true]],
 		}),
 		section(C.dark, [
-			...sectionHead('Dos niveles', 'Una sesión según lo que quieres conseguir', 'No todos los negocios necesitan lo mismo: adaptamos la producción a tu objetivo.'),
+			...sectionHead('Proyectos reales', 'Fotografía de producto que hemos hecho', 'Dos niveles de sesión según lo que quieres conseguir. Abre cada proyecto para ver todas las fotos.'),
 			columns([
 				card([h(3, 'Sesión sencilla', A3), muted('Fotos limpias, bien iluminadas y homogéneas para tu tienda online, tu catálogo, tu carta o el día a día en redes.'), L.behance('172905463'), muted('Ejemplo: fotografía de producto de bebidas.')]),
 				card([h(3, 'Producción elaborada', A3), muted('Estilismo, ambientación y dirección de arte para campañas, lanzamientos y marcas que quieren una imagen premium.'), L.behance('94218387'), muted('Ejemplo: proyecto de fotografía gastronómica FOOD.')]),
 			], '24px'),
-		]),
+	
+			p('<a href="https://www.behance.net/anneglimar" target="_blank" rel="noopener"><strong>Ver todos nuestros proyectos de fotografía en Behance →</strong></a>', { align: 'center' }),
+		], { anchor: 'ejemplos' }),
 		contrast(['Te dirán que con el móvil de hoy basta', 'El problema no es la cámara, es la luz', 'Con el móvil, cada foto sale con una luz distinta, sombras duras y fondos que no pegan entre sí. En una carta o una tienda online eso se nota: parece que cada producto es de un sitio.', 'Nosotros llevamos la iluminación a tu negocio y hacemos todas las fotos con el mismo estilo, para que tu carta, tu web y tus redes vayan a juego.'],
 		im('redes-sociales-fotografia-delorean-lounge-valencia.webp', 'Fotografía para redes sociales de Delorean Lounge en Valencia'), C.dark2),
 		section(C.dark, [

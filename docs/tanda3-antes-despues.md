@@ -1,6 +1,6 @@
 # Tanda 3 · Marketing digital (13 páginas) · ANTES / DESPUÉS
 
-Estado: **borradores sin publicar** (páginas nuevas 1899–1911). Las 13 páginas en vivo no se han tocado. Ninguna tenía ediciones tuyas posteriores a mi última versión: la última revisión de todas es del usuario API, del 03/12/2026.
+Estado: **PUBLICADO el 29/12/2026**, tras la aprobación del usuario. Las dudas 1–3 están confirmadas. En la 4, el botón de fotografía pasa a ser «Ver ejemplos» (#ejemplos, proyectos de Behance). Los borradores 1899–1911 siguen en WordPress y están sincronizados con lo publicado. Ninguna tenía ediciones tuyas posteriores a mi última versión: la última revisión de todas es del usuario API, del 03/12/2026.
 
 Principios: los mismos códigos que en las tandas 1 y 2.
 
