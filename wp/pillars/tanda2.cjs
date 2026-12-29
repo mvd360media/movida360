@@ -302,7 +302,7 @@ const gimnasios = sector({
 	h1: 'Tour virtual 360° para gimnasios: que se vean entrenando ahí antes de apuntarse',
 	intro: 'Alguien se ha propuesto empezar el lunes. Busca gimnasio cerca, compara tres fichas y elige el que enseña más. Con un tour 360° recorre tus salas, tus máquinas y tus vestuarios desde el móvil antes de venir a preguntar.',
 	heroMedia: pano('tour-virtual-360-gimnasio-sala-musculacion-valencia.webp', 'Tour virtual 360 de la sala de musculación de un gimnasio en Valencia'),
-	realButton: 'Ver un gimnasio en 360°', realTitle: 'Un gimnasio que hemos fotografiado en 360°',
+	realButton: 'Ver un tour real de gimnasio', realTitle: 'Un gimnasio publicado en Google Maps',
 	whyTitle: 'Nadie se apunta a un gimnasio sin verlo',
 	why: ['Antes de elegir, la gente compara espacio, maquinaria y ambiente. Quiere saber si a las siete de la tarde habrá sitio en la zona de peso libre o si el vestuario está cuidado.', 'Un tour 360° enseña todo tu centro, sala a sala, y convierte tu ficha de Google en una visita guiada abierta las 24 horas.'],
 	benefits: ['Más visitas y altas desde Google Maps', 'Tus instalaciones, sala a sala', 'Diferenciación frente a otros gimnasios de la zona', 'Contenido para tu web y redes'],
@@ -312,7 +312,7 @@ const gimnasios = sector({
 		pano('tour-virtual-360-gimnasio-ring-boxeo-valencia.webp', 'Tour virtual 360 de la zona de boxeo y artes marciales de un gimnasio en Valencia'),
 		pano('tour-virtual-360-fachada-gimnasio-street-view-valencia.jpg', 'Fachada de un gimnasio en Valencia fotografiada en 360 para Google Street View'),
 	],
-	embeds: [],
+	embeds: ['15'],
 	moments: [
 		['Abres sede o renuevas maquinaria', 'Has invertido en la sala nueva y en Google sigue la de antes.'],
 		['Llega la temporada de altas', 'Enero y septiembre: es cuando más gente compara gimnasios en el móvil.'],
@@ -321,7 +321,7 @@ const gimnasios = sector({
 	contrast: ['Te dirán que con las fotos de Instagram basta', 'En Instagram enseñas un ejercicio, no el gimnasio', 'El problema es que el futuro socio no sabe cómo es el centro por dentro: el tamaño de las salas, la maquinaria, los vestuarios.', 'Nosotros se lo enseñamos todo, sala a sala, conectado y publicado en tu ficha de Google.'],
 	contrastMedia: pano('tour-virtual-360-gimnasio-sala-peso-libre-valencia.webp', 'Tour virtual 360 de la sala de peso libre de un gimnasio en Valencia'),
 	agenda: 'Grabamos a primera hora o al cierre, con las salas vacías y sin echar a nadie. Y si estás montando maquinaria nueva, lo movemos sin coste.',
-	examples: 'panorámicas reales de un gimnasio que hemos fotografiado', examplesExtra: '', priceWhat: 'mi gimnasio',
+	examples: 'un tour real de gimnasio publicado en Google Maps', examplesExtra: ' y panorámicas de sus salas', priceWhat: 'mi gimnasio',
 	faqTitle: 'Dudas sobre tours virtuales para gimnasios', ctaTitle: '¿Más socios desde Google Maps?',
 	faq: [
 		['¿Cuándo se hace la sesión en un gimnasio?', 'En la franja con menos socios, normalmente a primera hora o al cierre, para que las salas se vean despejadas.'],

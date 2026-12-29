@@ -164,9 +164,7 @@ Borrador: https://movida360.eu/?page_id=1890&preview=true · Palabra clave: **ac
 
 ## Dudas y datos que necesito que confirmes
 
-1. **Gimnasios: no tengo ningún tour de gimnasio publicado en Google Maps.**
-   - Ahora mismo la cabecera enseña una panorámica fija y el botón dice «Ver un gimnasio en 360°»; lleva a la galería de panorámicas, no a un tour navegable.
-   - ¿Tienes el enlace de Google Maps de un gimnasio tuyo? Lo pongo arriba como en las demás.
+1. **Gimnasios:** resuelto. El usuario pasó el 29/12/2026 un tour real de gimnasio en Google Maps, que ahora va en la cabecera con el botón «Ver un tour real de gimnasio».
 2. **Clínicas: el tour de la cabecera** es el primero de la lista que ya estaba publicado (n.º 1 de tours_embeds). Si prefieres otro de los tres arriba, dímelo.
 3. **Gimnasios, «Llega la temporada de altas: enero y septiembre».** Es lo habitual en el sector, pero no es un dato tuyo. ¿Te encaja o lo quito?
 4. **Inmobiliarias, contraste con el gran angular.** «Las fotos con gran angular hacen que todo parezca más grande». Es una crítica a las fotos de la competencia. Si trabajáis con inmobiliarias que usan ese tipo de fotos, podría molestar.
