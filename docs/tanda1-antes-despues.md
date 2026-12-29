@@ -1,6 +1,14 @@
 # Tanda 1 · Portada y /tours-virtuales/ · ANTES / DESPUÉS
 
-Estado: **borradores sin publicar**. La portada y /tours-virtuales/ en vivo no se han tocado.
+Estado: **PUBLICADO el 29/12/2026**, tras la aprobación del usuario.
+
+Cambios finales respecto al borrador:
+- **H1 de la portada**, elegido por el usuario: «Tus clientes buscan en Google Maps. ¿Te encuentran a ti o a la competencia?» Lo escribió como «Un cliente buscan…»; se corrigió la concordancia.
+- **Título SEO de la portada:** «Movida 360 Valencia | Agencia de Marketing, Tours 360° y Web». Mantiene «Agencia de Marketing» porque las consultas de Search Console filtradas por la portada muestran que posiciona por «agencia de marketing» (posición 1,6) y no por eventos.
+- **Meta descripción de la portada:** «Movida 360 Valencia: agencia de marketing, tours virtuales 360°, ficha de Google y diseño web. Pagas tu web o tu tour cuando ya está publicado.»
+- **Nombre de la IA:** EscandAI PRO. La demo temporal está en https://escandai.lovable.app/, sin enlazar desde la web.
+- **Reseñas:** «5,0 estrellas en Google», sin el número de reseñas.
+- **Confirmado por el usuario:** la promesa de agenda y que no hay anticipo, ni en web ni en tours.
 
 | Página | Borrador (vista previa con tu sesión de WordPress iniciada) | Se copiará sobre |
 |---|---|---|
@@ -201,6 +209,6 @@ Con eso te preparo la tabla de clics e impresiones por página. No hace falta pa
 
 ## Tours «desde X €, pago único» (preparado, NO publicado)
 
-No tengo ningún precio tuyo de tours, así que dejo el hueco vacío.
-- **Texto para la tarjeta de cifras:** «Desde X € · Pago único al publicar».
-- **Respuesta a «¿Cuánto cuesta un tour virtual?»:** «Desde X €, pago único, para un local pequeño. El precio final depende del tamaño del espacio y de lo que incluya; tras la visita te enviamos una propuesta cerrada. Y no pagas nada hasta que está publicado.»
+Precio facilitado por el usuario el 29/12/2026: desde 200 €, según el tamaño del lugar.
+- **Texto para la tarjeta de cifras:** «Desde 200 € · Pago único al publicar».
+- **Respuesta a «¿Cuánto cuesta un tour virtual?»:** «Desde 200 €, pago único. El precio final depende de lo grande que sea tu local y de lo que incluya; tras la visita te enviamos una propuesta cerrada. Y no pagas nada hasta que está publicado.»

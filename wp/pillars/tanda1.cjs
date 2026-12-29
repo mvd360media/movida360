@@ -40,7 +40,7 @@ const reviewInner = (k) => { const [name, text] = R[k]; return [
 	p('<strong>' + name + '</strong> · <a href="' + GMAPS + '" target="_blank" rel="noreferrer noopener">Reseña en Google</a>'),
 ]; };
 const reviewPair = (a, b) => card([...reviewInner(a), B('core/separator', { style: { color: { background: '#2f3e52' } } }), ...reviewInner(b)]);
-const reviewsLink = p(`<a href="${GMAPS}" target="_blank" rel="noreferrer noopener"><strong>Leer las 43 reseñas en Google →</strong></a>`, { align: 'center' });
+const reviewsLink = p(`<a href="${GMAPS}" target="_blank" rel="noreferrer noopener"><strong>Leer todas las reseñas en Google →</strong></a>`, { align: 'center' });
 
 const faqSchema = (items) => '<!-- wp:html -->\n<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }) + '</script>\n<!-- /wp:html -->';
 
@@ -59,7 +59,7 @@ const HOME_FAQ = [
 	['¿Tenéis algún proyecto de muestra para ver el resultado final?', 'Sí. Puedes recorrer <a href="/tours-virtuales/#tours-reales">tours reales publicados en Google Maps</a> y ver <a href="/marketing-digital/diseno-web-valencia/">webs que hemos hecho</a> para restaurantes, clínicas y hoteles. ¿Prefieres verlo en tu propio local? Te hacemos una prueba 360° allí mismo.'],
 	['Ahora mismo no tengo tiempo, ¿lo dejamos para más adelante?', '¿Cuándo va a ser un buen mes de verdad? Mientras tanto, la gente que te busca sigue viendo lo que hay hoy en Google. Buscamos juntos el hueco que menos te moleste.'],
 	['¿Con las fotos normales no basta?', 'Las fotos enseñan el rincón que tú eliges. ¿Qué es lo que tu cliente quiere ver y no le estás enseñando? Con un tour 360° se mueve por tu local a su aire antes de venir.'],
-	['¿Qué es la IA para restaurantes de Movida 360?', 'Es escamdai pro, una herramienta de inteligencia artificial que estamos desarrollando para medir en tiempo real la rentabilidad de cada plato de la carta. Ya la prueban restaurantes en fase de prueba. Si quieres saber cuándo se lanza, <a href="/contacto/">escríbenos</a>.'],
+	['¿Qué es la IA para restaurantes de Movida 360?', 'Es EscandAI PRO, una herramienta de inteligencia artificial que estamos desarrollando para medir en tiempo real la rentabilidad de cada plato de la carta. Ya la prueban restaurantes en fase de prueba. Si quieres saber cuándo se lanza, <a href="/contacto/">escríbenos</a>.'],
 	['¿Qué experiencias alquiláis para bodas y eventos?', 'Videomatón 360°, espejo mágico, fotomatón Ibiza, fotomatón low cost, el pack espejo mágico + videomatón y fotomosaico. Todas se personalizan con vuestro diseño y siempre van con asistentes de nuestro equipo.'],
 	['¿Trabajáis fuera de Valencia?', 'Sí. Estamos en Valencia y damos servicio en toda España; también hemos trabajado en Andorra.'],
 	['¿Puedo contratar varios servicios a la vez?', 'Sí. Muchos clientes combinan tour virtual, ficha de Google y redes sociales. Otros empiezan por uno y añaden el resto cuando ven resultados.'],
@@ -71,15 +71,15 @@ const situation = (media, title, text, cta, url) => card([media, h(3, title, A3)
 const home = {
 	slug: 'borrador-portada-v2', title: 'BORRADOR v2 · Portada (no publicar)', target: 1649,
 	seo: {
-		title: 'Movida 360 Valencia | Agencia de Tours 360°, Google Maps y Web',
-		desc: 'Movida 360 Valencia: agencia de tours virtuales 360°, ficha de Google, diseño web y redes. Pagas tu web o tu tour cuando ya está publicado.',
+		title: 'Movida 360 Valencia | Agencia de Marketing, Tours 360° y Web',
+		desc: 'Movida 360 Valencia: agencia de marketing, tours virtuales 360°, ficha de Google y diseño web. Pagas tu web o tu tour cuando ya está publicado.',
 		kw: 'Movida 360 Valencia',
 	},
 	blocks: [
 		hero({
 			imgId: 1558, imgUrl: U + 'R0010300_20241101204923-scaled.jpg',
 			eyebrowText: 'Movida 360 · Agencia en Valencia · Servicio en toda España',
-			h1: 'Que te encuentren en Google y te elijan antes de entrar',
+			h1: 'Tus clientes buscan en Google Maps. ¿Te encuentran a ti o a la competencia?',
 			intro: 'Alguien pasa por tu calle, saca el móvil y busca dónde comer, qué clínica le pilla cerca o dónde dormir esta noche. Decide en segundos, por lo que ve en Google: tus fotos, tu ficha, tu web. Nos encargamos de que lo que vea seas tú, y bien enseñado.',
 			ctas: [['Pedir presupuesto', CONTACT], ['Revisar mi ficha de Google', CONTACT, true]],
 		}),
@@ -93,9 +93,9 @@ const home = {
 				situation(img(mm('id1133').id, mm('id1133').large, 'Platos de un restaurante fotografiados para su carta', '16/10'), 'Quieres saber qué plato te deja dinero', 'Tu plato estrella vuela, pero ¿te deja margen? Estamos probando con restaurantes una inteligencia artificial que te lo dice en tiempo real, plato a plato.', 'Ver IA para restaurantes', '#ia-restaurantes'),
 			], 2),
 		]),
-		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['5,0', '43 reseñas en Google'], ['Al publicar', 'Pagas tu web o tu tour cuando ya está online'], ['4 países', 'España, México, Argentina y Costa Rica']]),
+		stats([['Desde 2020', 'Fotógrafos Google Street View Trusted'], ['5,0', 'estrellas en Google'], ['Al publicar', 'Pagas tu web o tu tour cuando ya está online'], ['4 países', 'España, México, Argentina y Costa Rica']]),
 		section(C.dark, [
-			...sectionHead('Lo que dicen en Google', '5,0 en Google con 43 reseñas', 'Copiadas tal cual de nuestra ficha de Google.'),
+			...sectionHead('Lo que dicen en Google', '5,0 estrellas en Google', 'Copiadas tal cual de nuestra ficha de Google.'),
 			...grid([review('isamar'), review('dulce'), review('jose'), review('arelis')], 2),
 			reviewsLink,
 		]),
@@ -114,7 +114,7 @@ const home = {
 					L.eyebrow('IA para restaurantes · En desarrollo', 'left'),
 					h(2, '¿Sabes qué plato de tu carta te deja dinero?'),
 					muted('Sube el aceite, el proveedor cambia la tarifa o el plato que más vendes lleva más trabajo del que parece. Y el margen se va sin que lo veas en la caja.'),
-					muted('Estamos desarrollando escamdai pro, una herramienta de inteligencia artificial que mide en tiempo real la rentabilidad de cada plato de tu carta. Ya la usan restaurantes en fase de prueba.'),
+					muted('Estamos desarrollando EscandAI PRO, una herramienta de inteligencia artificial que mide en tiempo real la rentabilidad de cada plato de tu carta. Ya la usan restaurantes en fase de prueba.'),
 					L.buttons([['Quiero saber cuándo se lanza', CONTACT]]),
 				],
 				[reviewPair('paco', 'antonio')],
