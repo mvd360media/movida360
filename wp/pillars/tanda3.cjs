@@ -483,19 +483,23 @@ const FAQ_REDES = [
 	['¿Gestionáis también campañas de publicidad en Instagram y Facebook?', 'Sí, creamos y optimizamos campañas en Meta para conseguir más alcance, mensajes y clientes.'],
 	['¿Cuándo se notan los resultados en redes sociales?', 'Las redes son un trabajo constante: en los primeros meses se ve la mejora en contenido y alcance, y los resultados en clientes llegan con la continuidad y, si se necesita, con publicidad.'],
 	['Ya publico yo, ¿para qué necesito a alguien?', '¿Cuántas semanas seguidas has conseguido publicar sin saltarte ninguna? Si te sale bien, sigue. Si publicas cuando te acuerdas, nosotros te quitamos eso de encima: hacemos el contenido en tu negocio en una sesión y lo repartimos en el mes.'],
+	['¿Cómo funciona el reel gratis?', 'Nos escribes, pensamos contigo la idea, venimos a tu negocio a grabarlo con cámara, lo editamos y lo publicamos en tu cuenta. Si te gusta cómo trabajamos, te preparamos una propuesta personalizada con estrategia de contenido. ¿Y si no te convence? No te comprometes a nada.'],
+	['¿Por qué no publicáis las métricas de vuestros clientes?', 'Porque son suyas. ¿Te gustaría que una agencia enseñara tus números a cualquiera? Lo que sí hacemos es enviarte resultados de cuentas de tu sector cuando nos los pides.'],
+	['¿Hacéis apertura de perfiles como servicio suelto?', 'Sí. Creamos y configuramos los perfiles de tu negocio en Instagram, Facebook, TikTok o LinkedIn para que empieces con todo bien puesto, aunque después los gestiones tú.'],
+	['¿Trabajáis en marca blanca para otras agencias?', 'Sí. Hacemos la gestión y el contenido de los clientes de tu agencia con tu marca, sin contacto directo con ellos salvo que tú lo quieras.'],
 	['¿Trabajáis con negocios fuera de Valencia?', 'Sí. Estamos en Valencia y trabajamos con negocios de l’Horta Nord, l’Horta Sud y el resto de España.'],
 ];
 const redes = {
 	slug: 'redes-sociales-valencia', target: 58, url: '/marketing-digital/redes-sociales-valencia/',
-	seo: { title: 'Gestión de Redes Sociales y Community Manager en Valencia', desc: '¿Publicas cuando te acuerdas? Gestión de redes sociales en Valencia con fotos y vídeos hechos en tu negocio y community manager certificado por Meta.', kw: 'gestión de redes sociales Valencia' },
+	seo: { title: 'Gestión de Redes Sociales en Valencia | Agencia Social Media', desc: '¿Publicas cuando te acuerdas? Gestión de redes sociales en Valencia: community manager certificado por Meta y un reel gratis para ver cómo trabajamos.', kw: 'gestión de redes sociales Valencia' },
 	faq: FAQ_REDES, schema: ['Gestión de redes sociales en Valencia', 'Community manager, creación de contenido, fotografía y vídeo, y campañas en Meta para negocios de Valencia.', 'Gestión de redes sociales'],
 	blocks: [
 		L.splitHero({
 			media: im('gestion-redes-sociales-valencia-cuentas-instagram.webp', 'Cuentas de Instagram gestionadas por Movida 360'),
-			eyebrowText: 'Marketing digital · Redes sociales',
+			eyebrowText: 'Agencia de redes sociales · Community manager en Valencia',
 			h1: 'Gestión de redes sociales en Valencia: que tus redes no dependan de cuándo tienes un rato',
-			intro: 'Once de la noche. Cierras, te acuerdas de que llevas dos semanas sin publicar y subes la primera foto que tienes en el móvil. Nosotros hacemos las fotos y los vídeos en tu negocio, planificamos el mes, publicamos y respondemos por ti.',
-			ctas: [['Pedir presupuesto', CONTACT], FICHA],
+			intro: 'Once de la noche. Cierras, te acuerdas de que llevas dos semanas sin publicar y subes la primera foto que tienes en el móvil. Nosotros hacemos las fotos y los vídeos en tu negocio, planificamos el mes, publicamos y respondemos por ti. ¿Quieres verlo antes de hablar de precios? Te grabamos un reel gratis.',
+			ctas: [['Quiero mi reel gratis', '#reel-gratis'], FICHA],
 		}),
 		section(C.magenta, [
 			columns([
@@ -504,6 +508,15 @@ const redes = {
 				[h(3, 'Resultados medidos', { textAlign: 'center' }), p('Revisamos las métricas contigo y ajustamos la estrategia.', { align: 'center' })],
 			], '24px'),
 		], { pad: '50px' }),
+		section(C.dark, [
+			columns([
+				[L.eyebrow('Prueba antes de contratar', 'left'), h(2, 'Te grabamos un reel gratis, antes de hablar de precios'),
+					muted('Es la forma más rápida de que veas cómo trabajamos sin firmar nada. Pensamos la idea contigo, venimos a tu negocio a grabarlo con cámara (no con un móvil), lo editamos y lo publicamos en tu cuenta.'),
+					muted('Si te gusta, te preparamos una propuesta personalizada con estrategia de contenido para tus redes. Si no, no pasa nada: el reel ya está publicado en tu perfil.'),
+					L.buttons([['Quiero mi reel gratis', CONTACT]])],
+				[h(3, 'Qué incluye el reel gratis', A3), list(['La idea del reel, pensada para tu negocio', 'Grabación en tu local con cámara y luz', 'Edición con música, ritmo y textos', 'Publicación en tu cuenta de Instagram', 'Una propuesta de estrategia si quieres seguir'])],
+			], '40px'),
+		], { anchor: 'reel-gratis' }),
 		moments([
 			['Publicas cuando te acuerdas', 'Hay semanas con tres publicaciones y meses sin ninguna, y se nota.'],
 			['Siempre subes las mismas fotos', 'El mismo plato, el mismo ángulo, la misma luz. Nadie se para a mirarlas.'],
@@ -511,7 +524,7 @@ const redes = {
 		], C.dark),
 		section(C.dark2, [
 			columns([
-				[L.eyebrow('Qué incluye', 'left'), h(2, 'Todo lo que hacemos por tus redes'), muted('Un community manager que conoce tu negocio y una producción de fotos y vídeo propia, trabajando juntos.')],
+				[L.eyebrow('Agencia de redes sociales en Valencia', 'left'), h(2, 'Todo lo que hacemos por tus redes'), muted('Somos una agencia de social media pequeña: un community manager en Valencia que conoce tu negocio y una producción de fotos y vídeo propia, trabajando juntos. Sin intermediarios ni cuentas que pasan de mano en mano.')],
 				[list(['Auditoría de tus redes y de tu competencia', 'Estrategia y línea gráfica de tu marca', 'Calendario editorial de publicaciones', 'Sesiones de fotografía y vídeo, incluidos reels', 'Publicación y gestión de la comunidad', 'Campañas de publicidad en Instagram y Facebook', 'Análisis de métricas y mejora continua'])],
 			], '40px'),
 		]),
@@ -530,6 +543,20 @@ const redes = {
 			], '20px'),
 		]),
 		testimonials(['juan', 'arelis'], 'Negocios que ya nos dejan sus redes', C.dark2),
+		section(C.magenta, [
+			p('¿Quieres ver resultados de un negocio como el tuyo?', { align: 'center', textColor: C.white, style: { typography: { fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: '800', lineHeight: '1.25' } } }),
+			p('Las métricas de nuestros clientes son suyas, por eso no las publicamos aquí. Pero tú sí puedes verlas: dinos a qué te dedicas y te enviamos resultados reales de cuentas de tu sector que gestionamos, antes de que decidas nada.', { align: 'center', textColor: C.white }),
+			L.buttons([['Pedir resultados de mi sector', CONTACT]]),
+		], { pad: '50px' }),
+		section(C.dark, [
+			...sectionHead('Servicios sueltos', 'No hace falta contratarlo todo', 'Si solo necesitas una parte, también la hacemos por separado.'),
+			...grid([
+				card([h(3, 'Apertura de perfiles en redes sociales', A3), muted('¿Todavía no tienes Instagram, Facebook o TikTok de tu negocio, o los tienes a medias? Te creamos y configuramos los perfiles: nombre, biografía, foto, enlaces, categoría y contacto, listos para empezar a publicar.'), link('Qué hay que configurar al abrir un perfil', '/apertura-perfiles-redes-sociales-negocio/')]),
+				card([h(3, 'Community manager en marca blanca', A3), muted('¿Eres una agencia y te falta manos o producción? Trabajamos para tus clientes con tu marca: tu cliente habla contigo y nosotros hacemos el contenido y la gestión.'), link('Cómo trabajamos en marca blanca', '/community-manager-marca-blanca/')]),
+				card([h(3, 'Publicidad en redes sociales', A3), muted('Campañas en Instagram y Facebook para conseguir mensajes, reservas o visitas a tu web, revisadas contigo.')]),
+				card([h(3, 'Contenido suelto: reels y fotos', A3), muted('Una sesión en tu negocio para tener reels y fotos de tu marca y publicarlos tú.'), link('Ver fotografía de producto', '/marketing-digital/fotografia-producto-valencia/')]),
+			], 2),
+		]),
 		contrast(['Te dirán que basta con publicar todos los días', 'Publicar más no es lo mismo que vender más', 'El problema es que publicar por publicar no trae clientes: si las fotos son las de siempre, nadie se para a mirarlas.', 'Nosotros hacemos en tu negocio fotos y vídeos que paran el scroll (platos, productos, tratamientos, equipo y ambiente), los repartimos en el mes y revisamos contigo qué publicaciones traen mensajes y reservas.'],
 		im('redes-sociales-fotografia-delorean-lounge-valencia.webp', 'Fotografía para redes sociales de Delorean Lounge en Valencia')),
 		section(C.dark2, [
@@ -552,6 +579,15 @@ const redes = {
 			]),
 		]),
 		section(C.dark2, [...sectionHead('Preguntas frecuentes', 'Dudas sobre la gestión de redes sociales'), ...faq(FAQ_REDES)]),
+		section(C.dark, [
+			...sectionHead('Guías', 'Antes de contratar, lee esto', 'Respuestas a lo que más nos preguntan los negocios de Valencia sobre sus redes.'),
+			...grid([
+				card([h(3, '¿Cuánto cuesta un community manager en Valencia?', A3), link('Leer la guía', '/cuanto-cuesta-community-manager-valencia/')]),
+				card([h(3, 'Cómo elegir agencia de redes sociales en Valencia', A3), link('Leer la guía', '/como-elegir-agencia-redes-sociales-valencia/')]),
+				card([h(3, '¿Community manager freelance o agencia?', A3), link('Leer la guía', '/community-manager-freelance-o-agencia/')]),
+			], 3),
+			p('<a href="/blog/"><strong>Ver todas las guías del blog →</strong></a>', { align: 'center' }),
+		]),
 		section(C.dark, [
 			...sectionHead('Más servicios', 'Completa tu presencia online'),
 			columns([
